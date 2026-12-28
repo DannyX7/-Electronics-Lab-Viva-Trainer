@@ -1,0 +1,142 @@
+{
+  "title": "VoltViva — Electronics Lab Viva Trainer",
+  "problem_statement": "Problem Statement #16: Electronics Lab Viva Trainer Checking Circuit Photos and Spoken Explanations Against Lab Manuals",
+  "status": {
+    "web": "Complete — React + Vite UI, editorial login, demo role selectors, Module 1 & 2 live workspaces, scores & health dashboard",
+    "gateway": "Complete — Dynamic-DNS Nginx proxy supporting horizontal --scale",
+    "auth_service": "Complete — Argon2id hashing, short-lived JWT access + revocable refresh tokens, 5 seeded lab experiments, role-scoped private scores",
+    "shared_rbac": "Complete — Single shared FastAPI dependency validating JWT & role across Modules 1-4",
+    "module1_multimodal": "Complete — Strict Pydantic JSON schemas for Text, Audio, Video, and Image + uniform JSON errors",
+    "module2_transformers": "Complete — From-scratch PyTorch Encoder-only, Decoder-only (temp/top-k/top-p), Encoder-Decoder + trained JSON checkpoints, plots & report",
+    "module3_rag": "Day 3 scheduled — Container, /health, and JWT protection pre-wired; ChromaDB wired in Compose",
+    "module4_finetuned": "Day 4 scheduled — Container, /health, and JWT protection pre-wired (TRANSFORMERS_OFFLINE=1)"
+  },
+  "architecture": {
+    "web": "React + Vite via Nginx on port 80",
+    "gateway": "Nginx reverse proxy on port 8080",
+    "services": {
+      "auth-service": 8001,
+      "module1-service": 8002,
+      "module2-service": 8003,
+      "module3-service": 8004,
+      "module4-service": 8005
+    },
+    "state_containers": [
+      "mongodb (mongo:7)",
+      "chromadb (chromadb/chroma:latest)"
+    ]
+  },
+  "quick_start": [
+    "Create .env using keys from env_example.json (set strong JWT_SECRET and GEMINI_API_KEY)",
+    "docker compose up -d --build",
+    "Open http://localhost (or http://<public-ip> on a cloud VM)"
+  ],
+  "scaling_test": "docker compose up -d --scale module1-service=2",
+  "demo_logins": [
+    {
+      "role": "student",
+      "email": "student@voltviva.edu",
+      "default_password": "Student@123",
+      "scope": "Own viva scores only"
+    },
+    {
+      "role": "student",
+      "email": "student2@voltviva.edu",
+      "default_password": "Student@123",
+      "scope": "Own viva scores only (test 403 isolation)"
+    },
+    {
+      "role": "lab_instructor",
+      "email": "instructor@voltviva.edu",
+      "default_password": "Instructor@123",
+      "scope": "All student scores"
+    },
+    {
+      "role": "admin",
+      "email": "admin@voltviva.edu",
+      "default_password": "Admin@123",
+      "scope": "Users, scores & system health"
+    }
+  ],
+  "module2_docs": [
+    "docs/module2_dataset_card.json",
+    "docs/module2_report.json",
+    "docs/plots/encoder_loss.png",
+    "docs/plots/encoder_cm.png",
+    "docs/plots/decoder_loss.png",
+    "docs/plots/seq2seq_loss.png"
+  ],
+  "retrain_commands": [
+    "python3 services/module2_transformers/train/build_dataset.py",
+    "python3 services/module2_transformers/train/train_all.py"
+  ],
+  "health_endpoint": "GET /health on every service",
+  "original_readme_lines": [
+    "# VoltViva — Electronics Lab Viva Trainer",
+    "",
+    "**Problem Statement #16:** *Electronics Lab Viva Trainer Checking Circuit Photos and Spoken Explanations Against Lab Manuals*",
+    "",
+    "Full-stack Generative AI microservices application combining multimodal AI, custom from-scratch PyTorch Transformers, grounded RAG, offline LLM fine-tuning, JWT + Argon2id RBAC, and Docker Compose deployment.",
+    "",
+    "## Status (Days 1 & 2 Complete)",
+    "",
+    "| Component | Status | Notes |",
+    "| :--- | :--- | :--- |",
+    "| **React + Vite Frontend (`web/`)** | ✅ Complete | Realistic engineering lab UI, editorial login, demo role selectors, Module 1 & 2 live workspaces, scores & health dashboard |",
+    "| **API Gateway (`services/gateway/`)** | ✅ Complete | Dynamic-DNS Nginx proxy supporting horizontal `--scale` |",
+    "| **Auth & Core Service (`services/auth/`)** | ✅ Complete | Argon2id hashing, short-lived JWT access + revocable refresh tokens, 5 seeded lab experiments, role-scoped private scores |",
+    "| **Shared RBAC (`shared/auth_dep.py`)** | ✅ Complete | Single shared FastAPI dependency validating JWT & role across Modules 1–4 |",
+    "| **Module 1 — Multimodal API (`services/module1_multimodal/`)** | ✅ Complete | Strict Pydantic JSON schemas for Text, Audio, Video, and Image + uniform JSON errors |",
+    "| **Module 2 — Custom Transformers (`services/module2_transformers/`)** | ✅ Complete | From-scratch PyTorch Encoder-only, Decoder-only (temp/top-k/top-p), Encoder-Decoder + trained checkpoints, plots & report |",
+    "| **Module 3 — Lab Manual RAG (`services/module3_rag/`)** | ⏳ Day 3 | Container, `/health`, and JWT protection pre-wired; ChromaDB wired in Compose |",
+    "| **Module 4 — Offline LLM (`services/module4_finetuned/`)** | ⏳ Day 4 | Container, `/health`, and JWT protection pre-wired (`TRANSFORMERS_OFFLINE=1`) |",
+    "",
+    "## Architecture",
+    "",
+    "- `web` (React + Vite via Nginx on `:80`) → `gateway` (`:8080`) →",
+    "  - `auth-service` (`:8001`)",
+    "  - `module1-service` (`:8002`)",
+    "  - `module2-service` (`:8003`)",
+    "  - `module3-service` (`:8004`)",
+    "  - `module4-service` (`:8005`)",
+    "- State containers: `mongodb` (`mongo:7`) and `chromadb` (`chromadb/chroma:latest`)",
+    "",
+    "## Quick Start (Docker Compose)",
+    "",
+    "```bash",
+    "cp .env.example .env",
+    "# Edit .env: set a strong JWT_SECRET and a valid GEMINI_API_KEY for live Module 1 calls",
+    "docker compose up -d --build",
+    "```",
+    "",
+    "Open `http://localhost` (or `http://<public-ip>` on a cloud VM).",
+    "",
+    "### Horizontal Scaling Test",
+    "```bash",
+    "docker compose up -d --scale module1-service=2",
+    "```",
+    "",
+    "### Demo Logins (Seeded Automatically)",
+    "",
+    "| Role | Email | Default Password (`.env`) | Access Scope |",
+    "| :--- | :--- | :--- | :--- |",
+    "| Student | `student@voltviva.edu` | `Student@123` | Own viva scores only |",
+    "| Student 2 | `student2@voltviva.edu` | `Student@123` | Own viva scores only (test `403` isolation) |",
+    "| Lab Instructor | `instructor@voltviva.edu` | `Instructor@123` | All student scores |",
+    "| Admin | `admin@voltviva.edu` | `Admin@123` | Users, scores & system health |",
+    "",
+    "## Module 2 Reports & Plots",
+    "- Dataset Card: [`docs/module2_dataset_card.md`](docs/module2_dataset_card.md)",
+    "- Training Report & Sampling Tests: [`docs/module2_report.md`](docs/module2_report.md)",
+    "- Plots: `docs/plots/encoder_loss.png`, `docs/plots/encoder_cm.png`, `docs/plots/decoder_loss.png`, `docs/plots/seq2seq_loss.png`",
+    "",
+    "To retrain Module 2 from scratch:",
+    "```bash",
+    "python3 services/module2_transformers/train/build_dataset.py",
+    "python3 services/module2_transformers/train/train_all.py",
+    "```",
+    "",
+    "## Health Endpoints",
+    "Every service exposes `GET /health` returning `{ \"status\": \"ok\", \"service\": \"...\", ... }`."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "VoltViva Curated Electronics Lab Corpus v1",
+  "source": "Project-authored from standard undergraduate electronics lab syllabus (Ohm's Law, 1N4007 Diode, RC Filter, BC547 CE Amplifier, LM741 Op-Amp, Lab Measurements)",
+  "license": "CC-BY-4.0 (original project dataset)",
+  "topics": [
+    "Ohm's Law",
+    "Diodes",
+    "Filters",
+    "BJT Amplifiers",
+    "Op-Amps",
+    "Measurements"
+  ],
+  "cleaning": [
+    "Lowercase normalization",
+    "Whitespace collapsing and punctuation sanitization",
+    "Duplicate removal (exact string deduplication)",
+    "Stratified splitting with fixed random seed (42)"
+  ],
+  "splits": {
+    "classification_and_generation": {
+      "total": 720,
+      "train": 504,
+      "val": 108,
+      "test": 108,
+      "per_topic": {
+        "Ohm's Law": 120,
+        "Diodes": 120,
+        "Op-Amps": 120,
+        "BJT Amplifiers": 120,
+        "Filters": 120,
+        "Measurements": 120
+      }
+    },
+    "summarization": {
+      "total": 360,
+      "train": 270,
+      "val": 45,
+      "test": 45
+    }
+  }
+}

@@ -1,0 +1,2018 @@
+[
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, how do you identify the cathode terminal of a pn junction diode in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, what happens to cutoff frequency if capacitance is doubled?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "why must a resistor remain within its quarter watt power rating?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state what are the three operating regions of a bipolar junction transistor during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state how do you identify collector base and emitter leads on a bc547?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "what is ohms law and under what condition does it hold?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain how does a zener diode regulate voltage in reverse breakdown?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "why is voltage divider biasing preferred over fixed base biasing in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain why is negative feedback used in linear op amp amplifiers in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "why is a series current limiting resistor connected with an led?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain what is the relation between time constant rc and cutoff frequency during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "what is the purpose of the q point in a common emitter amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "why does current entering the inverting input terminal stay nearly zero?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, why does an unbypassed emitter resistor improve gain stability during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, what is the purpose of the q point in a common emitter amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, what is slew rate and how does it distort high frequency sine waves?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, why does an unbypassed emitter resistor improve gain stability?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, what is gain bandwidth product of an operational amplifier?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, what happens if a diode is reversed in a forward bias test circuit?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, what is the rms voltage relation to peak voltage for a pure sine wave?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, why does a capacitor block dc signals in a high pass filter in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, what causes the depletion region to widen under reverse bias?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, what is the role of a 1n4007 diode in a half wave rectifier?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "what does a linear v i plot passing through the origin indicate in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, what happens when feedback resistor rf is ten times input resistor rin?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, what is avalanche breakdown in a pn junction diode?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, what is the relation between time constant rc and cutoff frequency?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state what causes output saturation clipping in a closed loop op amp in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state how does collector resistance rc affect voltage gain of a ce stage?"
+  },
+  {
+    "topic": "Filters",
+    "question": "what is the phase angle of a high pass filter at very low frequencies?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, why is ac coupling used on the oscilloscope while viewing output swing during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, what is the role of input and output coupling capacitors in an amplifier?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, what is the difference between ohmic and non ohmic conductors?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state what is avalanche breakdown in a pn junction diode during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, what is the typical base emitter voltage drop for a silicon npn transistor?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, how does temperature affect the resistance of a metallic conductor?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, why is the i v characteristic curve of a diode exponential in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, how do you identify collector base and emitter leads on a bc547 during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, why must the load resistance be much larger than r in a passive rc filter?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, what causes clipping distortion at the positive or negative output peaks?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, why must power be turned off before measuring resistance with an ohmmeter?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, what happens to diode forward voltage as junction temperature rises?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, how do you measure frequency and peak to peak voltage on an oscilloscope?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, how does a zener diode regulate voltage in reverse breakdown?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state how do you identify pin numbers on an eight pin dip lm741 ic in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state why does a diode conduct negligibly in reverse bias?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "how is voltage divided across two resistors connected in series?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state how does a zener diode regulate voltage in reverse breakdown?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain what is the forward knee voltage of a silicon 1n4007 diode during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, what is the phase shift of a low pass rc filter at the cutoff frequency?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain why is a bode plot drawn on a logarithmic frequency axis during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain what is the cutoff frequency formula for a first order rc low pass filter in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, how do you identify collector base and emitter leads on a bc547?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, what happens to total current when an extra resistor is added in parallel during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, how does grounding through oscilloscope probes cause accidental short circuits?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, how do you trigger a stable waveform display on a digital oscilloscope?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, what happens to power dissipation if voltage across a resistor doubles during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain what is the typical base emitter voltage drop for a silicon npn transistor during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, what happens to diode forward voltage as junction temperature rises during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, why is negative feedback used in linear op amp amplifiers?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain what is ohms law and under what condition does it hold?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, why does a diode conduct negligibly in reverse bias during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain what is avalanche breakdown in a pn junction diode?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, how is voltage divided across two resistors connected in series?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, what is the passband and stopband of a passive filter network in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, how does grounding through oscilloscope probes cause accidental short circuits?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, why does current entering the inverting input terminal stay nearly zero during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain why do two equal parallel resistors have half the single resistance during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain what is the passband and stopband of a passive filter network?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, what is the roll off rate of a first order rc filter per decade?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state how do you check continuity of jumper wires on a solderless breadboard?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain why does a diode conduct negligibly in reverse bias?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "what is the power dissipated by a resistor carrying current i in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, what does a linear v i plot passing through the origin indicate during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "why must the load resistance be much larger than r in a passive rc filter?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, what is reverse recovery time in a switching diode during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, how do you construct a summing amplifier using an inverting op amp during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "why is there a 180 degree phase shift in a common emitter bjt amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "how do you construct a summing amplifier using an inverting op amp during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, how do you identify pin numbers on an eight pin dip lm741 ic?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain why is the i v characteristic curve of a diode exponential?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, what is the phase shift of a low pass rc filter at the cutoff frequency in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "how does a differential amplifier subtract two input voltages during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, why is voltage divider biasing preferred over fixed base biasing during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, how do you test a diode using the multimeter diode check mode?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, how do you trigger a stable waveform display on a digital oscilloscope?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, how is current divided between two branches in parallel?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, what happens to midband gain when a smaller load resistor is connected during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain what is input offset voltage in a practical operational amplifier?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, how does collector resistance rc affect voltage gain of a ce stage?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, what is the barrier potential of a silicon pn junction at room temperature during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state what is current gain beta in a common emitter configuration during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, why is a bode plot drawn on a logarithmic frequency axis?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state what is the phase angle of a high pass filter at very low frequencies during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state what is the input impedance of an inverting versus non inverting stage in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state how do you use a ten x oscilloscope probe to reduce circuit loading?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain why must a resistor remain within its quarter watt power rating?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "how does the emitter bypass capacitor affect small signal voltage gain in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state how do you measure frequency and peak to peak voltage on an oscilloscope?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state what happens to cutoff frequency if capacitance is doubled in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain why is there a 180 degree phase shift in a common emitter bjt amplifier in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state how does temperature affect the resistance of a metallic conductor in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, why is voltage divider biasing preferred over fixed base biasing in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, why must a resistor remain within its quarter watt power rating?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, what is common mode rejection ratio in an op amp?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "what is the difference between accuracy and precision in lab instruments?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain what is the slope of a voltage versus current graph for an ohmic resistor?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain how does a voltage follower buffer circuit achieve unity gain?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, how do you calculate dynamic resistance from the slope of the forward curve?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, what is the purpose of probe compensation using the square wave terminal in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, how does a voltage follower buffer circuit achieve unity gain during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, how do you measure phase difference using lissajous patterns on a scope during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state what is the difference between static and dynamic diode resistance?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state how do you calculate percentage error between theoretical and measured values?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain what causes clipping distortion at the positive or negative output peaks?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state how do you identify the cathode terminal of a pn junction diode?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state why does a capacitor block dc signals in a high pass filter?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state what is the difference between a low pass and a high pass rc filter in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, why must power be turned off before measuring resistance with an ohmmeter?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state how do you compute equivalent resistance for resistors in parallel during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state how does capacitive reactance change as input frequency increases during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, what is the barrier potential of a silicon pn junction at room temperature during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain what is the difference between accuracy and precision in lab instruments during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, what is the transfer function magnitude of a first order low pass filter in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "what is parallax error in analog meter readings?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, what happens when feedback resistor rf is ten times input resistor rin in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, how does temperature affect the resistance of a metallic conductor?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "why should the multimeter range start high before stepping down in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state what causes the depletion region to widen under reverse bias during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain how is voltage divided across two resistors connected in series?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain what is the closed loop voltage gain of an inverting lm741 amplifier?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, why is there a 180 degree phase shift in a common emitter bjt amplifier?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, how must a digital multimeter be connected to measure dc current safely in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state what is the roll off slope of a second order cascaded rc filter?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, what is the difference between ohmic and non ohmic conductors in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "what happens to power dissipation if voltage across a resistor doubles during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state what determines the upper cutoff frequency of a bjt amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state how do you measure the minus three db frequency on an oscilloscope?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, what happens if a diode is reversed in a forward bias test circuit in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain what is the barrier potential of a silicon pn junction at room temperature during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state what is the role of input and output coupling capacitors in an amplifier?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "what determines the upper cutoff frequency of a bjt amplifier?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, how does the emitter bypass capacitor affect small signal voltage gain during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, what is the input impedance of an inverting versus non inverting stage during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "what is the small signal emitter resistance formula for a bjt in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, what happens to cutoff frequency if capacitance is doubled?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, how does impedance matching affect filter attenuation?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, what is the forward knee voltage of a silicon 1n4007 diode?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state what is the difference between ac coupling and dc coupling on a scope during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain how do coupling capacitors affect low frequency bandwidth of the amplifier in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, how do you measure the minus three db frequency on an oscilloscope in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, what is the small signal emitter resistance formula for a bjt?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, what is the phase angle of a high pass filter at very low frequencies?"
+  },
+  {
+    "topic": "Filters",
+    "question": "what is the difference between a low pass and a high pass rc filter?"
+  },
+  {
+    "topic": "Filters",
+    "question": "what happens to cutoff frequency if capacitance is doubled during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain what is current gain beta in a common emitter configuration during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, what is the transfer function magnitude of a first order low pass filter?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, what is the small signal emitter resistance formula for a bjt?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain how do you calculate percentage error between theoretical and measured values?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain how does grounding through oscilloscope probes cause accidental short circuits in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "what are the ideal characteristics of an operational amplifier?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, how does capacitive reactance change as input frequency increases in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, why should the bjt remain in the active region during amplification in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, why should the multimeter range start high before stepping down?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "what is the barrier potential of a silicon pn junction at room temperature?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "how do you measure phase difference using lissajous patterns on a scope in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain what is the difference between ohmic and non ohmic conductors during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state how do you calculate dynamic resistance from the slope of the forward curve in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, how do you identify pin numbers on an eight pin dip lm741 ic in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, what is the difference between accuracy and precision in lab instruments during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain why is a series current limiting resistor connected with an led?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, what is the cutoff frequency formula for a first order rc low pass filter?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, what causes output saturation clipping in a closed loop op amp?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain what is the roll off slope of a second order cascaded rc filter?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state how do you test a diode using the multimeter diode check mode during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "what is the gain in decibels at the cutoff frequency of an rc filter in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, what is peak inverse voltage rating in a rectifier diode in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, what is the role of a 1n4007 diode in a half wave rectifier in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, why should loose dangling wires be kept short on high frequency circuits during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, how do you calculate equivalent resistance for resistors in series?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain why does output amplitude decrease at high frequencies in an rc low pass circuit?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, why is a series current limiting resistor connected with an led?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, why should the power supply be limited before energizing a resistor network?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state how does a differential amplifier subtract two input voltages during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, what determines the upper cutoff frequency of a bjt amplifier?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "how do you measure frequency and peak to peak voltage on an oscilloscope?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, what is the difference between static and dynamic diode resistance during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, what is parallax error in analog meter readings during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, what is the closed loop gain formula for a non inverting op amp during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, how do coupling capacitors affect low frequency bandwidth of the amplifier?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "what is the closed loop voltage gain of an inverting lm741 amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "how do you identify the cathode terminal of a pn junction diode in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, what is the difference between ac coupling and dc coupling on a scope in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, how does capacitive reactance change as input frequency increases in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, what happens to total current when an extra resistor is added in parallel?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain what is resistivity and how does it depend on wire length and area during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "why must power be turned off before measuring resistance with an ohmmeter in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, what is the virtual ground concept in an inverting op amp circuit?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, what is the passband and stopband of a passive filter network in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, what is thermal runaway in a bipolar junction transistor?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, what is the phase angle of a high pass filter at very low frequencies?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state why do we plot diode current in milliamperes in forward bias?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, how do you calculate percentage error between theoretical and measured values in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "what is the difference between open loop gain and closed loop gain in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "what happens to total current when an extra resistor is added in parallel?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, what is the closed loop gain formula for a non inverting op amp?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, why should the bjt remain in the active region during amplification during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, what causes the depletion region to widen under reverse bias?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, how does a band pass filter combine low pass and high pass stages?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain what is the phase shift of a low pass rc filter at the cutoff frequency?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "what happens if a diode is reversed in a forward bias test circuit during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, why do breadboard power rails sometimes split at the center gap?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, how do you construct a summing amplifier using an inverting op amp in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, why should the bjt remain in the active region during amplification during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, how do you read the four band color code on a resistor in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, why must a voltmeter have very high internal input impedance in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain how do you identify pin numbers on an eight pin dip lm741 ic during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state what happens to diode forward voltage as junction temperature rises during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, what are the ideal characteristics of an operational amplifier in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "how does forward voltage drop of a germanium diode compare with silicon?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, how does a differential amplifier subtract two input voltages during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, how is current divided between two branches in parallel in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "what is reverse recovery time in a switching diode?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "how does a voltage follower buffer circuit achieve unity gain during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain why must the load resistance be much larger than r in a passive rc filter in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, what is the difference between static and dynamic diode resistance in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state what is the relation between time constant rc and cutoff frequency in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, how do you measure frequency and peak to peak voltage on an oscilloscope in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, why is the i v characteristic curve of a diode exponential during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state why should loose dangling wires be kept short on high frequency circuits?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "what is common mode rejection ratio in an op amp in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, why does a carbon resistor deviate from its nominal color band value in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state what does an overload reading indicate on a digital multimeter display?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state what is the purpose of the q point in a common emitter amplifier in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state how does a voltage follower buffer circuit achieve unity gain?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "why does a diode conduct negligibly in reverse bias?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "why does a carbon resistor deviate from its nominal color band value during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, how do you measure input impedance of a common emitter amplifier in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, how does temperature affect the resistance of a metallic conductor in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, how do you measure input impedance of a common emitter amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, what is the virtual ground concept in an inverting op amp circuit in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "what is avalanche breakdown in a pn junction diode?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, how do you identify the tolerance band on a five band resistor during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, how does capacitive reactance change as input frequency increases in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, why does output amplitude decrease at high frequencies in an rc low pass circuit?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, what is the roll off rate of a first order rc filter per decade in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "how does temperature affect the resistance of a metallic conductor during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain what is reverse recovery time in a switching diode?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "what is gain bandwidth product of an operational amplifier?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, what causes output saturation clipping in a closed loop op amp?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state why must a voltmeter have very high internal input impedance in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "in practical terms, how does the emitter bypass capacitor affect small signal voltage gain?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, why is the i v characteristic curve of a diode exponential?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain why does an lm741 require a dual positive and negative power supply?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, what is resistivity and how does it depend on wire length and area?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain what is the input impedance of an inverting versus non inverting stage during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state what is the transfer function magnitude of a first order low pass filter?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, how does a zener diode regulate voltage in reverse breakdown?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, why does an inverting op amp produce a 180 degree phase inversion?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain what are the three operating regions of a bipolar junction transistor in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state what is the difference between open loop gain and closed loop gain?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, what is the difference between ohmic and non ohmic conductors?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, how does a voltage follower buffer circuit achieve unity gain?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state why is the i v characteristic curve of a diode exponential during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state how do you read the four band color code on a resistor in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain how does forward voltage drop of a germanium diode compare with silicon?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state what is the small signal emitter resistance formula for a bjt?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, why should the power supply be limited before energizing a resistor network?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain what is the purpose of the q point in a common emitter amplifier?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain what is the role of input and output coupling capacitors in an amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state how do you identify the tolerance band on a five band resistor?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, why does an lm741 require a dual positive and negative power supply during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "what is the passband and stopband of a passive filter network during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, what is the transfer function magnitude of a first order low pass filter in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, what happens to total current when an extra resistor is added in parallel in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, why does a carbon resistor deviate from its nominal color band value in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, what is avalanche breakdown in a pn junction diode?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain how do you compute the phase difference between input and output sine waves in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, how do you calculate dynamic resistance from the slope of the forward curve?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain what does a linear v i plot passing through the origin indicate during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "what is the phase shift of a low pass rc filter at the cutoff frequency during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain what is the transfer function magnitude of a first order low pass filter in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain how does the emitter bypass capacitor affect small signal voltage gain in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, what does an overload reading indicate on a digital multimeter display in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, why do we plot diode current in milliamperes in forward bias?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state what happens if a diode is reversed in a forward bias test circuit?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain what is the phase angle of a high pass filter at very low frequencies in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain how does temperature affect the resistance of a metallic conductor in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state why do two equal parallel resistors have half the single resistance in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, why does a capacitor block dc signals in a high pass filter?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, what does an overload reading indicate on a digital multimeter display?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "how is current divided between two branches in parallel during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state what is the closed loop voltage gain of an inverting lm741 amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, how do you use a ten x oscilloscope probe to reduce circuit loading in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, what is the gain in decibels at the cutoff frequency of an rc filter in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain how do you check continuity of jumper wires on a solderless breadboard?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "why do two equal parallel resistors have half the single resistance?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state what is the purpose of probe compensation using the square wave terminal?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain why should the power supply be limited before energizing a resistor network in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain how do you calculate dynamic resistance from the slope of the forward curve?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain what happens to power dissipation if voltage across a resistor doubles?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, why does reverse saturation current increase with temperature?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, what is loading effect during voltage measurement in a high resistance circuit?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state why do breadboard power rails sometimes split at the center gap?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, why do breadboard power rails sometimes split at the center gap in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "briefly state how does forward voltage drop of a germanium diode compare with silicon?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, what is the input impedance of an inverting versus non inverting stage in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, how do you check continuity of jumper wires on a solderless breadboard during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, what is slew rate and how does it distort high frequency sine waves in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state what is the slope of a voltage versus current graph for an ohmic resistor in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, why does current entering the inverting input terminal stay nearly zero?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain what happens to total current when an extra resistor is added in parallel in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, what is the closed loop voltage gain of an inverting lm741 amplifier in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state why does output amplitude decrease at high frequencies in an rc low pass circuit in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, why does reverse saturation current increase with temperature?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state how do you measure phase difference using lissajous patterns on a scope in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, why does an lm741 require a dual positive and negative power supply?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, why do two equal parallel resistors have half the single resistance?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain how do you identify collector base and emitter leads on a bc547?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "why should loose dangling wires be kept short on high frequency circuits in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, what happens if a diode is reversed in a forward bias test circuit during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "how do you check continuity of jumper wires on a solderless breadboard in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, how do you calculate equivalent resistance for resistors in series during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain what happens to cutoff frequency if capacitance is doubled?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, how do you read the four band color code on a resistor?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "why does an unbypassed emitter resistor improve gain stability during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, what is the difference between ac coupling and dc coupling on a scope during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, why must power be turned off before measuring resistance with an ohmmeter in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, what is the difference between accuracy and precision in lab instruments during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, how does a differential amplifier subtract two input voltages?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, what determines the upper cutoff frequency of a bjt amplifier in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, why should the multimeter range start high before stepping down during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "how do you calculate dynamic resistance from the slope of the forward curve in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, why is a bode plot drawn on a logarithmic frequency axis?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain why do breadboard power rails sometimes split at the center gap during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, why does a diode conduct negligibly in reverse bias during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state what does a linear v i plot passing through the origin indicate?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, how do you identify pin numbers on an eight pin dip lm741 ic?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, what happens to midband gain when a smaller load resistor is connected?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "what happens to midband gain when a smaller load resistor is connected?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, what is gain bandwidth product of an operational amplifier in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain what is the rms voltage relation to peak voltage for a pure sine wave during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, how do you calculate percentage error between theoretical and measured values during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, what is input offset voltage in a practical operational amplifier in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, how do you measure phase difference using lissajous patterns on a scope during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state what is the difference between accuracy and precision in lab instruments in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "what is the difference between static and dynamic diode resistance?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain how does a differential amplifier subtract two input voltages during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, why does output amplitude decrease at high frequencies in an rc low pass circuit in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, how do you test a diode using the multimeter diode check mode during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain what happens to midband gain when a smaller load resistor is connected?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "what is peak inverse voltage rating in a rectifier diode during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, what are the ideal characteristics of an operational amplifier in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "what is loading effect during voltage measurement in a high resistance circuit during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "what does an overload reading indicate on a digital multimeter display in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "what happens when feedback resistor rf is ten times input resistor rin during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain how do you test a diode using the multimeter diode check mode in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, what is the roll off rate of a first order rc filter per decade?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain how do you measure frequency and peak to peak voltage on an oscilloscope in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, what is the closed loop voltage gain of an inverting lm741 amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "how do you verify kirchhoff voltage law using a series resistor string?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state why must power be turned off before measuring resistance with an ohmmeter?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, why do we plot diode current in milliamperes in forward bias?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state why is voltage divider biasing preferred over fixed base biasing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "what is the relation between time constant rc and cutoff frequency in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, why does a capacitor block dc signals in a high pass filter in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain how do you verify kirchhoff voltage law using a series resistor string?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, how do you compute equivalent resistance for resistors in parallel?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, what is the passband and stopband of a passive filter network in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain why is ac coupling used on the oscilloscope while viewing output swing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, how do you verify kirchhoff voltage law using a series resistor string in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state what causes clipping distortion at the positive or negative output peaks during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "what is the closed loop gain formula for a non inverting op amp?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state why must the load resistance be much larger than r in a passive rc filter?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain why must a voltmeter have very high internal input impedance during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, how do you compute the phase difference between input and output sine waves?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state how does the emitter bypass capacitor affect small signal voltage gain in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, how must a digital multimeter be connected to measure dc current safely?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state what is the difference between ohmic and non ohmic conductors during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "how does a zener diode regulate voltage in reverse breakdown during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, why should loose dangling wires be kept short on high frequency circuits during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, why does a carbon resistor deviate from its nominal color band value?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, how do you verify kirchhoff voltage law using a series resistor string?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, what is avalanche breakdown in a pn junction diode?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, how does a zener diode regulate voltage in reverse breakdown?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain what is slew rate and how does it distort high frequency sine waves during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, what is the closed loop voltage gain of an inverting lm741 amplifier?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, what is the forward knee voltage of a silicon 1n4007 diode in the lab?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "during the lab viva, how do you calculate dynamic resistance from the slope of the forward curve?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, what is the phase shift of a low pass rc filter at the cutoff frequency?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, what is the roll off slope of a second order cascaded rc filter during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "what is the difference between ohmic and non ohmic conductors?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, what is input offset voltage in a practical operational amplifier?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain what is the small signal emitter resistance formula for a bjt in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, what is slew rate and how does it distort high frequency sine waves?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain how do you measure the minus three db frequency on an oscilloscope in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain why should the multimeter range start high before stepping down in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, what does a linear v i plot passing through the origin indicate?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "why is ac coupling used on the oscilloscope while viewing output swing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, what is the phase angle of a high pass filter at very low frequencies?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state what is loading effect during voltage measurement in a high resistance circuit?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, what is the gain in decibels at the cutoff frequency of an rc filter in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, why is a bode plot drawn on a logarithmic frequency axis?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, what does a linear v i plot passing through the origin indicate in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, what is the purpose of probe compensation using the square wave terminal in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain what is the purpose of probe compensation using the square wave terminal?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "how do you measure input impedance of a common emitter amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "why does an inverting op amp produce a 180 degree phase inversion during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, what is the purpose of the q point in a common emitter amplifier?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state what is the gain in decibels at the cutoff frequency of an rc filter?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain why must power be turned off before measuring resistance with an ohmmeter?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, how do you measure phase difference using lissajous patterns on a scope?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, how do you calculate percentage error between theoretical and measured values?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "how do you compute equivalent resistance for resistors in parallel?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain what is the difference between open loop gain and closed loop gain?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain what is parallax error in analog meter readings?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain how does a band pass filter combine low pass and high pass stages during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "what is current gain beta in a common emitter configuration?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "for the experiment, how do you identify the cathode terminal of a pn junction diode?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain why does current entering the inverting input terminal stay nearly zero during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, what is the slope of a voltage versus current graph for an ohmic resistor during breadboard testing?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, what is the relation between time constant rc and cutoff frequency in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, what is current gain beta in a common emitter configuration during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state why does a carbon resistor deviate from its nominal color band value during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state why is negative feedback used in linear op amp amplifiers during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state why must a resistor remain within its quarter watt power rating in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "what causes clipping distortion at the positive or negative output peaks?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, why must the load resistance be much larger than r in a passive rc filter?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain how does capacitive reactance change as input frequency increases?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain what happens to diode forward voltage as junction temperature rises during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "what happens to diode forward voltage as junction temperature rises?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, what is common mode rejection ratio in an op amp?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "why must a voltmeter have very high internal input impedance in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain what determines the upper cutoff frequency of a bjt amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state why should the power supply be limited before energizing a resistor network in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "during the lab viva, what are the ideal characteristics of an operational amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "can you explain what is the power dissipated by a resistor carrying current i in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, why is negative feedback used in linear op amp amplifiers?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain why is voltage divider biasing preferred over fixed base biasing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "can you explain how does collector resistance rc affect voltage gain of a ce stage?"
+  },
+  {
+    "topic": "Filters",
+    "question": "why does a capacitor block dc signals in a high pass filter?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, what happens to power dissipation if voltage across a resistor doubles?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "why should the bjt remain in the active region during amplification?"
+  },
+  {
+    "topic": "Filters",
+    "question": "how does capacitive reactance change as input frequency increases?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, why does current entering the inverting input terminal stay nearly zero in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "for the experiment, how do you measure the minus three db frequency on an oscilloscope?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "what causes output saturation clipping in a closed loop op amp?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "why does an lm741 require a dual positive and negative power supply?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain what causes the depletion region to widen under reverse bias in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state why does an inverting op amp produce a 180 degree phase inversion during breadboard testing?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "for the experiment, what happens when feedback resistor rf is ten times input resistor rin in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, what is resistivity and how does it depend on wire length and area during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state what happens to midband gain when a smaller load resistor is connected?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, what is the typical base emitter voltage drop for a silicon npn transistor in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "what is the role of input and output coupling capacitors in an amplifier during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, why do breadboard power rails sometimes split at the center gap in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "what is input offset voltage in a practical operational amplifier?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, what is the cutoff frequency formula for a first order rc low pass filter during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain what happens if a diode is reversed in a forward bias test circuit during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "for the experiment, what is ohms law and under what condition does it hold?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "why is the i v characteristic curve of a diode exponential?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain why should loose dangling wires be kept short on high frequency circuits?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, how does collector resistance rc affect voltage gain of a ce stage during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, how do you compute equivalent resistance for resistors in parallel?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, what is the difference between a low pass and a high pass rc filter?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, how does a voltage follower buffer circuit achieve unity gain?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "for the experiment, why must a voltmeter have very high internal input impedance in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, how do you check continuity of jumper wires on a solderless breadboard?"
+  },
+  {
+    "topic": "Filters",
+    "question": "can you explain what is the roll off rate of a first order rc filter per decade?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state how do you calculate equivalent resistance for resistors in series?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "in practical terms, what is the purpose of probe compensation using the square wave terminal in the lab?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "how do you calculate equivalent resistance for resistors in series?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, how is voltage divided across two resistors connected in series in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, what is the purpose of the q point in a common emitter amplifier?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state what happens when feedback resistor rf is ten times input resistor rin in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "how do you identify collector base and emitter leads on a bc547 during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "why does reverse saturation current increase with temperature during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "in practical terms, what is the barrier potential of a silicon pn junction at room temperature during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "briefly state why should the bjt remain in the active region during amplification?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, how does the emitter bypass capacitor affect small signal voltage gain in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "during the lab viva, what is the gain in decibels at the cutoff frequency of an rc filter?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "during the lab viva, what is the difference between ac coupling and dc coupling on a scope?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, why does an lm741 require a dual positive and negative power supply?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "during the lab viva, why do two equal parallel resistors have half the single resistance in the lab?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state how do you trigger a stable waveform display on a digital oscilloscope?"
+  },
+  {
+    "topic": "Filters",
+    "question": "briefly state what is the roll off rate of a first order rc filter per decade in the lab?"
+  },
+  {
+    "topic": "Filters",
+    "question": "in practical terms, how does a band pass filter combine low pass and high pass stages during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "during the lab viva, how do coupling capacitors affect low frequency bandwidth of the amplifier in the lab?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, how do you identify collector base and emitter leads on a bc547 in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "in practical terms, what is input offset voltage in a practical operational amplifier in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "briefly state what are the ideal characteristics of an operational amplifier during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, why is there a 180 degree phase shift in a common emitter bjt amplifier?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, how does collector resistance rc affect voltage gain of a ce stage during breadboard testing?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "for the experiment, what is current gain beta in a common emitter configuration during breadboard testing?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, how is current divided between two branches in parallel?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain how must a digital multimeter be connected to measure dc current safely during breadboard testing?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "briefly state how must a digital multimeter be connected to measure dc current safely?"
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "question": "how does collector resistance rc affect voltage gain of a ce stage?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "in practical terms, why do two equal parallel resistors have half the single resistance during breadboard testing?"
+  },
+  {
+    "topic": "Diodes",
+    "question": "can you explain what is the difference between static and dynamic diode resistance?"
+  },
+  {
+    "topic": "Measurements",
+    "question": "can you explain what is loading effect during voltage measurement in a high resistance circuit in the lab?"
+  },
+  {
+    "topic": "Op-Amps",
+    "question": "can you explain how do you construct a summing amplifier using an inverting op amp?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "what is resistivity and how does it depend on wire length and area?"
+  },
+  {
+    "topic": "Ohm's Law",
+    "question": "briefly state what is the power dissipated by a resistor carrying current i?"
+  }
+]

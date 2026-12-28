@@ -1,0 +1,29 @@
+{
+  "title": "Retraining Module 2 on Google Colab (Optional)",
+  "commands": [
+    "python3 services/module2_transformers/train/build_dataset.py",
+    "python3 services/module2_transformers/train/train_all.py"
+  ],
+  "outputs": [
+    "services/module2_transformers/artifacts/",
+    "docs/module2_dataset_card.json",
+    "docs/module2_report.json",
+    "docs/plots/"
+  ],
+  "original_lines": [
+    "# Retraining Module 2 on Google Colab (Optional)",
+    "",
+    "All 3 from-scratch PyTorch Transformers are compact enough to train cleanly on CPU or in under 1 minute on a Colab T4 GPU.",
+    "",
+    "```bash",
+    "python3 services/module2_transformers/train/build_dataset.py",
+    "python3 services/module2_transformers/train/train_all.py",
+    "```",
+    "",
+    "Outputs are written to:",
+    "- `services/module2_transformers/artifacts/` (`.pt` checkpoints, `tokenizer.json`, `metrics.json`, plots)",
+    "- `docs/module2_dataset_card.md`",
+    "- `docs/module2_report.md`",
+    "- `docs/plots/`"
+  ]
+}
