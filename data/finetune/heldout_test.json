@@ -1,0 +1,362 @@
+[
+  {
+    "id": "h01",
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01",
+    "question": "If I wire a 100 ohm and a 100 ohm resistor in parallel, what is R_eq?",
+    "student_answer": "It equals 200 ohms.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "50",
+      "1/R_eq",
+      "parallel"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Added parallel resistors as if in series. | Correction: 1/R_eq = 1/100 + 1/100 so R_eq = 50 ohm. | Hint: Parallel resistance is always smaller than the smallest branch.",
+    "prompt": "Evaluate viva answer. Lab: LAB-01. Q: If I wire a 100 ohm and a 100 ohm resistor in parallel, what is R_eq? Student: It equals 200 ohms."
+  },
+  {
+    "id": "h02",
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01",
+    "question": "A 1k resistor gets 2x the voltage across it; how does power change?",
+    "student_answer": "The power increases by two times.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "4",
+      "V^2",
+      "quadruples"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Missed squared voltage term. | Correction: Since P = V^2 / R, doubling V quadruples power (4x). | Hint: Watch out for quarter-watt 0.25 W resistor limits.",
+    "prompt": "Evaluate viva answer. Lab: LAB-01. Q: A 1k resistor gets 2x the voltage across it; how does power change? Student: The power increases by two times."
+  },
+  {
+    "id": "h03",
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01",
+    "question": "What does a straight-line V versus I graph through the origin prove?",
+    "student_answer": "The component obeys Ohm's law and the slope gives resistance R.",
+    "verdict_label": "Correct",
+    "required_keywords": [
+      "ohm",
+      "slope",
+      "linear"
+    ],
+    "reference_feedback": "Verdict: Correct | Key Gap: None \u2014 core linear relation accurate. | Correction: Slope = delta V / delta I equals resistance R. | Hint: Check units when current is logged in mA.",
+    "prompt": "Evaluate viva answer. Lab: LAB-01. Q: What does a straight-line V versus I graph through the origin prove? Student: The component obeys Ohm's law and the slope gives resistance R."
+  },
+  {
+    "id": "h04",
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01",
+    "question": "What tolerance does a silver 4th band signify?",
+    "student_answer": "Plus or minus 5 percent.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "10",
+      "gold",
+      "silver"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Confused gold and silver tolerance bands. | Correction: Silver is +-10%; gold is +-5%. | Hint: Double-check the 4-band color chart before computing % error.",
+    "prompt": "Evaluate viva answer. Lab: LAB-01. Q: What tolerance does a silver 4th band signify? Student: Plus or minus 5 percent."
+  },
+  {
+    "id": "h05",
+    "topic": "Diodes",
+    "experiment": "LAB-02",
+    "question": "At what forward voltage does a silicon rectifier diode start conducting strongly?",
+    "student_answer": "Near 0.3 volts.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "0.7",
+      "germanium",
+      "silicon"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Gave germanium knee voltage instead of silicon. | Correction: Silicon 1N4007 conducts near 0.65 V to 0.7 V (~0.3 V is germanium). | Hint: Verify with DMM diode check mode.",
+    "prompt": "Evaluate viva answer. Lab: LAB-02. Q: At what forward voltage does a silicon rectifier diode start conducting strongly? Student: Near 0.3 volts."
+  },
+  {
+    "id": "h06",
+    "topic": "Diodes",
+    "experiment": "LAB-02",
+    "question": "Which terminal of a 1N4007 has the printed silver stripe?",
+    "student_answer": "The silver stripe marks the cathode terminal.",
+    "verdict_label": "Correct",
+    "required_keywords": [
+      "cathode",
+      "anode",
+      "silver"
+    ],
+    "reference_feedback": "Verdict: Correct | Key Gap: None \u2014 diode polarity marking is exact. | Correction: Silver band = cathode (N-side); plain side = anode. | Hint: Point cathode toward lower potential for forward bias.",
+    "prompt": "Evaluate viva answer. Lab: LAB-02. Q: Which terminal of a 1N4007 has the printed silver stripe? Student: The silver stripe marks the cathode terminal."
+  },
+  {
+    "id": "h07",
+    "topic": "Diodes",
+    "experiment": "LAB-02",
+    "question": "What protects a red LED from burning on a 5 V supply?",
+    "student_answer": "Connect it directly to 5 V with no extra parts.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "330",
+      "series",
+      "current"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Missing current-limiting series resistor. | Correction: Wire a 330 ohm resistor in series to limit current near 10 mA (<20 mA max). | Hint: Use R = (V_s - V_F) / I_F.",
+    "prompt": "Evaluate viva answer. Lab: LAB-02. Q: What protects a red LED from burning on a 5 V supply? Student: Connect it directly to 5 V with no extra parts."
+  },
+  {
+    "id": "h08",
+    "topic": "Diodes",
+    "experiment": "LAB-02",
+    "question": "How does rising junction heat impact diode reverse leakage?",
+    "student_answer": "Leakage stays zero regardless of temperature.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "doubles",
+      "10",
+      "temperature"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Ignored thermal dependence of I_S. | Correction: Reverse saturation current roughly doubles every 10 C rise. | Hint: Minority carriers grow exponentially with temperature.",
+    "prompt": "Evaluate viva answer. Lab: LAB-02. Q: How does rising junction heat impact diode reverse leakage? Student: Leakage stays zero regardless of temperature."
+  },
+  {
+    "id": "h09",
+    "topic": "Filters",
+    "experiment": "LAB-03",
+    "question": "Compute the cutoff formula for a first-order RC filter.",
+    "student_answer": "f_c = 2 * pi * R * C.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "1 /",
+      "1.59",
+      "R * C"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Inverted cutoff frequency expression. | Correction: f_c = 1 / (2 * pi * R * C); for 1k and 0.1 uF it is ~1.59 kHz. | Hint: Larger R or C always lowers cutoff frequency.",
+    "prompt": "Evaluate viva answer. Lab: LAB-03. Q: Compute the cutoff formula for a first-order RC filter. Student: f_c = 2 * pi * R * C."
+  },
+  {
+    "id": "h10",
+    "topic": "Filters",
+    "experiment": "LAB-03",
+    "question": "At f = f_c on an RC low-pass filter, what phase lag do we measure?",
+    "student_answer": "It shifts by minus 90 degrees at cutoff.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "-45",
+      "90",
+      "cutoff"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Confused cutoff phase with high-frequency asymptote. | Correction: At f = f_c phase lag is -45 degrees (-90 deg only when f >> f_c). | Hint: At cutoff X_C equals R so arctan(1) = 45 deg.",
+    "prompt": "Evaluate viva answer. Lab: LAB-03. Q: At f = f_c on an RC low-pass filter, what phase lag do we measure? Student: It shifts by minus 90 degrees at cutoff."
+  },
+  {
+    "id": "h11",
+    "topic": "Filters",
+    "experiment": "LAB-03",
+    "question": "What is the dB attenuation at cutoff frequency f_c?",
+    "student_answer": "It drops to minus 3 dB, or 0.707 of input amplitude.",
+    "verdict_label": "Correct",
+    "required_keywords": [
+      "-3",
+      "0.707",
+      "dB"
+    ],
+    "reference_feedback": "Verdict: Correct | Key Gap: None \u2014 linear ratio and dB value both accurate. | Correction: 20*log10(0.707) = -3.01 dB. | Hint: Beyond cutoff it rolls off at -20 dB/decade.",
+    "prompt": "Evaluate viva answer. Lab: LAB-03. Q: What is the dB attenuation at cutoff frequency f_c? Student: It drops to minus 3 dB, or 0.707 of input amplitude."
+  },
+  {
+    "id": "h12",
+    "topic": "Filters",
+    "experiment": "LAB-03",
+    "question": "Why does an RC low-pass output shrink at high frequency?",
+    "student_answer": "The resistor turns into an open circuit at high frequency.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "capacit",
+      "X_C",
+      "shunt"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Blamed resistor instead of falling capacitive reactance. | Correction: X_C = 1/(2*pi*f*C) drops at high f, shunting output to ground. | Hint: A resistor value is nearly independent of frequency.",
+    "prompt": "Evaluate viva answer. Lab: LAB-03. Q: Why does an RC low-pass output shrink at high frequency? Student: The resistor turns into an open circuit at high frequency."
+  },
+  {
+    "id": "h13",
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04",
+    "question": "If you pull out emitter bypass cap C_E in a BC547 CE stage, what happens to gain?",
+    "student_answer": "Gain becomes much bigger.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "low",
+      "R_E",
+      "stabil"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Reversed effect of unbypassed R_E. | Correction: Removing C_E lowers AC gain to -(R_C||R_L)/(r_e + R_E) while improving stability. | Hint: Negative feedback trades gain for linearity.",
+    "prompt": "Evaluate viva answer. Lab: LAB-04. Q: If you pull out emitter bypass cap C_E in a BC547 CE stage, what happens to gain? Student: Gain becomes much bigger."
+  },
+  {
+    "id": "h14",
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04",
+    "question": "Why must the DC Q-point sit near V_CC / 2 in a CE amplifier?",
+    "student_answer": "To keep the transistor in the active region for symmetrical output swing without clipping.",
+    "verdict_label": "Correct",
+    "required_keywords": [
+      "active",
+      "clip",
+      "swing"
+    ],
+    "reference_feedback": "Verdict: Correct | Key Gap: None \u2014 biasing purpose stated clearly. | Correction: Mid-supply V_CE balances cutoff and saturation headroom. | Hint: Verify V_BE ~0.65-0.7 V with zero AC input.",
+    "prompt": "Evaluate viva answer. Lab: LAB-04. Q: Why must the DC Q-point sit near V_CC / 2 in a CE amplifier? Student: To keep the transistor in the active region for symmetrical output swing without clipping."
+  },
+  {
+    "id": "h15",
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04",
+    "question": "Reading flat-face left to right on a TO-92 BC547, name the leads.",
+    "student_answer": "Emitter, Base, Collector.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "Collector",
+      "Base",
+      "Emitter"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Swapped Collector and Emitter pins. | Correction: BC547 flat face toward you left to right is Collector, Base, Emitter. | Hint: Always confirm pinout against the TO-92 datasheet.",
+    "prompt": "Evaluate viva answer. Lab: LAB-04. Q: Reading flat-face left to right on a TO-92 BC547, name the leads. Student: Emitter, Base, Collector."
+  },
+  {
+    "id": "h16",
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04",
+    "question": "What causes the 180 deg inversion from base to collector?",
+    "student_answer": "Higher base input raises collector current, increasing R_C drop and pulling V_C down.",
+    "verdict_label": "Correct",
+    "required_keywords": [
+      "I_C",
+      "R_C",
+      "V_C"
+    ],
+    "reference_feedback": "Verdict: Correct | Key Gap: None \u2014 circuit mechanism explained accurately. | Correction: V_C = V_CC - I_C*R_C moves opposite to input swing. | Hint: Confirm phase inversion using CH1 and CH2 on the scope.",
+    "prompt": "Evaluate viva answer. Lab: LAB-04. Q: What causes the 180 deg inversion from base to collector? Student: Higher base input raises collector current, increasing R_C drop and pulling V_C down."
+  },
+  {
+    "id": "h17",
+    "topic": "Op-Amps",
+    "experiment": "LAB-05",
+    "question": "With R_f = 47k and R_in = 4.7k on an inverting op-amp, what is the voltage gain?",
+    "student_answer": "Gain is plus 11.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "-10",
+      "-R_f",
+      "invert"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Applied non-inverting formula to an inverting stage. | Correction: A_v = -R_f / R_in = -47k / 4.7k = -10. | Hint: Check which input pin receives the source signal.",
+    "prompt": "Evaluate viva answer. Lab: LAB-05. Q: With R_f = 47k and R_in = 4.7k on an inverting op-amp, what is the voltage gain? Student: Gain is plus 11."
+  },
+  {
+    "id": "h18",
+    "topic": "Op-Amps",
+    "experiment": "LAB-05",
+    "question": "Is pin 2 of an inverting LM741 physically soldered to ground?",
+    "student_answer": "Yes, virtual ground means a jumper connects pin 2 straight to ground.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "feedback",
+      "0 V",
+      "not"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Confused virtual ground with a physical wire. | Correction: Negative feedback keeps V- near V+ (0 V) with ~0 current; do not wire pin 2 to ground. | Hint: Only pin 3 goes to ground in an inverting amp.",
+    "prompt": "Evaluate viva answer. Lab: LAB-05. Q: Is pin 2 of an inverting LM741 physically soldered to ground? Student: Yes, virtual ground means a jumper connects pin 2 straight to ground."
+  },
+  {
+    "id": "h19",
+    "topic": "Op-Amps",
+    "experiment": "LAB-05",
+    "question": "My LM741 sine wave cuts off flat at 0 V on the bottom half. Why?",
+    "student_answer": "The feedback resistor value must be slightly too small.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "-12",
+      "pin 4",
+      "dual"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Missed missing negative supply rail. | Correction: Connect pin 4 (V-) to -12 V instead of ground so output can swing negative. | Hint: Check +-12 V rails on pins 7 and 4 first.",
+    "prompt": "Evaluate viva answer. Lab: LAB-05. Q: My LM741 sine wave cuts off flat at 0 V on the bottom half. Why? Student: The feedback resistor value must be slightly too small."
+  },
+  {
+    "id": "h20",
+    "topic": "Op-Amps",
+    "experiment": "LAB-05",
+    "question": "Give the gain formula for a non-inverting amplifier stage.",
+    "student_answer": "A_v = 1 + R_f / R_in, in phase with the input.",
+    "verdict_label": "Correct",
+    "required_keywords": [
+      "1 +",
+      "R_f",
+      "phase"
+    ],
+    "reference_feedback": "Verdict: Correct | Key Gap: None \u2014 formula and phase match theory. | Correction: Non-inverting stage gives gain >= 1 with very high input impedance. | Hint: Mention unity-gain follower as the special case R_f = 0.",
+    "prompt": "Evaluate viva answer. Lab: LAB-05. Q: Give the gain formula for a non-inverting amplifier stage. Student: A_v = 1 + R_f / R_in, in phase with the input."
+  },
+  {
+    "id": "h21",
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "To measure branch current with a DMM, how do you hook up the probes?",
+    "student_answer": "Touch the probes in parallel across the resistor while powered.",
+    "verdict_label": "Needs Revision",
+    "required_keywords": [
+      "series",
+      "short",
+      "fuse"
+    ],
+    "reference_feedback": "Verdict: Needs Revision | Key Gap: Parallel ammeter shorts the branch and blows the fuse. | Correction: Break the circuit and connect the ammeter strictly in series. | Hint: Voltmeters go in parallel; ammeters go in series.",
+    "prompt": "Evaluate viva answer. Lab: Lab Instrumentation. Q: To measure branch current with a DMM, how do you hook up the probes? Student: Touch the probes in parallel across the resistor while powered."
+  },
+  {
+    "id": "h22",
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Should you turn off bench power before reading ohms?",
+    "student_answer": "Turn power off and isolate one leg of the resistor first.",
+    "verdict_label": "Correct",
+    "required_keywords": [
+      "off",
+      "isolate",
+      "ohm"
+    ],
+    "reference_feedback": "Verdict: Correct | Key Gap: None \u2014 safe measurement procedure followed. | Correction: External voltages distort the meter's internal test current. | Hint: Also avoid touching both probe tips with bare fingers.",
+    "prompt": "Evaluate viva answer. Lab: Lab Instrumentation. Q: Should you turn off bench power before reading ohms? Student: Turn power off and isolate one leg of the resistor first."
+  },
+  {
+    "id": "h23",
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Convert a 10 Vpp pure sine wave into RMS voltage.",
+    "student_answer": "It is 5 V RMS.",
+    "verdict_label": "Partially Correct",
+    "required_keywords": [
+      "3.54",
+      "sqrt(2)",
+      "0.707"
+    ],
+    "reference_feedback": "Verdict: Partially Correct | Key Gap: Divided by 2 to get V_peak but skipped sqrt(2) step. | Correction: V_peak = 5 V, so V_rms = 5 / sqrt(2) = 3.54 V. | Hint: RMS is always 0.707 times peak for a sine wave.",
+    "prompt": "Evaluate viva answer. Lab: Lab Instrumentation. Q: Convert a 10 Vpp pure sine wave into RMS voltage. Student: It is 5 V RMS."
+  },
+  {
+    "id": "h24",
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why should oscilloscope ground clips share one node?",
+    "student_answer": "Channel grounds are tied together internally to earth ground, so different nodes short.",
+    "verdict_label": "Correct",
+    "required_keywords": [
+      "earth ground",
+      "short",
+      "tied"
+    ],
+    "reference_feedback": "Verdict: Correct | Key Gap: None \u2014 exact safety reason explained. | Correction: Clip all probe grounds to the common 0 V reference node. | Hint: Use CH1-CH2 math mode for differential readings.",
+    "prompt": "Evaluate viva answer. Lab: Lab Instrumentation. Q: Why should oscilloscope ground clips share one node? Student: Channel grounds are tied together internally to earth ground, so different nodes short."
+  }
+]

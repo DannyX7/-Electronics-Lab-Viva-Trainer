@@ -18,8 +18,8 @@ const NAV_ITEMS = [
   { id: "experiments", label: "Lab Experiments", section: "Workspace", icon: FlaskConical },
   { id: "module1", label: "Multimodal Trainer", section: "AI Modules", icon: Mic, tag: "M1" },
   { id: "module2", label: "Custom Transformers", section: "AI Modules", icon: Cpu, tag: "M2" },
-  { id: "module3", label: "Lab Manual RAG", section: "AI Modules", icon: BookOpen, tag: "Day 3" },
-  { id: "module4", label: "Offline Feedback LLM", section: "AI Modules", icon: Sparkles, tag: "Day 4" },
+  { id: "module3", label: "Lab Manual RAG", section: "AI Modules", icon: BookOpen, tag: "M3" },
+  { id: "module4", label: "Offline Feedback LLM", section: "AI Modules", icon: Sparkles, tag: "M4" },
   { id: "scores", label: "Scores & Security", section: "Administration", icon: ShieldCheck },
 ];
 

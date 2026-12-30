@@ -6,8 +6,8 @@ import ExperimentsPage from "./pages/ExperimentsPage";
 import LoginPage from "./pages/LoginPage";
 import Module1Page from "./pages/Module1Page";
 import Module2Page from "./pages/Module2Page";
-import Module3PreviewPage from "./pages/Module3PreviewPage";
-import Module4PreviewPage from "./pages/Module4PreviewPage";
+import Module3Page from "./pages/Module3Page";
+import Module4Page from "./pages/Module4Page";
 import ScoresAdminPage from "./pages/ScoresAdminPage";
 
 const HEALTH_TARGETS = [
@@ -66,8 +66,8 @@ function Workspace() {
       {page === "experiments" && <ExperimentsPage onSelectExperiment={handleSelectExperiment} />}
       {page === "module1" && <Module1Page selectedExperiment={selectedExperiment} />}
       {page === "module2" && <Module2Page selectedExperiment={selectedExperiment} />}
-      {page === "module3" && <Module3PreviewPage />}
-      {page === "module4" && <Module4PreviewPage />}
+      {page === "module3" && <Module3Page selectedExperiment={selectedExperiment} />}
+      {page === "module4" && <Module4Page />}
       {page === "scores" && (
         <ScoresAdminPage serviceHealth={serviceHealth} onRefreshHealth={refreshHealth} />
       )}

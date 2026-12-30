@@ -1,0 +1,1406 @@
+[
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is the closed-loop gain of an inverting LM741 with R_f = 100k and R_in = 10k?",
+    "student_answer": "Plus 11.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-05 LM741 Op-Amp). Question: What is the closed-loop gain of an inverting LM741 with R_f = 100k and R_in = 10k? Answer: Plus 11.",
+    "target": "Verdict: Needs Revision | Key Gap: Used the non-inverting gain formula instead of inverting. | Correction: Inverting gain is A_v = -R_f / R_in = -100k / 10k = -10 (180 deg inverted). | Hint: 1 + R_f/R_in applies only when signal enters the non-inverting pin."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is slew rate in an LM741 op-amp?",
+    "student_answer": "Maximum rate of change of output voltage, about 0.5 V per microsecond.",
+    "verdict_label": "Correct",
+    "prompt": "Evaluate viva answer. Lab: LAB-05 LM741 Op-Amp. Q: What is slew rate in an LM741 op-amp? Student: Maximum rate of change of output voltage, about 0.5 V per microsecond.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 accurate definition and datasheet value. | Correction: Exceeding SR distorts high-frequency sine waves into triangular ramps. | Hint: Mention the condition 2*pi*f*V_peak <= SR."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why did two scope probe ground clips short out the breadboard?",
+    "student_answer": "Because all channel ground clips are internally tied together to earth ground.",
+    "verdict_label": "Correct",
+    "prompt": "Check electronics viva response (Lab Instrumentation). Question: Why did two scope probe ground clips short out the breadboard? Answer: Because all channel ground clips are internally tied together to earth ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 exact safety root cause identified. | Correction: Attach ground clips only to the common circuit reference node (0 V). | Hint: Use math mode CH1 - CH2 for floating differential measurements."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the roll-off rate of a first-order RC filter past cutoff?",
+    "student_answer": "Minus 20 dB per decade.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (LAB-03 RC Low-Pass Filter): What is the roll-off rate of a first-order RC filter past cutoff? Student said: Minus 20 dB per decade.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 attenuation slope is exact. | Correction: Roll-off is -20 dB/decade (equivalently -6 dB/octave). | Hint: Mention that a second-order cascaded stage gives -40 dB/decade."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Explain virtual ground in an inverting op-amp.",
+    "student_answer": "The inverting terminal is physically wired directly to earth ground.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-05 LM741 Op-Amp. Q: Explain virtual ground in an inverting op-amp. Response: The inverting terminal is physically wired directly to earth ground.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused virtual ground with physical ground. | Correction: Negative feedback + huge open-loop gain drive V- to match V+ (0 V) with ~0 input current without a wire to ground. | Hint: Never short pin 2 directly to ground with a jumper wire."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is slew rate in an LM741 op-amp?",
+    "student_answer": "Maximum rate of change of output voltage, about 0.5 V per microsecond.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (LAB-05 LM741 Op-Amp): What is slew rate in an LM741 op-amp? Student said: Maximum rate of change of output voltage, about 0.5 V per microsecond.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 accurate definition and datasheet value. | Correction: Exceeding SR distorts high-frequency sine waves into triangular ramps. | Hint: Mention the condition 2*pi*f*V_peak <= SR."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "How do you compute resistance from a V-I plot?",
+    "student_answer": "Plot voltage on the Y-axis and current on the X-axis; the slope equals R.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (LAB-01 Ohm's Law): How do you compute resistance from a V-I plot? Student said: Plot voltage on the Y-axis and current on the X-axis; the slope equals R.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 core principle stated accurately. | Correction: R = delta V / delta I with voltage in V and current in A (or mA giving k ohm). | Hint: Check that the line passes near the origin to confirm ohmic behavior."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What happens to reverse saturation current of a diode as temperature rises?",
+    "student_answer": "It stays completely constant.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-02 PN Diode (1N4007). Q: What happens to reverse saturation current of a diode as temperature rises? Response: It stays completely constant.",
+    "target": "Verdict: Needs Revision | Key Gap: Ignored thermal carrier generation in reverse bias. | Correction: Reverse saturation leakage current I_S roughly doubles for every 10 C rise in temperature. | Hint: Heat increases minority carrier concentration across the junction."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why use a 10x oscilloscope probe?",
+    "student_answer": "It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "verdict_label": "Correct",
+    "prompt": "Evaluate viva answer. Lab: Lab Instrumentation. Q: Why use a 10x oscilloscope probe? Student: It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 loading reduction clearly explained. | Correction: 10x probe also attenuates voltage by 10x; set scope attenuation menu to 10x. | Hint: Compensate the probe on the 1 kHz CAL square wave first."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "Which operating region is required for linear BJT amplification?",
+    "student_answer": "Active region with Q-point near mid-supply.",
+    "verdict_label": "Correct",
+    "prompt": "Electronics viva feedback [LAB-04 BC547 CE Amplifier] | Q: Which operating region is required for linear BJT amplification? | A: Active region with Q-point near mid-supply.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 region and biasing goal are accurate. | Correction: Keep base-emitter forward-biased (~0.7 V) and collector-base reverse-biased. | Hint: Mid-supply V_CE maximizes symmetrical peak-to-peak swing."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "Why do we wire a 330 ohm resistor in series with an LED?",
+    "student_answer": "To boost the voltage across the LED.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-02 PN Diode (1N4007)): Why do we wire a 330 ohm resistor in series with an LED? Student said: To boost the voltage across the LED.",
+    "target": "Verdict: Needs Revision | Key Gap: Inverted purpose of the series resistor. | Correction: A 330 ohm series resistor limits forward current (~10 mA on 5 V) below the 20 mA max rating. | Hint: Calculate R = (V_supply - V_F) / I_F."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What happens when the emitter bypass capacitor C_E is removed?",
+    "student_answer": "Voltage gain increases sharply.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-04 BC547 CE Amplifier] | Q: What happens when the emitter bypass capacitor C_E is removed? | A: Voltage gain increases sharply.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed effect of removing emitter bypass capacitor. | Correction: Removing C_E keeps R_E unbypassed, lowering gain to -(R_C||R_L)/(r_e + R_E) while improving stability and linearity. | Hint: Negative AC feedback from R_E reduces gain but stabilizes it."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the phase shift of an RC low-pass filter at its cutoff frequency?",
+    "student_answer": "Minus 90 degrees at cutoff.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-03 RC Low-Pass Filter] | Q: What is the phase shift of an RC low-pass filter at its cutoff frequency? | A: Minus 90 degrees at cutoff.",
+    "target": "Verdict: Needs Revision | Key Gap: Stated asymptotic high-frequency phase instead of cutoff phase. | Correction: At f = f_c, phase lag is -45 degrees (-arctan(1) = -45 deg), approaching -90 deg only when f >> f_c. | Hint: At cutoff, X_C equals R so real and imaginary parts are equal."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What gain in dB occurs at the cutoff frequency f_c?",
+    "student_answer": "About 0.707 dB.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-03 RC Low-Pass Filter): What gain in dB occurs at the cutoff frequency f_c? Student said: About 0.707 dB.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused linear magnitude ratio with decibels. | Correction: Linear ratio is 0.707, which equals 20*log10(0.707) = -3.01 dB (-3 dB). | Hint: Always convert voltage ratios using 20*log10(V_out / V_in)."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "How must a digital multimeter be connected to measure DC current?",
+    "student_answer": "In parallel across the resistor while power is on.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (Lab Instrumentation). Q: How must a digital multimeter be connected to measure DC current? Student: In parallel across the resistor while power is on.",
+    "target": "Verdict: Needs Revision | Key Gap: Parallel ammeter connection creates a short circuit and blows the fuse. | Correction: Open the circuit branch and insert the ammeter strictly in series. | Hint: Use parallel connection only for voltage measurements."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "How do you calculate equivalent resistance of two resistors in parallel?",
+    "student_answer": "Just add R1 and R2 together.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-01 Ohm's Law. Q: How do you calculate equivalent resistance of two resistors in parallel? Student: Just add R1 and R2 together.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused series formula with parallel formula. | Correction: 1/R_eq = 1/R1 + 1/R2, so R_eq = (R1*R2)/(R1+R2). | Hint: Remember parallel branches reduce total resistance below the smallest resistor."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What is the purpose of coupling capacitors in a CE stage?",
+    "student_answer": "They block DC bias voltages while passing AC signals to input and load.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (LAB-04 BC547 CE Amplifier): What is the purpose of coupling capacitors in a CE stage? Student said: They block DC bias voltages while passing AC signals to input and load.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 coupling role stated accurately. | Correction: Input/output 10 uF caps isolate DC Q-point from source and load impedances. | Hint: Add that they determine low-frequency cutoff with R_in and R_L."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "How do you compute resistance from a V-I plot?",
+    "student_answer": "Plot voltage on the Y-axis and current on the X-axis; the slope equals R.",
+    "verdict_label": "Correct",
+    "prompt": "Review student answer for LAB-01 Ohm's Law. Q: How do you compute resistance from a V-I plot? Response: Plot voltage on the Y-axis and current on the X-axis; the slope equals R.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 core principle stated accurately. | Correction: R = delta V / delta I with voltage in V and current in A (or mA giving k ohm). | Hint: Check that the line passes near the origin to confirm ohmic behavior."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Why is the negative half of an LM741 output clipped at zero volts?",
+    "student_answer": "Because the resistor values are slightly off by 5 percent.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-05 LM741 Op-Amp). Q: Why is the negative half of an LM741 output clipped at zero volts? Student: Because the resistor values are slightly off by 5 percent.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed missing negative supply rail on pin 4. | Correction: Pin 4 (V-) was likely grounded instead of connected to -12 V dual rail. | Hint: Check both +12 V (pin 7) and -12 V (pin 4) rails with a DMM."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is the closed-loop gain of a non-inverting op-amp?",
+    "student_answer": "A_v = 1 + (R_f / R_in) with zero phase inversion.",
+    "verdict_label": "Correct",
+    "prompt": "Evaluate viva answer. Lab: LAB-05 LM741 Op-Amp. Q: What is the closed-loop gain of a non-inverting op-amp? Student: A_v = 1 + (R_f / R_in) with zero phase inversion.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 formula and phase are exact. | Correction: Output stays in phase with input and input impedance is very high. | Hint: Note that setting R_f = 0 gives a unity-gain voltage follower."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What happens when the emitter bypass capacitor C_E is removed?",
+    "student_answer": "Voltage gain increases sharply.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-04 BC547 CE Amplifier). Q: What happens when the emitter bypass capacitor C_E is removed? Student: Voltage gain increases sharply.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed effect of removing emitter bypass capacitor. | Correction: Removing C_E keeps R_E unbypassed, lowering gain to -(R_C||R_L)/(r_e + R_E) while improving stability and linearity. | Hint: Negative AC feedback from R_E reduces gain but stabilizes it."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the cutoff frequency formula for a first-order RC low-pass filter?",
+    "student_answer": "f_c equals 2 times pi times R times C.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-03 RC Low-Pass Filter. Q: What is the cutoff frequency formula for a first-order RC low-pass filter? Response: f_c equals 2 times pi times R times C.",
+    "target": "Verdict: Needs Revision | Key Gap: Inverted the cutoff frequency formula. | Correction: f_c = 1 / (2 * pi * R * C). For 1k ohm and 0.1 uF, f_c = 1.59 kHz. | Hint: Cutoff frequency must decrease when R or C increases."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Explain virtual ground in an inverting op-amp.",
+    "student_answer": "The inverting terminal is physically wired directly to earth ground.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-05 LM741 Op-Amp): Explain virtual ground in an inverting op-amp. Student said: The inverting terminal is physically wired directly to earth ground.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused virtual ground with physical ground. | Correction: Negative feedback + huge open-loop gain drive V- to match V+ (0 V) with ~0 input current without a wire to ground. | Hint: Never short pin 2 directly to ground with a jumper wire."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What gain in dB occurs at the cutoff frequency f_c?",
+    "student_answer": "About 0.707 dB.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-03 RC Low-Pass Filter). Q: What gain in dB occurs at the cutoff frequency f_c? Student: About 0.707 dB.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused linear magnitude ratio with decibels. | Correction: Linear ratio is 0.707, which equals 20*log10(0.707) = -3.01 dB (-3 dB). | Hint: Always convert voltage ratios using 20*log10(V_out / V_in)."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "How do you identify the cathode of a 1N4007 diode?",
+    "student_answer": "The side with the silver polarity band is the cathode.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (LAB-02 PN Diode (1N4007)): How do you identify the cathode of a 1N4007 diode? Student said: The side with the silver polarity band is the cathode.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 package marking identified properly. | Correction: Silver band marks the cathode (N-side); plain end is the anode (P-side). | Hint: Verify with DMM diode mode (~0.6 V to 0.7 V in forward bias)."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is the closed-loop gain of a non-inverting op-amp?",
+    "student_answer": "A_v = 1 + (R_f / R_in) with zero phase inversion.",
+    "verdict_label": "Correct",
+    "prompt": "Instructor feedback needed (LAB-05 LM741 Op-Amp). Q: What is the closed-loop gain of a non-inverting op-amp? Student: A_v = 1 + (R_f / R_in) with zero phase inversion.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 formula and phase are exact. | Correction: Output stays in phase with input and input impedance is very high. | Hint: Note that setting R_f = 0 gives a unity-gain voltage follower."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "Why do we wire a 330 ohm resistor in series with an LED?",
+    "student_answer": "To boost the voltage across the LED.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-02 PN Diode (1N4007)). Question: Why do we wire a 330 ohm resistor in series with an LED? Answer: To boost the voltage across the LED.",
+    "target": "Verdict: Needs Revision | Key Gap: Inverted purpose of the series resistor. | Correction: A 330 ohm series resistor limits forward current (~10 mA on 5 V) below the 20 mA max rating. | Hint: Calculate R = (V_supply - V_F) / I_F."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the roll-off rate of a first-order RC filter past cutoff?",
+    "student_answer": "Minus 20 dB per decade.",
+    "verdict_label": "Correct",
+    "prompt": "Check electronics viva response (LAB-03 RC Low-Pass Filter). Question: What is the roll-off rate of a first-order RC filter past cutoff? Answer: Minus 20 dB per decade.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 attenuation slope is exact. | Correction: Roll-off is -20 dB/decade (equivalently -6 dB/octave). | Hint: Mention that a second-order cascaded stage gives -40 dB/decade."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is the closed-loop gain of an inverting LM741 with R_f = 100k and R_in = 10k?",
+    "student_answer": "Plus 11.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-05 LM741 Op-Amp): What is the closed-loop gain of an inverting LM741 with R_f = 100k and R_in = 10k? Student said: Plus 11.",
+    "target": "Verdict: Needs Revision | Key Gap: Used the non-inverting gain formula instead of inverting. | Correction: Inverting gain is A_v = -R_f / R_in = -100k / 10k = -10 (180 deg inverted). | Hint: 1 + R_f/R_in applies only when signal enters the non-inverting pin."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the roll-off rate of a first-order RC filter past cutoff?",
+    "student_answer": "Minus 20 dB per decade.",
+    "verdict_label": "Correct",
+    "prompt": "Review student answer for LAB-03 RC Low-Pass Filter. Q: What is the roll-off rate of a first-order RC filter past cutoff? Response: Minus 20 dB per decade.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 attenuation slope is exact. | Correction: Roll-off is -20 dB/decade (equivalently -6 dB/octave). | Hint: Mention that a second-order cascaded stage gives -40 dB/decade."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "Which operating region is required for linear BJT amplification?",
+    "student_answer": "Active region with Q-point near mid-supply.",
+    "verdict_label": "Correct",
+    "prompt": "Evaluate viva answer. Lab: LAB-04 BC547 CE Amplifier. Q: Which operating region is required for linear BJT amplification? Student: Active region with Q-point near mid-supply.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 region and biasing goal are accurate. | Correction: Keep base-emitter forward-biased (~0.7 V) and collector-base reverse-biased. | Hint: Mid-supply V_CE maximizes symmetrical peak-to-peak swing."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Can you measure resistance while the breadboard is powered?",
+    "student_answer": "Yes, as long as the multimeter is on the lowest range.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: Lab Instrumentation. Q: Can you measure resistance while the breadboard is powered? Student: Yes, as long as the multimeter is on the lowest range.",
+    "target": "Verdict: Needs Revision | Key Gap: Active circuit voltage corrupts resistance checks and risks meter damage. | Correction: Always turn power OFF and isolate at least one component leg first. | Hint: Remember ohmmeters inject their own tiny test current."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is slew rate in an LM741 op-amp?",
+    "student_answer": "Maximum rate of change of output voltage, about 0.5 V per microsecond.",
+    "verdict_label": "Correct",
+    "prompt": "Check electronics viva response (LAB-05 LM741 Op-Amp). Question: What is slew rate in an LM741 op-amp? Answer: Maximum rate of change of output voltage, about 0.5 V per microsecond.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 accurate definition and datasheet value. | Correction: Exceeding SR distorts high-frequency sine waves into triangular ramps. | Hint: Mention the condition 2*pi*f*V_peak <= SR."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "How do you calculate equivalent resistance of two resistors in parallel?",
+    "student_answer": "Just add R1 and R2 together.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-01 Ohm's Law] | Q: How do you calculate equivalent resistance of two resistors in parallel? | A: Just add R1 and R2 together.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused series formula with parallel formula. | Correction: 1/R_eq = 1/R1 + 1/R2, so R_eq = (R1*R2)/(R1+R2). | Hint: Remember parallel branches reduce total resistance below the smallest resistor."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Explain virtual ground in an inverting op-amp.",
+    "student_answer": "The inverting terminal is physically wired directly to earth ground.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-05 LM741 Op-Amp] | Q: Explain virtual ground in an inverting op-amp. | A: The inverting terminal is physically wired directly to earth ground.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused virtual ground with physical ground. | Correction: Negative feedback + huge open-loop gain drive V- to match V+ (0 V) with ~0 input current without a wire to ground. | Hint: Never short pin 2 directly to ground with a jumper wire."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "How do you calculate equivalent resistance of two resistors in parallel?",
+    "student_answer": "Just add R1 and R2 together.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-01 Ohm's Law). Q: How do you calculate equivalent resistance of two resistors in parallel? Student: Just add R1 and R2 together.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused series formula with parallel formula. | Correction: 1/R_eq = 1/R1 + 1/R2, so R_eq = (R1*R2)/(R1+R2). | Hint: Remember parallel branches reduce total resistance below the smallest resistor."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is the closed-loop gain of an inverting LM741 with R_f = 100k and R_in = 10k?",
+    "student_answer": "Plus 11.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-05 LM741 Op-Amp. Q: What is the closed-loop gain of an inverting LM741 with R_f = 100k and R_in = 10k? Response: Plus 11.",
+    "target": "Verdict: Needs Revision | Key Gap: Used the non-inverting gain formula instead of inverting. | Correction: Inverting gain is A_v = -R_f / R_in = -100k / 10k = -10 (180 deg inverted). | Hint: 1 + R_f/R_in applies only when signal enters the non-inverting pin."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the forward knee voltage of a silicon 1N4007 diode?",
+    "student_answer": "Around 0.3 volts at room temperature.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-02 PN Diode (1N4007)): What is the forward knee voltage of a silicon 1N4007 diode? Student said: Around 0.3 volts at room temperature.",
+    "target": "Verdict: Needs Revision | Key Gap: Gave germanium knee voltage instead of silicon. | Correction: Silicon 1N4007 knee voltage is ~0.65 V to 0.7 V (germanium is ~0.3 V). | Hint: Match semiconductor material to barrier potential before plotting."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What gain in dB occurs at the cutoff frequency f_c?",
+    "student_answer": "About 0.707 dB.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-03 RC Low-Pass Filter). Question: What gain in dB occurs at the cutoff frequency f_c? Answer: About 0.707 dB.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused linear magnitude ratio with decibels. | Correction: Linear ratio is 0.707, which equals 20*log10(0.707) = -3.01 dB (-3 dB). | Hint: Always convert voltage ratios using 20*log10(V_out / V_in)."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "Why is there a 180 degree phase shift in a common-emitter amplifier?",
+    "student_answer": "It is caused by the coupling capacitors only.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-04 BC547 CE Amplifier. Q: Why is there a 180 degree phase shift in a common-emitter amplifier? Student: It is caused by the coupling capacitors only.",
+    "target": "Verdict: Needs Revision | Key Gap: Attributed signal inversion to coupling capacitors instead of transistor physics. | Correction: Rising base voltage raises I_B and I_C, increasing drop across R_C and pulling V_C = V_CC - I_C*R_C down (180 deg inversion). | Hint: Think about Ohm's law across the collector resistor R_C."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What is the pinout of a BC547 looking at the flat face?",
+    "student_answer": "Emitter, Base, Collector from left to right.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-04 BC547 CE Amplifier. Q: What is the pinout of a BC547 looking at the flat face? Response: Emitter, Base, Collector from left to right.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed Collector and Emitter positions for BC547. | Correction: Flat face toward you, left to right: Pin 1 Collector, Pin 2 Base, Pin 3 Emitter. | Hint: Double-check transistor family; 2N2222 differs from BC547."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Can you measure resistance while the breadboard is powered?",
+    "student_answer": "Yes, as long as the multimeter is on the lowest range.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (Lab Instrumentation). Question: Can you measure resistance while the breadboard is powered? Answer: Yes, as long as the multimeter is on the lowest range.",
+    "target": "Verdict: Needs Revision | Key Gap: Active circuit voltage corrupts resistance checks and risks meter damage. | Correction: Always turn power OFF and isolate at least one component leg first. | Hint: Remember ohmmeters inject their own tiny test current."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the difference between static and dynamic diode resistance?",
+    "student_answer": "Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "verdict_label": "Partially Correct",
+    "prompt": "Evaluate viva answer. Lab: LAB-02 PN Diode (1N4007). Q: What is the difference between static and dynamic diode resistance? Student: Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "target": "Verdict: Partially Correct | Key Gap: Missing unit/region detail that dynamic resistance is much smaller in forward conduction. | Correction: R_DC = V_D / I_D at one point; r_d = delta V_D / delta I_D measures small-signal slope. | Hint: Mention that both are read in the forward knee region."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why did two scope probe ground clips short out the breadboard?",
+    "student_answer": "Because all channel ground clips are internally tied together to earth ground.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (Lab Instrumentation): Why did two scope probe ground clips short out the breadboard? Student said: Because all channel ground clips are internally tied together to earth ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 exact safety root cause identified. | Correction: Attach ground clips only to the common circuit reference node (0 V). | Hint: Use math mode CH1 - CH2 for floating differential measurements."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Why is the negative half of an LM741 output clipped at zero volts?",
+    "student_answer": "Because the resistor values are slightly off by 5 percent.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-05 LM741 Op-Amp). Question: Why is the negative half of an LM741 output clipped at zero volts? Answer: Because the resistor values are slightly off by 5 percent.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed missing negative supply rail on pin 4. | Correction: Pin 4 (V-) was likely grounded instead of connected to -12 V dual rail. | Hint: Check both +12 V (pin 7) and -12 V (pin 4) rails with a DMM."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is the closed-loop gain of a non-inverting op-amp?",
+    "student_answer": "A_v = 1 + (R_f / R_in) with zero phase inversion.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (LAB-05 LM741 Op-Amp): What is the closed-loop gain of a non-inverting op-amp? Student said: A_v = 1 + (R_f / R_in) with zero phase inversion.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 formula and phase are exact. | Correction: Output stays in phase with input and input impedance is very high. | Hint: Note that setting R_f = 0 gives a unity-gain voltage follower."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the forward knee voltage of a silicon 1N4007 diode?",
+    "student_answer": "Around 0.3 volts at room temperature.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-02 PN Diode (1N4007)] | Q: What is the forward knee voltage of a silicon 1N4007 diode? | A: Around 0.3 volts at room temperature.",
+    "target": "Verdict: Needs Revision | Key Gap: Gave germanium knee voltage instead of silicon. | Correction: Silicon 1N4007 knee voltage is ~0.65 V to 0.7 V (germanium is ~0.3 V). | Hint: Match semiconductor material to barrier potential before plotting."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What does the gold 4th band on a carbon-film resistor indicate?",
+    "student_answer": "It indicates 10 percent tolerance.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-01 Ohm's Law. Q: What does the gold 4th band on a carbon-film resistor indicate? Student: It indicates 10 percent tolerance.",
+    "target": "Verdict: Needs Revision | Key Gap: Wrong tolerance percentage for gold. | Correction: A gold 4th band means +-5% tolerance (silver is +-10%). | Hint: Recall gold = 5%, silver = 10%, brown = 1%."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What is the purpose of coupling capacitors in a CE stage?",
+    "student_answer": "They block DC bias voltages while passing AC signals to input and load.",
+    "verdict_label": "Correct",
+    "prompt": "Check electronics viva response (LAB-04 BC547 CE Amplifier). Question: What is the purpose of coupling capacitors in a CE stage? Answer: They block DC bias voltages while passing AC signals to input and load.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 coupling role stated accurately. | Correction: Input/output 10 uF caps isolate DC Q-point from source and load impedances. | Hint: Add that they determine low-frequency cutoff with R_in and R_L."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Can you measure resistance while the breadboard is powered?",
+    "student_answer": "Yes, as long as the multimeter is on the lowest range.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (Lab Instrumentation): Can you measure resistance while the breadboard is powered? Student said: Yes, as long as the multimeter is on the lowest range.",
+    "target": "Verdict: Needs Revision | Key Gap: Active circuit voltage corrupts resistance checks and risks meter damage. | Correction: Always turn power OFF and isolate at least one component leg first. | Hint: Remember ohmmeters inject their own tiny test current."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the cutoff frequency formula for a first-order RC low-pass filter?",
+    "student_answer": "f_c equals 2 times pi times R times C.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-03 RC Low-Pass Filter] | Q: What is the cutoff frequency formula for a first-order RC low-pass filter? | A: f_c equals 2 times pi times R times C.",
+    "target": "Verdict: Needs Revision | Key Gap: Inverted the cutoff frequency formula. | Correction: f_c = 1 / (2 * pi * R * C). For 1k ohm and 0.1 uF, f_c = 1.59 kHz. | Hint: Cutoff frequency must decrease when R or C increases."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What gain in dB occurs at the cutoff frequency f_c?",
+    "student_answer": "About 0.707 dB.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-03 RC Low-Pass Filter. Q: What gain in dB occurs at the cutoff frequency f_c? Student: About 0.707 dB.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused linear magnitude ratio with decibels. | Correction: Linear ratio is 0.707, which equals 20*log10(0.707) = -3.01 dB (-3 dB). | Hint: Always convert voltage ratios using 20*log10(V_out / V_in)."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "Which operating region is required for linear BJT amplification?",
+    "student_answer": "Active region with Q-point near mid-supply.",
+    "verdict_label": "Correct",
+    "prompt": "Check electronics viva response (LAB-04 BC547 CE Amplifier). Question: Which operating region is required for linear BJT amplification? Answer: Active region with Q-point near mid-supply.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 region and biasing goal are accurate. | Correction: Keep base-emitter forward-biased (~0.7 V) and collector-base reverse-biased. | Hint: Mid-supply V_CE maximizes symmetrical peak-to-peak swing."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the roll-off rate of a first-order RC filter past cutoff?",
+    "student_answer": "Minus 20 dB per decade.",
+    "verdict_label": "Correct",
+    "prompt": "Evaluate viva answer. Lab: LAB-03 RC Low-Pass Filter. Q: What is the roll-off rate of a first-order RC filter past cutoff? Student: Minus 20 dB per decade.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 attenuation slope is exact. | Correction: Roll-off is -20 dB/decade (equivalently -6 dB/octave). | Hint: Mention that a second-order cascaded stage gives -40 dB/decade."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "Why is a carbon resistor rated at 0.25 W?",
+    "student_answer": "It is the maximum safe power it can dissipate without overheating.",
+    "verdict_label": "Correct",
+    "prompt": "Electronics viva feedback [LAB-01 Ohm's Law] | Q: Why is a carbon resistor rated at 0.25 W? | A: It is the maximum safe power it can dissipate without overheating.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 rating meaning is accurate. | Correction: Keep P = I^2 * R <= 0.25 W during bench trials. | Hint: Always check resistor power before raising DC voltage."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why use a 10x oscilloscope probe?",
+    "student_answer": "It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "verdict_label": "Correct",
+    "prompt": "Instructor feedback needed (Lab Instrumentation). Q: Why use a 10x oscilloscope probe? Student: It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 loading reduction clearly explained. | Correction: 10x probe also attenuates voltage by 10x; set scope attenuation menu to 10x. | Hint: Compensate the probe on the 1 kHz CAL square wave first."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is the closed-loop gain of a non-inverting op-amp?",
+    "student_answer": "A_v = 1 + (R_f / R_in) with zero phase inversion.",
+    "verdict_label": "Correct",
+    "prompt": "Review student answer for LAB-05 LM741 Op-Amp. Q: What is the closed-loop gain of a non-inverting op-amp? Response: A_v = 1 + (R_f / R_in) with zero phase inversion.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 formula and phase are exact. | Correction: Output stays in phase with input and input impedance is very high. | Hint: Note that setting R_f = 0 gives a unity-gain voltage follower."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What happens to reverse saturation current of a diode as temperature rises?",
+    "student_answer": "It stays completely constant.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-02 PN Diode (1N4007)] | Q: What happens to reverse saturation current of a diode as temperature rises? | A: It stays completely constant.",
+    "target": "Verdict: Needs Revision | Key Gap: Ignored thermal carrier generation in reverse bias. | Correction: Reverse saturation leakage current I_S roughly doubles for every 10 C rise in temperature. | Hint: Heat increases minority carrier concentration across the junction."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "How must a digital multimeter be connected to measure DC current?",
+    "student_answer": "In parallel across the resistor while power is on.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [Lab Instrumentation] | Q: How must a digital multimeter be connected to measure DC current? | A: In parallel across the resistor while power is on.",
+    "target": "Verdict: Needs Revision | Key Gap: Parallel ammeter connection creates a short circuit and blows the fuse. | Correction: Open the circuit branch and insert the ammeter strictly in series. | Hint: Use parallel connection only for voltage measurements."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "How do you calculate equivalent resistance of two resistors in parallel?",
+    "student_answer": "Just add R1 and R2 together.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-01 Ohm's Law. Q: How do you calculate equivalent resistance of two resistors in parallel? Response: Just add R1 and R2 together.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused series formula with parallel formula. | Correction: 1/R_eq = 1/R1 + 1/R2, so R_eq = (R1*R2)/(R1+R2). | Hint: Remember parallel branches reduce total resistance below the smallest resistor."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is the closed-loop gain of an inverting LM741 with R_f = 100k and R_in = 10k?",
+    "student_answer": "Plus 11.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-05 LM741 Op-Amp. Q: What is the closed-loop gain of an inverting LM741 with R_f = 100k and R_in = 10k? Student: Plus 11.",
+    "target": "Verdict: Needs Revision | Key Gap: Used the non-inverting gain formula instead of inverting. | Correction: Inverting gain is A_v = -R_f / R_in = -100k / 10k = -10 (180 deg inverted). | Hint: 1 + R_f/R_in applies only when signal enters the non-inverting pin."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why use a 10x oscilloscope probe?",
+    "student_answer": "It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "verdict_label": "Correct",
+    "prompt": "Review student answer for Lab Instrumentation. Q: Why use a 10x oscilloscope probe? Response: It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 loading reduction clearly explained. | Correction: 10x probe also attenuates voltage by 10x; set scope attenuation menu to 10x. | Hint: Compensate the probe on the 1 kHz CAL square wave first."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "How do you identify the cathode of a 1N4007 diode?",
+    "student_answer": "The side with the silver polarity band is the cathode.",
+    "verdict_label": "Correct",
+    "prompt": "Instructor feedback needed (LAB-02 PN Diode (1N4007)). Q: How do you identify the cathode of a 1N4007 diode? Student: The side with the silver polarity band is the cathode.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 package marking identified properly. | Correction: Silver band marks the cathode (N-side); plain end is the anode (P-side). | Hint: Verify with DMM diode mode (~0.6 V to 0.7 V in forward bias)."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "Which operating region is required for linear BJT amplification?",
+    "student_answer": "Active region with Q-point near mid-supply.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (LAB-04 BC547 CE Amplifier): Which operating region is required for linear BJT amplification? Student said: Active region with Q-point near mid-supply.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 region and biasing goal are accurate. | Correction: Keep base-emitter forward-biased (~0.7 V) and collector-base reverse-biased. | Hint: Mid-supply V_CE maximizes symmetrical peak-to-peak swing."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why did two scope probe ground clips short out the breadboard?",
+    "student_answer": "Because all channel ground clips are internally tied together to earth ground.",
+    "verdict_label": "Correct",
+    "prompt": "Review student answer for Lab Instrumentation. Q: Why did two scope probe ground clips short out the breadboard? Response: Because all channel ground clips are internally tied together to earth ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 exact safety root cause identified. | Correction: Attach ground clips only to the common circuit reference node (0 V). | Hint: Use math mode CH1 - CH2 for floating differential measurements."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is slew rate in an LM741 op-amp?",
+    "student_answer": "Maximum rate of change of output voltage, about 0.5 V per microsecond.",
+    "verdict_label": "Correct",
+    "prompt": "Electronics viva feedback [LAB-05 LM741 Op-Amp] | Q: What is slew rate in an LM741 op-amp? | A: Maximum rate of change of output voltage, about 0.5 V per microsecond.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 accurate definition and datasheet value. | Correction: Exceeding SR distorts high-frequency sine waves into triangular ramps. | Hint: Mention the condition 2*pi*f*V_peak <= SR."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Explain virtual ground in an inverting op-amp.",
+    "student_answer": "The inverting terminal is physically wired directly to earth ground.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-05 LM741 Op-Amp. Q: Explain virtual ground in an inverting op-amp. Student: The inverting terminal is physically wired directly to earth ground.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused virtual ground with physical ground. | Correction: Negative feedback + huge open-loop gain drive V- to match V+ (0 V) with ~0 input current without a wire to ground. | Hint: Never short pin 2 directly to ground with a jumper wire."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What happens when the emitter bypass capacitor C_E is removed?",
+    "student_answer": "Voltage gain increases sharply.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-04 BC547 CE Amplifier. Q: What happens when the emitter bypass capacitor C_E is removed? Response: Voltage gain increases sharply.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed effect of removing emitter bypass capacitor. | Correction: Removing C_E keeps R_E unbypassed, lowering gain to -(R_C||R_L)/(r_e + R_E) while improving stability and linearity. | Hint: Negative AC feedback from R_E reduces gain but stabilizes it."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What is the pinout of a BC547 looking at the flat face?",
+    "student_answer": "Emitter, Base, Collector from left to right.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-04 BC547 CE Amplifier). Q: What is the pinout of a BC547 looking at the flat face? Student: Emitter, Base, Collector from left to right.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed Collector and Emitter positions for BC547. | Correction: Flat face toward you, left to right: Pin 1 Collector, Pin 2 Base, Pin 3 Emitter. | Hint: Double-check transistor family; 2N2222 differs from BC547."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Why is the negative half of an LM741 output clipped at zero volts?",
+    "student_answer": "Because the resistor values are slightly off by 5 percent.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-05 LM741 Op-Amp] | Q: Why is the negative half of an LM741 output clipped at zero volts? | A: Because the resistor values are slightly off by 5 percent.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed missing negative supply rail on pin 4. | Correction: Pin 4 (V-) was likely grounded instead of connected to -12 V dual rail. | Hint: Check both +12 V (pin 7) and -12 V (pin 4) rails with a DMM."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why did two scope probe ground clips short out the breadboard?",
+    "student_answer": "Because all channel ground clips are internally tied together to earth ground.",
+    "verdict_label": "Correct",
+    "prompt": "Instructor feedback needed (Lab Instrumentation). Q: Why did two scope probe ground clips short out the breadboard? Student: Because all channel ground clips are internally tied together to earth ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 exact safety root cause identified. | Correction: Attach ground clips only to the common circuit reference node (0 V). | Hint: Use math mode CH1 - CH2 for floating differential measurements."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What is the pinout of a BC547 looking at the flat face?",
+    "student_answer": "Emitter, Base, Collector from left to right.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-04 BC547 CE Amplifier] | Q: What is the pinout of a BC547 looking at the flat face? | A: Emitter, Base, Collector from left to right.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed Collector and Emitter positions for BC547. | Correction: Flat face toward you, left to right: Pin 1 Collector, Pin 2 Base, Pin 3 Emitter. | Hint: Double-check transistor family; 2N2222 differs from BC547."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Why is the negative half of an LM741 output clipped at zero volts?",
+    "student_answer": "Because the resistor values are slightly off by 5 percent.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-05 LM741 Op-Amp): Why is the negative half of an LM741 output clipped at zero volts? Student said: Because the resistor values are slightly off by 5 percent.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed missing negative supply rail on pin 4. | Correction: Pin 4 (V-) was likely grounded instead of connected to -12 V dual rail. | Hint: Check both +12 V (pin 7) and -12 V (pin 4) rails with a DMM."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "Why is there a 180 degree phase shift in a common-emitter amplifier?",
+    "student_answer": "It is caused by the coupling capacitors only.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-04 BC547 CE Amplifier] | Q: Why is there a 180 degree phase shift in a common-emitter amplifier? | A: It is caused by the coupling capacitors only.",
+    "target": "Verdict: Needs Revision | Key Gap: Attributed signal inversion to coupling capacitors instead of transistor physics. | Correction: Rising base voltage raises I_B and I_C, increasing drop across R_C and pulling V_C = V_CC - I_C*R_C down (180 deg inversion). | Hint: Think about Ohm's law across the collector resistor R_C."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the phase shift of an RC low-pass filter at its cutoff frequency?",
+    "student_answer": "Minus 90 degrees at cutoff.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-03 RC Low-Pass Filter): What is the phase shift of an RC low-pass filter at its cutoff frequency? Student said: Minus 90 degrees at cutoff.",
+    "target": "Verdict: Needs Revision | Key Gap: Stated asymptotic high-frequency phase instead of cutoff phase. | Correction: At f = f_c, phase lag is -45 degrees (-arctan(1) = -45 deg), approaching -90 deg only when f >> f_c. | Hint: At cutoff, X_C equals R so real and imaginary parts are equal."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What does the gold 4th band on a carbon-film resistor indicate?",
+    "student_answer": "It indicates 10 percent tolerance.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-01 Ohm's Law] | Q: What does the gold 4th band on a carbon-film resistor indicate? | A: It indicates 10 percent tolerance.",
+    "target": "Verdict: Needs Revision | Key Gap: Wrong tolerance percentage for gold. | Correction: A gold 4th band means +-5% tolerance (silver is +-10%). | Hint: Recall gold = 5%, silver = 10%, brown = 1%."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Can you measure resistance while the breadboard is powered?",
+    "student_answer": "Yes, as long as the multimeter is on the lowest range.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (Lab Instrumentation). Q: Can you measure resistance while the breadboard is powered? Student: Yes, as long as the multimeter is on the lowest range.",
+    "target": "Verdict: Needs Revision | Key Gap: Active circuit voltage corrupts resistance checks and risks meter damage. | Correction: Always turn power OFF and isolate at least one component leg first. | Hint: Remember ohmmeters inject their own tiny test current."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the roll-off rate of a first-order RC filter past cutoff?",
+    "student_answer": "Minus 20 dB per decade.",
+    "verdict_label": "Correct",
+    "prompt": "Instructor feedback needed (LAB-03 RC Low-Pass Filter). Q: What is the roll-off rate of a first-order RC filter past cutoff? Student: Minus 20 dB per decade.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 attenuation slope is exact. | Correction: Roll-off is -20 dB/decade (equivalently -6 dB/octave). | Hint: Mention that a second-order cascaded stage gives -40 dB/decade."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What happens to resistor power dissipation if voltage doubles across the same resistor?",
+    "student_answer": "Power also doubles linearly.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-01 Ohm's Law] | Q: What happens to resistor power dissipation if voltage doubles across the same resistor? | A: Power also doubles linearly.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed quadratic dependence of power on voltage. | Correction: P = V^2 / R, so doubling V quadruples power dissipation (4x). | Hint: Substitute 2V into P = V^2 / R before simplifying."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What gain in dB occurs at the cutoff frequency f_c?",
+    "student_answer": "About 0.707 dB.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-03 RC Low-Pass Filter. Q: What gain in dB occurs at the cutoff frequency f_c? Response: About 0.707 dB.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused linear magnitude ratio with decibels. | Correction: Linear ratio is 0.707, which equals 20*log10(0.707) = -3.01 dB (-3 dB). | Hint: Always convert voltage ratios using 20*log10(V_out / V_in)."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is slew rate in an LM741 op-amp?",
+    "student_answer": "Maximum rate of change of output voltage, about 0.5 V per microsecond.",
+    "verdict_label": "Correct",
+    "prompt": "Review student answer for LAB-05 LM741 Op-Amp. Q: What is slew rate in an LM741 op-amp? Response: Maximum rate of change of output voltage, about 0.5 V per microsecond.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 accurate definition and datasheet value. | Correction: Exceeding SR distorts high-frequency sine waves into triangular ramps. | Hint: Mention the condition 2*pi*f*V_peak <= SR."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "Why does a low-pass RC filter attenuate high-frequency signals?",
+    "student_answer": "Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "verdict_label": "Correct",
+    "prompt": "Instructor feedback needed (LAB-03 RC Low-Pass Filter). Q: Why does a low-pass RC filter attenuate high-frequency signals? Student: Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 clear physical explanation. | Correction: X_C = 1 / (2 * pi * f * C) shrinks at high f, creating a small shunt impedance. | Hint: You can also note voltage division between R and X_C."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the forward knee voltage of a silicon 1N4007 diode?",
+    "student_answer": "Around 0.3 volts at room temperature.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-02 PN Diode (1N4007). Q: What is the forward knee voltage of a silicon 1N4007 diode? Response: Around 0.3 volts at room temperature.",
+    "target": "Verdict: Needs Revision | Key Gap: Gave germanium knee voltage instead of silicon. | Correction: Silicon 1N4007 knee voltage is ~0.65 V to 0.7 V (germanium is ~0.3 V). | Hint: Match semiconductor material to barrier potential before plotting."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "Why does a low-pass RC filter attenuate high-frequency signals?",
+    "student_answer": "Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "verdict_label": "Correct",
+    "prompt": "Check electronics viva response (LAB-03 RC Low-Pass Filter). Question: Why does a low-pass RC filter attenuate high-frequency signals? Answer: Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 clear physical explanation. | Correction: X_C = 1 / (2 * pi * f * C) shrinks at high f, creating a small shunt impedance. | Hint: You can also note voltage division between R and X_C."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Can you measure resistance while the breadboard is powered?",
+    "student_answer": "Yes, as long as the multimeter is on the lowest range.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [Lab Instrumentation] | Q: Can you measure resistance while the breadboard is powered? | A: Yes, as long as the multimeter is on the lowest range.",
+    "target": "Verdict: Needs Revision | Key Gap: Active circuit voltage corrupts resistance checks and risks meter damage. | Correction: Always turn power OFF and isolate at least one component leg first. | Hint: Remember ohmmeters inject their own tiny test current."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "Why do we wire a 330 ohm resistor in series with an LED?",
+    "student_answer": "To boost the voltage across the LED.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-02 PN Diode (1N4007)] | Q: Why do we wire a 330 ohm resistor in series with an LED? | A: To boost the voltage across the LED.",
+    "target": "Verdict: Needs Revision | Key Gap: Inverted purpose of the series resistor. | Correction: A 330 ohm series resistor limits forward current (~10 mA on 5 V) below the 20 mA max rating. | Hint: Calculate R = (V_supply - V_F) / I_F."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "Why do we wire a 330 ohm resistor in series with an LED?",
+    "student_answer": "To boost the voltage across the LED.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-02 PN Diode (1N4007)). Q: Why do we wire a 330 ohm resistor in series with an LED? Student: To boost the voltage across the LED.",
+    "target": "Verdict: Needs Revision | Key Gap: Inverted purpose of the series resistor. | Correction: A 330 ohm series resistor limits forward current (~10 mA on 5 V) below the 20 mA max rating. | Hint: Calculate R = (V_supply - V_F) / I_F."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Why is the negative half of an LM741 output clipped at zero volts?",
+    "student_answer": "Because the resistor values are slightly off by 5 percent.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-05 LM741 Op-Amp. Q: Why is the negative half of an LM741 output clipped at zero volts? Student: Because the resistor values are slightly off by 5 percent.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed missing negative supply rail on pin 4. | Correction: Pin 4 (V-) was likely grounded instead of connected to -12 V dual rail. | Hint: Check both +12 V (pin 7) and -12 V (pin 4) rails with a DMM."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "Why do we wire a 330 ohm resistor in series with an LED?",
+    "student_answer": "To boost the voltage across the LED.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-02 PN Diode (1N4007). Q: Why do we wire a 330 ohm resistor in series with an LED? Response: To boost the voltage across the LED.",
+    "target": "Verdict: Needs Revision | Key Gap: Inverted purpose of the series resistor. | Correction: A 330 ohm series resistor limits forward current (~10 mA on 5 V) below the 20 mA max rating. | Hint: Calculate R = (V_supply - V_F) / I_F."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "Which operating region is required for linear BJT amplification?",
+    "student_answer": "Active region with Q-point near mid-supply.",
+    "verdict_label": "Correct",
+    "prompt": "Review student answer for LAB-04 BC547 CE Amplifier. Q: Which operating region is required for linear BJT amplification? Response: Active region with Q-point near mid-supply.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 region and biasing goal are accurate. | Correction: Keep base-emitter forward-biased (~0.7 V) and collector-base reverse-biased. | Hint: Mid-supply V_CE maximizes symmetrical peak-to-peak swing."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What gain in dB occurs at the cutoff frequency f_c?",
+    "student_answer": "About 0.707 dB.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Electronics viva feedback [LAB-03 RC Low-Pass Filter] | Q: What gain in dB occurs at the cutoff frequency f_c? | A: About 0.707 dB.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused linear magnitude ratio with decibels. | Correction: Linear ratio is 0.707, which equals 20*log10(0.707) = -3.01 dB (-3 dB). | Hint: Always convert voltage ratios using 20*log10(V_out / V_in)."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the difference between static and dynamic diode resistance?",
+    "student_answer": "Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "verdict_label": "Partially Correct",
+    "prompt": "Review student answer for LAB-02 PN Diode (1N4007). Q: What is the difference between static and dynamic diode resistance? Response: Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "target": "Verdict: Partially Correct | Key Gap: Missing unit/region detail that dynamic resistance is much smaller in forward conduction. | Correction: R_DC = V_D / I_D at one point; r_d = delta V_D / delta I_D measures small-signal slope. | Hint: Mention that both are read in the forward knee region."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "How do you convert sine wave V_pp to V_rms?",
+    "student_answer": "Divide peak-to-peak voltage by 2.",
+    "verdict_label": "Partially Correct",
+    "prompt": "Instructor feedback needed (Lab Instrumentation). Q: How do you convert sine wave V_pp to V_rms? Student: Divide peak-to-peak voltage by 2.",
+    "target": "Verdict: Partially Correct | Key Gap: Stopped at peak voltage V_peak instead of RMS. | Correction: First V_peak = V_pp / 2, then V_rms = V_peak / sqrt(2) = 0.707 * V_peak. | Hint: For 10 Vpp sine, V_peak = 5 V and V_rms = 3.54 V."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What happens to reverse saturation current of a diode as temperature rises?",
+    "student_answer": "It stays completely constant.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-02 PN Diode (1N4007). Q: What happens to reverse saturation current of a diode as temperature rises? Student: It stays completely constant.",
+    "target": "Verdict: Needs Revision | Key Gap: Ignored thermal carrier generation in reverse bias. | Correction: Reverse saturation leakage current I_S roughly doubles for every 10 C rise in temperature. | Hint: Heat increases minority carrier concentration across the junction."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "How do you compute resistance from a V-I plot?",
+    "student_answer": "Plot voltage on the Y-axis and current on the X-axis; the slope equals R.",
+    "verdict_label": "Correct",
+    "prompt": "Evaluate viva answer. Lab: LAB-01 Ohm's Law. Q: How do you compute resistance from a V-I plot? Student: Plot voltage on the Y-axis and current on the X-axis; the slope equals R.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 core principle stated accurately. | Correction: R = delta V / delta I with voltage in V and current in A (or mA giving k ohm). | Hint: Check that the line passes near the origin to confirm ohmic behavior."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What is the pinout of a BC547 looking at the flat face?",
+    "student_answer": "Emitter, Base, Collector from left to right.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-04 BC547 CE Amplifier): What is the pinout of a BC547 looking at the flat face? Student said: Emitter, Base, Collector from left to right.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed Collector and Emitter positions for BC547. | Correction: Flat face toward you, left to right: Pin 1 Collector, Pin 2 Base, Pin 3 Emitter. | Hint: Double-check transistor family; 2N2222 differs from BC547."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is the closed-loop gain of an inverting LM741 with R_f = 100k and R_in = 10k?",
+    "student_answer": "Plus 11.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-05 LM741 Op-Amp). Q: What is the closed-loop gain of an inverting LM741 with R_f = 100k and R_in = 10k? Student: Plus 11.",
+    "target": "Verdict: Needs Revision | Key Gap: Used the non-inverting gain formula instead of inverting. | Correction: Inverting gain is A_v = -R_f / R_in = -100k / 10k = -10 (180 deg inverted). | Hint: 1 + R_f/R_in applies only when signal enters the non-inverting pin."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What is the pinout of a BC547 looking at the flat face?",
+    "student_answer": "Emitter, Base, Collector from left to right.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-04 BC547 CE Amplifier). Question: What is the pinout of a BC547 looking at the flat face? Answer: Emitter, Base, Collector from left to right.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed Collector and Emitter positions for BC547. | Correction: Flat face toward you, left to right: Pin 1 Collector, Pin 2 Base, Pin 3 Emitter. | Hint: Double-check transistor family; 2N2222 differs from BC547."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What happens to resistor power dissipation if voltage doubles across the same resistor?",
+    "student_answer": "Power also doubles linearly.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-01 Ohm's Law. Q: What happens to resistor power dissipation if voltage doubles across the same resistor? Response: Power also doubles linearly.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed quadratic dependence of power on voltage. | Correction: P = V^2 / R, so doubling V quadruples power dissipation (4x). | Hint: Substitute 2V into P = V^2 / R before simplifying."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "How do you identify the cathode of a 1N4007 diode?",
+    "student_answer": "The side with the silver polarity band is the cathode.",
+    "verdict_label": "Correct",
+    "prompt": "Check electronics viva response (LAB-02 PN Diode (1N4007)). Question: How do you identify the cathode of a 1N4007 diode? Answer: The side with the silver polarity band is the cathode.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 package marking identified properly. | Correction: Silver band marks the cathode (N-side); plain end is the anode (P-side). | Hint: Verify with DMM diode mode (~0.6 V to 0.7 V in forward bias)."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What happens when the emitter bypass capacitor C_E is removed?",
+    "student_answer": "Voltage gain increases sharply.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-04 BC547 CE Amplifier): What happens when the emitter bypass capacitor C_E is removed? Student said: Voltage gain increases sharply.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed effect of removing emitter bypass capacitor. | Correction: Removing C_E keeps R_E unbypassed, lowering gain to -(R_C||R_L)/(r_e + R_E) while improving stability and linearity. | Hint: Negative AC feedback from R_E reduces gain but stabilizes it."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "Why is a carbon resistor rated at 0.25 W?",
+    "student_answer": "It is the maximum safe power it can dissipate without overheating.",
+    "verdict_label": "Correct",
+    "prompt": "Instructor feedback needed (LAB-01 Ohm's Law). Q: Why is a carbon resistor rated at 0.25 W? Student: It is the maximum safe power it can dissipate without overheating.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 rating meaning is accurate. | Correction: Keep P = I^2 * R <= 0.25 W during bench trials. | Hint: Always check resistor power before raising DC voltage."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "Why does a low-pass RC filter attenuate high-frequency signals?",
+    "student_answer": "Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "verdict_label": "Correct",
+    "prompt": "Evaluate viva answer. Lab: LAB-03 RC Low-Pass Filter. Q: Why does a low-pass RC filter attenuate high-frequency signals? Student: Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 clear physical explanation. | Correction: X_C = 1 / (2 * pi * f * C) shrinks at high f, creating a small shunt impedance. | Hint: You can also note voltage division between R and X_C."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Why is the negative half of an LM741 output clipped at zero volts?",
+    "student_answer": "Because the resistor values are slightly off by 5 percent.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-05 LM741 Op-Amp. Q: Why is the negative half of an LM741 output clipped at zero volts? Response: Because the resistor values are slightly off by 5 percent.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed missing negative supply rail on pin 4. | Correction: Pin 4 (V-) was likely grounded instead of connected to -12 V dual rail. | Hint: Check both +12 V (pin 7) and -12 V (pin 4) rails with a DMM."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "How do you compute resistance from a V-I plot?",
+    "student_answer": "Plot voltage on the Y-axis and current on the X-axis; the slope equals R.",
+    "verdict_label": "Correct",
+    "prompt": "Instructor feedback needed (LAB-01 Ohm's Law). Q: How do you compute resistance from a V-I plot? Student: Plot voltage on the Y-axis and current on the X-axis; the slope equals R.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 core principle stated accurately. | Correction: R = delta V / delta I with voltage in V and current in A (or mA giving k ohm). | Hint: Check that the line passes near the origin to confirm ohmic behavior."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What happens to reverse saturation current of a diode as temperature rises?",
+    "student_answer": "It stays completely constant.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-02 PN Diode (1N4007)). Question: What happens to reverse saturation current of a diode as temperature rises? Answer: It stays completely constant.",
+    "target": "Verdict: Needs Revision | Key Gap: Ignored thermal carrier generation in reverse bias. | Correction: Reverse saturation leakage current I_S roughly doubles for every 10 C rise in temperature. | Hint: Heat increases minority carrier concentration across the junction."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "Why is there a 180 degree phase shift in a common-emitter amplifier?",
+    "student_answer": "It is caused by the coupling capacitors only.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-04 BC547 CE Amplifier): Why is there a 180 degree phase shift in a common-emitter amplifier? Student said: It is caused by the coupling capacitors only.",
+    "target": "Verdict: Needs Revision | Key Gap: Attributed signal inversion to coupling capacitors instead of transistor physics. | Correction: Rising base voltage raises I_B and I_C, increasing drop across R_C and pulling V_C = V_CC - I_C*R_C down (180 deg inversion). | Hint: Think about Ohm's law across the collector resistor R_C."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the roll-off rate of a first-order RC filter past cutoff?",
+    "student_answer": "Minus 20 dB per decade.",
+    "verdict_label": "Correct",
+    "prompt": "Electronics viva feedback [LAB-03 RC Low-Pass Filter] | Q: What is the roll-off rate of a first-order RC filter past cutoff? | A: Minus 20 dB per decade.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 attenuation slope is exact. | Correction: Roll-off is -20 dB/decade (equivalently -6 dB/octave). | Hint: Mention that a second-order cascaded stage gives -40 dB/decade."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What does the gold 4th band on a carbon-film resistor indicate?",
+    "student_answer": "It indicates 10 percent tolerance.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-01 Ohm's Law): What does the gold 4th band on a carbon-film resistor indicate? Student said: It indicates 10 percent tolerance.",
+    "target": "Verdict: Needs Revision | Key Gap: Wrong tolerance percentage for gold. | Correction: A gold 4th band means +-5% tolerance (silver is +-10%). | Hint: Recall gold = 5%, silver = 10%, brown = 1%."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What happens when the emitter bypass capacitor C_E is removed?",
+    "student_answer": "Voltage gain increases sharply.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-04 BC547 CE Amplifier. Q: What happens when the emitter bypass capacitor C_E is removed? Student: Voltage gain increases sharply.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed effect of removing emitter bypass capacitor. | Correction: Removing C_E keeps R_E unbypassed, lowering gain to -(R_C||R_L)/(r_e + R_E) while improving stability and linearity. | Hint: Negative AC feedback from R_E reduces gain but stabilizes it."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the forward knee voltage of a silicon 1N4007 diode?",
+    "student_answer": "Around 0.3 volts at room temperature.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-02 PN Diode (1N4007)). Question: What is the forward knee voltage of a silicon 1N4007 diode? Answer: Around 0.3 volts at room temperature.",
+    "target": "Verdict: Needs Revision | Key Gap: Gave germanium knee voltage instead of silicon. | Correction: Silicon 1N4007 knee voltage is ~0.65 V to 0.7 V (germanium is ~0.3 V). | Hint: Match semiconductor material to barrier potential before plotting."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What is the purpose of coupling capacitors in a CE stage?",
+    "student_answer": "They block DC bias voltages while passing AC signals to input and load.",
+    "verdict_label": "Correct",
+    "prompt": "Electronics viva feedback [LAB-04 BC547 CE Amplifier] | Q: What is the purpose of coupling capacitors in a CE stage? | A: They block DC bias voltages while passing AC signals to input and load.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 coupling role stated accurately. | Correction: Input/output 10 uF caps isolate DC Q-point from source and load impedances. | Hint: Add that they determine low-frequency cutoff with R_in and R_L."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What happens to resistor power dissipation if voltage doubles across the same resistor?",
+    "student_answer": "Power also doubles linearly.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-01 Ohm's Law). Q: What happens to resistor power dissipation if voltage doubles across the same resistor? Student: Power also doubles linearly.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed quadratic dependence of power on voltage. | Correction: P = V^2 / R, so doubling V quadruples power dissipation (4x). | Hint: Substitute 2V into P = V^2 / R before simplifying."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the phase shift of an RC low-pass filter at its cutoff frequency?",
+    "student_answer": "Minus 90 degrees at cutoff.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-03 RC Low-Pass Filter). Question: What is the phase shift of an RC low-pass filter at its cutoff frequency? Answer: Minus 90 degrees at cutoff.",
+    "target": "Verdict: Needs Revision | Key Gap: Stated asymptotic high-frequency phase instead of cutoff phase. | Correction: At f = f_c, phase lag is -45 degrees (-arctan(1) = -45 deg), approaching -90 deg only when f >> f_c. | Hint: At cutoff, X_C equals R so real and imaginary parts are equal."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "Why does a low-pass RC filter attenuate high-frequency signals?",
+    "student_answer": "Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "verdict_label": "Correct",
+    "prompt": "Review student answer for LAB-03 RC Low-Pass Filter. Q: Why does a low-pass RC filter attenuate high-frequency signals? Response: Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 clear physical explanation. | Correction: X_C = 1 / (2 * pi * f * C) shrinks at high f, creating a small shunt impedance. | Hint: You can also note voltage division between R and X_C."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "Why is there a 180 degree phase shift in a common-emitter amplifier?",
+    "student_answer": "It is caused by the coupling capacitors only.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-04 BC547 CE Amplifier). Question: Why is there a 180 degree phase shift in a common-emitter amplifier? Answer: It is caused by the coupling capacitors only.",
+    "target": "Verdict: Needs Revision | Key Gap: Attributed signal inversion to coupling capacitors instead of transistor physics. | Correction: Rising base voltage raises I_B and I_C, increasing drop across R_C and pulling V_C = V_CC - I_C*R_C down (180 deg inversion). | Hint: Think about Ohm's law across the collector resistor R_C."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "Why is a carbon resistor rated at 0.25 W?",
+    "student_answer": "It is the maximum safe power it can dissipate without overheating.",
+    "verdict_label": "Correct",
+    "prompt": "Evaluate viva answer. Lab: LAB-01 Ohm's Law. Q: Why is a carbon resistor rated at 0.25 W? Student: It is the maximum safe power it can dissipate without overheating.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 rating meaning is accurate. | Correction: Keep P = I^2 * R <= 0.25 W during bench trials. | Hint: Always check resistor power before raising DC voltage."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What happens when the emitter bypass capacitor C_E is removed?",
+    "student_answer": "Voltage gain increases sharply.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-04 BC547 CE Amplifier). Question: What happens when the emitter bypass capacitor C_E is removed? Answer: Voltage gain increases sharply.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed effect of removing emitter bypass capacitor. | Correction: Removing C_E keeps R_E unbypassed, lowering gain to -(R_C||R_L)/(r_e + R_E) while improving stability and linearity. | Hint: Negative AC feedback from R_E reduces gain but stabilizes it."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why use a 10x oscilloscope probe?",
+    "student_answer": "It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "verdict_label": "Correct",
+    "prompt": "Electronics viva feedback [Lab Instrumentation] | Q: Why use a 10x oscilloscope probe? | A: It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 loading reduction clearly explained. | Correction: 10x probe also attenuates voltage by 10x; set scope attenuation menu to 10x. | Hint: Compensate the probe on the 1 kHz CAL square wave first."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "How do you convert sine wave V_pp to V_rms?",
+    "student_answer": "Divide peak-to-peak voltage by 2.",
+    "verdict_label": "Partially Correct",
+    "prompt": "Review student answer for Lab Instrumentation. Q: How do you convert sine wave V_pp to V_rms? Response: Divide peak-to-peak voltage by 2.",
+    "target": "Verdict: Partially Correct | Key Gap: Stopped at peak voltage V_peak instead of RMS. | Correction: First V_peak = V_pp / 2, then V_rms = V_peak / sqrt(2) = 0.707 * V_peak. | Hint: For 10 Vpp sine, V_peak = 5 V and V_rms = 3.54 V."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "Why does a low-pass RC filter attenuate high-frequency signals?",
+    "student_answer": "Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (LAB-03 RC Low-Pass Filter): Why does a low-pass RC filter attenuate high-frequency signals? Student said: Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 clear physical explanation. | Correction: X_C = 1 / (2 * pi * f * C) shrinks at high f, creating a small shunt impedance. | Hint: You can also note voltage division between R and X_C."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why use a 10x oscilloscope probe?",
+    "student_answer": "It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (Lab Instrumentation): Why use a 10x oscilloscope probe? Student said: It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 loading reduction clearly explained. | Correction: 10x probe also attenuates voltage by 10x; set scope attenuation menu to 10x. | Hint: Compensate the probe on the 1 kHz CAL square wave first."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "How do you identify the cathode of a 1N4007 diode?",
+    "student_answer": "The side with the silver polarity band is the cathode.",
+    "verdict_label": "Correct",
+    "prompt": "Electronics viva feedback [LAB-02 PN Diode (1N4007)] | Q: How do you identify the cathode of a 1N4007 diode? | A: The side with the silver polarity band is the cathode.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 package marking identified properly. | Correction: Silver band marks the cathode (N-side); plain end is the anode (P-side). | Hint: Verify with DMM diode mode (~0.6 V to 0.7 V in forward bias)."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "How must a digital multimeter be connected to measure DC current?",
+    "student_answer": "In parallel across the resistor while power is on.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (Lab Instrumentation): How must a digital multimeter be connected to measure DC current? Student said: In parallel across the resistor while power is on.",
+    "target": "Verdict: Needs Revision | Key Gap: Parallel ammeter connection creates a short circuit and blows the fuse. | Correction: Open the circuit branch and insert the ammeter strictly in series. | Hint: Use parallel connection only for voltage measurements."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "Why does a low-pass RC filter attenuate high-frequency signals?",
+    "student_answer": "Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "verdict_label": "Correct",
+    "prompt": "Electronics viva feedback [LAB-03 RC Low-Pass Filter] | Q: Why does a low-pass RC filter attenuate high-frequency signals? | A: Because capacitive reactance decreases as frequency increases, shunting signals to ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 clear physical explanation. | Correction: X_C = 1 / (2 * pi * f * C) shrinks at high f, creating a small shunt impedance. | Hint: You can also note voltage division between R and X_C."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "How do you convert sine wave V_pp to V_rms?",
+    "student_answer": "Divide peak-to-peak voltage by 2.",
+    "verdict_label": "Partially Correct",
+    "prompt": "Evaluate viva answer. Lab: Lab Instrumentation. Q: How do you convert sine wave V_pp to V_rms? Student: Divide peak-to-peak voltage by 2.",
+    "target": "Verdict: Partially Correct | Key Gap: Stopped at peak voltage V_peak instead of RMS. | Correction: First V_peak = V_pp / 2, then V_rms = V_peak / sqrt(2) = 0.707 * V_peak. | Hint: For 10 Vpp sine, V_peak = 5 V and V_rms = 3.54 V."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "How do you identify the cathode of a 1N4007 diode?",
+    "student_answer": "The side with the silver polarity band is the cathode.",
+    "verdict_label": "Correct",
+    "prompt": "Review student answer for LAB-02 PN Diode (1N4007). Q: How do you identify the cathode of a 1N4007 diode? Response: The side with the silver polarity band is the cathode.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 package marking identified properly. | Correction: Silver band marks the cathode (N-side); plain end is the anode (P-side). | Hint: Verify with DMM diode mode (~0.6 V to 0.7 V in forward bias)."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "How do you calculate equivalent resistance of two resistors in parallel?",
+    "student_answer": "Just add R1 and R2 together.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-01 Ohm's Law). Question: How do you calculate equivalent resistance of two resistors in parallel? Answer: Just add R1 and R2 together.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused series formula with parallel formula. | Correction: 1/R_eq = 1/R1 + 1/R2, so R_eq = (R1*R2)/(R1+R2). | Hint: Remember parallel branches reduce total resistance below the smallest resistor."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the phase shift of an RC low-pass filter at its cutoff frequency?",
+    "student_answer": "Minus 90 degrees at cutoff.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-03 RC Low-Pass Filter). Q: What is the phase shift of an RC low-pass filter at its cutoff frequency? Student: Minus 90 degrees at cutoff.",
+    "target": "Verdict: Needs Revision | Key Gap: Stated asymptotic high-frequency phase instead of cutoff phase. | Correction: At f = f_c, phase lag is -45 degrees (-arctan(1) = -45 deg), approaching -90 deg only when f >> f_c. | Hint: At cutoff, X_C equals R so real and imaginary parts are equal."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "How must a digital multimeter be connected to measure DC current?",
+    "student_answer": "In parallel across the resistor while power is on.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: Lab Instrumentation. Q: How must a digital multimeter be connected to measure DC current? Student: In parallel across the resistor while power is on.",
+    "target": "Verdict: Needs Revision | Key Gap: Parallel ammeter connection creates a short circuit and blows the fuse. | Correction: Open the circuit branch and insert the ammeter strictly in series. | Hint: Use parallel connection only for voltage measurements."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What is the purpose of coupling capacitors in a CE stage?",
+    "student_answer": "They block DC bias voltages while passing AC signals to input and load.",
+    "verdict_label": "Correct",
+    "prompt": "Evaluate viva answer. Lab: LAB-04 BC547 CE Amplifier. Q: What is the purpose of coupling capacitors in a CE stage? Student: They block DC bias voltages while passing AC signals to input and load.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 coupling role stated accurately. | Correction: Input/output 10 uF caps isolate DC Q-point from source and load impedances. | Hint: Add that they determine low-frequency cutoff with R_in and R_L."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the difference between static and dynamic diode resistance?",
+    "student_answer": "Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "verdict_label": "Partially Correct",
+    "prompt": "Grade lab viva (LAB-02 PN Diode (1N4007)): What is the difference between static and dynamic diode resistance? Student said: Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "target": "Verdict: Partially Correct | Key Gap: Missing unit/region detail that dynamic resistance is much smaller in forward conduction. | Correction: R_DC = V_D / I_D at one point; r_d = delta V_D / delta I_D measures small-signal slope. | Hint: Mention that both are read in the forward knee region."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "Which operating region is required for linear BJT amplification?",
+    "student_answer": "Active region with Q-point near mid-supply.",
+    "verdict_label": "Correct",
+    "prompt": "Instructor feedback needed (LAB-04 BC547 CE Amplifier). Q: Which operating region is required for linear BJT amplification? Student: Active region with Q-point near mid-supply.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 region and biasing goal are accurate. | Correction: Keep base-emitter forward-biased (~0.7 V) and collector-base reverse-biased. | Hint: Mid-supply V_CE maximizes symmetrical peak-to-peak swing."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "How do you convert sine wave V_pp to V_rms?",
+    "student_answer": "Divide peak-to-peak voltage by 2.",
+    "verdict_label": "Partially Correct",
+    "prompt": "Electronics viva feedback [Lab Instrumentation] | Q: How do you convert sine wave V_pp to V_rms? | A: Divide peak-to-peak voltage by 2.",
+    "target": "Verdict: Partially Correct | Key Gap: Stopped at peak voltage V_peak instead of RMS. | Correction: First V_peak = V_pp / 2, then V_rms = V_peak / sqrt(2) = 0.707 * V_peak. | Hint: For 10 Vpp sine, V_peak = 5 V and V_rms = 3.54 V."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What happens to reverse saturation current of a diode as temperature rises?",
+    "student_answer": "It stays completely constant.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-02 PN Diode (1N4007)): What happens to reverse saturation current of a diode as temperature rises? Student said: It stays completely constant.",
+    "target": "Verdict: Needs Revision | Key Gap: Ignored thermal carrier generation in reverse bias. | Correction: Reverse saturation leakage current I_S roughly doubles for every 10 C rise in temperature. | Hint: Heat increases minority carrier concentration across the junction."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Explain virtual ground in an inverting op-amp.",
+    "student_answer": "The inverting terminal is physically wired directly to earth ground.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-05 LM741 Op-Amp). Q: Explain virtual ground in an inverting op-amp. Student: The inverting terminal is physically wired directly to earth ground.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused virtual ground with physical ground. | Correction: Negative feedback + huge open-loop gain drive V- to match V+ (0 V) with ~0 input current without a wire to ground. | Hint: Never short pin 2 directly to ground with a jumper wire."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why did two scope probe ground clips short out the breadboard?",
+    "student_answer": "Because all channel ground clips are internally tied together to earth ground.",
+    "verdict_label": "Correct",
+    "prompt": "Electronics viva feedback [Lab Instrumentation] | Q: Why did two scope probe ground clips short out the breadboard? | A: Because all channel ground clips are internally tied together to earth ground.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 exact safety root cause identified. | Correction: Attach ground clips only to the common circuit reference node (0 V). | Hint: Use math mode CH1 - CH2 for floating differential measurements."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "How must a digital multimeter be connected to measure DC current?",
+    "student_answer": "In parallel across the resistor while power is on.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for Lab Instrumentation. Q: How must a digital multimeter be connected to measure DC current? Response: In parallel across the resistor while power is on.",
+    "target": "Verdict: Needs Revision | Key Gap: Parallel ammeter connection creates a short circuit and blows the fuse. | Correction: Open the circuit branch and insert the ammeter strictly in series. | Hint: Use parallel connection only for voltage measurements."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "What is the closed-loop gain of a non-inverting op-amp?",
+    "student_answer": "A_v = 1 + (R_f / R_in) with zero phase inversion.",
+    "verdict_label": "Correct",
+    "prompt": "Electronics viva feedback [LAB-05 LM741 Op-Amp] | Q: What is the closed-loop gain of a non-inverting op-amp? | A: A_v = 1 + (R_f / R_in) with zero phase inversion.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 formula and phase are exact. | Correction: Output stays in phase with input and input impedance is very high. | Hint: Note that setting R_f = 0 gives a unity-gain voltage follower."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the difference between static and dynamic diode resistance?",
+    "student_answer": "Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "verdict_label": "Partially Correct",
+    "prompt": "Instructor feedback needed (LAB-02 PN Diode (1N4007)). Q: What is the difference between static and dynamic diode resistance? Student: Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "target": "Verdict: Partially Correct | Key Gap: Missing unit/region detail that dynamic resistance is much smaller in forward conduction. | Correction: R_DC = V_D / I_D at one point; r_d = delta V_D / delta I_D measures small-signal slope. | Hint: Mention that both are read in the forward knee region."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the difference between static and dynamic diode resistance?",
+    "student_answer": "Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "verdict_label": "Partially Correct",
+    "prompt": "Check electronics viva response (LAB-02 PN Diode (1N4007)). Question: What is the difference between static and dynamic diode resistance? Answer: Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "target": "Verdict: Partially Correct | Key Gap: Missing unit/region detail that dynamic resistance is much smaller in forward conduction. | Correction: R_DC = V_D / I_D at one point; r_d = delta V_D / delta I_D measures small-signal slope. | Hint: Mention that both are read in the forward knee region."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What does the gold 4th band on a carbon-film resistor indicate?",
+    "student_answer": "It indicates 10 percent tolerance.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-01 Ohm's Law). Q: What does the gold 4th band on a carbon-film resistor indicate? Student: It indicates 10 percent tolerance.",
+    "target": "Verdict: Needs Revision | Key Gap: Wrong tolerance percentage for gold. | Correction: A gold 4th band means +-5% tolerance (silver is +-10%). | Hint: Recall gold = 5%, silver = 10%, brown = 1%."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What happens to resistor power dissipation if voltage doubles across the same resistor?",
+    "student_answer": "Power also doubles linearly.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-01 Ohm's Law). Question: What happens to resistor power dissipation if voltage doubles across the same resistor? Answer: Power also doubles linearly.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed quadratic dependence of power on voltage. | Correction: P = V^2 / R, so doubling V quadruples power dissipation (4x). | Hint: Substitute 2V into P = V^2 / R before simplifying."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What happens to resistor power dissipation if voltage doubles across the same resistor?",
+    "student_answer": "Power also doubles linearly.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-01 Ohm's Law): What happens to resistor power dissipation if voltage doubles across the same resistor? Student said: Power also doubles linearly.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed quadratic dependence of power on voltage. | Correction: P = V^2 / R, so doubling V quadruples power dissipation (4x). | Hint: Substitute 2V into P = V^2 / R before simplifying."
+  },
+  {
+    "topic": "BJT Amplifiers",
+    "experiment": "LAB-04 BC547 CE Amplifier",
+    "question": "What is the pinout of a BC547 looking at the flat face?",
+    "student_answer": "Emitter, Base, Collector from left to right.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-04 BC547 CE Amplifier. Q: What is the pinout of a BC547 looking at the flat face? Student: Emitter, Base, Collector from left to right.",
+    "target": "Verdict: Needs Revision | Key Gap: Reversed Collector and Emitter positions for BC547. | Correction: Flat face toward you, left to right: Pin 1 Collector, Pin 2 Base, Pin 3 Emitter. | Hint: Double-check transistor family; 2N2222 differs from BC547."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "How must a digital multimeter be connected to measure DC current?",
+    "student_answer": "In parallel across the resistor while power is on.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (Lab Instrumentation). Question: How must a digital multimeter be connected to measure DC current? Answer: In parallel across the resistor while power is on.",
+    "target": "Verdict: Needs Revision | Key Gap: Parallel ammeter connection creates a short circuit and blows the fuse. | Correction: Open the circuit branch and insert the ammeter strictly in series. | Hint: Use parallel connection only for voltage measurements."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What does the gold 4th band on a carbon-film resistor indicate?",
+    "student_answer": "It indicates 10 percent tolerance.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-01 Ohm's Law. Q: What does the gold 4th band on a carbon-film resistor indicate? Response: It indicates 10 percent tolerance.",
+    "target": "Verdict: Needs Revision | Key Gap: Wrong tolerance percentage for gold. | Correction: A gold 4th band means +-5% tolerance (silver is +-10%). | Hint: Recall gold = 5%, silver = 10%, brown = 1%."
+  },
+  {
+    "topic": "Op-Amps",
+    "experiment": "LAB-05 LM741 Op-Amp",
+    "question": "Explain virtual ground in an inverting op-amp.",
+    "student_answer": "The inverting terminal is physically wired directly to earth ground.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Check electronics viva response (LAB-05 LM741 Op-Amp). Question: Explain virtual ground in an inverting op-amp. Answer: The inverting terminal is physically wired directly to earth ground.",
+    "target": "Verdict: Needs Revision | Key Gap: Confused virtual ground with physical ground. | Correction: Negative feedback + huge open-loop gain drive V- to match V+ (0 V) with ~0 input current without a wire to ground. | Hint: Never short pin 2 directly to ground with a jumper wire."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "Why is a carbon resistor rated at 0.25 W?",
+    "student_answer": "It is the maximum safe power it can dissipate without overheating.",
+    "verdict_label": "Correct",
+    "prompt": "Grade lab viva (LAB-01 Ohm's Law): Why is a carbon resistor rated at 0.25 W? Student said: It is the maximum safe power it can dissipate without overheating.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 rating meaning is accurate. | Correction: Keep P = I^2 * R <= 0.25 W during bench trials. | Hint: Always check resistor power before raising DC voltage."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the forward knee voltage of a silicon 1N4007 diode?",
+    "student_answer": "Around 0.3 volts at room temperature.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Instructor feedback needed (LAB-02 PN Diode (1N4007)). Q: What is the forward knee voltage of a silicon 1N4007 diode? Student: Around 0.3 volts at room temperature.",
+    "target": "Verdict: Needs Revision | Key Gap: Gave germanium knee voltage instead of silicon. | Correction: Silicon 1N4007 knee voltage is ~0.65 V to 0.7 V (germanium is ~0.3 V). | Hint: Match semiconductor material to barrier potential before plotting."
+  },
+  {
+    "topic": "Diodes",
+    "experiment": "LAB-02 PN Diode (1N4007)",
+    "question": "What is the difference between static and dynamic diode resistance?",
+    "student_answer": "Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "verdict_label": "Partially Correct",
+    "prompt": "Electronics viva feedback [LAB-02 PN Diode (1N4007)] | Q: What is the difference between static and dynamic diode resistance? | A: Static is V/I at a point, while dynamic is delta V / delta I from the curve slope.",
+    "target": "Verdict: Partially Correct | Key Gap: Missing unit/region detail that dynamic resistance is much smaller in forward conduction. | Correction: R_DC = V_D / I_D at one point; r_d = delta V_D / delta I_D measures small-signal slope. | Hint: Mention that both are read in the forward knee region."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the cutoff frequency formula for a first-order RC low-pass filter?",
+    "student_answer": "f_c equals 2 times pi times R times C.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Grade lab viva (LAB-03 RC Low-Pass Filter): What is the cutoff frequency formula for a first-order RC low-pass filter? Student said: f_c equals 2 times pi times R times C.",
+    "target": "Verdict: Needs Revision | Key Gap: Inverted the cutoff frequency formula. | Correction: f_c = 1 / (2 * pi * R * C). For 1k ohm and 0.1 uF, f_c = 1.59 kHz. | Hint: Cutoff frequency must decrease when R or C increases."
+  },
+  {
+    "topic": "Filters",
+    "experiment": "LAB-03 RC Low-Pass Filter",
+    "question": "What is the phase shift of an RC low-pass filter at its cutoff frequency?",
+    "student_answer": "Minus 90 degrees at cutoff.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Review student answer for LAB-03 RC Low-Pass Filter. Q: What is the phase shift of an RC low-pass filter at its cutoff frequency? Response: Minus 90 degrees at cutoff.",
+    "target": "Verdict: Needs Revision | Key Gap: Stated asymptotic high-frequency phase instead of cutoff phase. | Correction: At f = f_c, phase lag is -45 degrees (-arctan(1) = -45 deg), approaching -90 deg only when f >> f_c. | Hint: At cutoff, X_C equals R so real and imaginary parts are equal."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "What happens to resistor power dissipation if voltage doubles across the same resistor?",
+    "student_answer": "Power also doubles linearly.",
+    "verdict_label": "Needs Revision",
+    "prompt": "Evaluate viva answer. Lab: LAB-01 Ohm's Law. Q: What happens to resistor power dissipation if voltage doubles across the same resistor? Student: Power also doubles linearly.",
+    "target": "Verdict: Needs Revision | Key Gap: Missed quadratic dependence of power on voltage. | Correction: P = V^2 / R, so doubling V quadruples power dissipation (4x). | Hint: Substitute 2V into P = V^2 / R before simplifying."
+  },
+  {
+    "topic": "Ohm's Law",
+    "experiment": "LAB-01 Ohm's Law",
+    "question": "Why is a carbon resistor rated at 0.25 W?",
+    "student_answer": "It is the maximum safe power it can dissipate without overheating.",
+    "verdict_label": "Correct",
+    "prompt": "Review student answer for LAB-01 Ohm's Law. Q: Why is a carbon resistor rated at 0.25 W? Response: It is the maximum safe power it can dissipate without overheating.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 rating meaning is accurate. | Correction: Keep P = I^2 * R <= 0.25 W during bench trials. | Hint: Always check resistor power before raising DC voltage."
+  },
+  {
+    "topic": "Measurements",
+    "experiment": "Lab Instrumentation",
+    "question": "Why use a 10x oscilloscope probe?",
+    "student_answer": "It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "verdict_label": "Correct",
+    "prompt": "Check electronics viva response (Lab Instrumentation). Question: Why use a 10x oscilloscope probe? Answer: It raises input impedance to 10 M ohm and lowers capacitance to reduce circuit loading.",
+    "target": "Verdict: Correct | Key Gap: None \u2014 loading reduction clearly explained. | Correction: 10x probe also attenuates voltage by 10x; set scope attenuation menu to 10x. | Hint: Compensate the probe on the 1 kHz CAL square wave first."
+  }
+]

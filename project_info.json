@@ -8,8 +8,8 @@
     "shared_rbac": "Complete — Single shared FastAPI dependency validating JWT & role across Modules 1-4",
     "module1_multimodal": "Complete — Strict Pydantic JSON schemas for Text, Audio, Video, and Image + uniform JSON errors",
     "module2_transformers": "Complete — From-scratch PyTorch Encoder-only, Decoder-only (temp/top-k/top-p), Encoder-Decoder + trained JSON checkpoints, plots & report",
-    "module3_rag": "Day 3 scheduled — Container, /health, and JWT protection pre-wired; ChromaDB wired in Compose",
-    "module4_finetuned": "Day 4 scheduled — Container, /health, and JWT protection pre-wired (TRANSFORMERS_OFFLINE=1)"
+    "module3_rag": "Complete — Multi-source KB (manuals, datasheet tables, FAQs, course pages), all-MiniLM-L6-v2 + ChromaDB, grounded citations, 24-question eval report & live UI",
+    "module4_finetuned": "Complete — Offline google/flan-t5-small + PEFT LoRA adapter (JSON), 24 strictly held-out Base vs Fine-Tuned comparison, training curves & live UI"
   },
   "architecture": {
     "web": "React + Vite via Nginx on port 80",

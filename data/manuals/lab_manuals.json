@@ -1,0 +1,92 @@
+[
+  {
+    "source_id": "manual_lab01_ohms_law",
+    "source_name": "Lab_01_Ohms_Law_Manual",
+    "source_type": "lab_manual",
+    "experiment": "Ohm's Law & Series-Parallel Resistor Network",
+    "page": 1,
+    "section": "Theory & Governing Equations",
+    "text": "Ohm's Law states that the electric current I flowing through an ohmic metallic conductor is directly proportional to the potential difference V across its ends when temperature and physical conditions remain constant: V = I * R. Power dissipated in a resistor is P = V * I = I^2 * R = V^2 / R. Standard laboratory carbon-film resistors are rated at 0.25 W (quarter watt). Exceeding the rated power causes thermal drift, discoloration, and permanent damage. For resistors connected in series, equivalent resistance is R_eq = R1 + R2 + R3 and the same current flows through each element. For resistors in parallel, 1/R_eq = 1/R1 + 1/R2 + 1/R3 and the voltage across each branch is identical."
+  },
+  {
+    "source_id": "manual_lab01_procedure",
+    "source_name": "Lab_01_Ohms_Law_Manual",
+    "source_type": "lab_manual",
+    "experiment": "Ohm's Law & Series-Parallel Resistor Network",
+    "page": 2,
+    "section": "Measurement Procedure & Color Codes",
+    "text": "Before energizing the breadboard, set the DC bench supply voltage to 0 V and current limit to 100 mA. Wire the 1 k ohm (brown-black-red-gold), 2.2 k ohm (red-red-red-gold), and 4.7 k ohm (yellow-violet-red-gold) resistors in series. A gold fourth band specifies plus or minus 5 percent tolerance. Insert the digital multimeter in DC mA mode in series to measure current, and use a second voltmeter in parallel across each resistor. Sweep supply voltage from 1 V to 10 V in 1 V increments. Plot V on the vertical axis against I on the horizontal axis; the slope equals the equivalent resistance R_eq."
+  },
+  {
+    "source_id": "manual_lab02_diode_theory",
+    "source_name": "Lab_02_PN_Diode_Manual",
+    "source_type": "lab_manual",
+    "experiment": "PN Junction Diode (1N4007) I-V Characteristics",
+    "page": 1,
+    "section": "Theory & I-V Curve",
+    "text": "A silicon PN junction diode such as the 1N4007 conducts significantly only under forward bias once the applied voltage overcomes the built-in barrier potential (knee voltage) of approximately 0.65 V to 0.7 V at room temperature (300 K). Germanium diodes exhibit a lower knee voltage near 0.3 V. Diode current follows the Shockley equation I_D = I_S * (exp(V_D / (n * V_T)) - 1), where V_T is thermal voltage (~25.85 mV at 300 K) and n is the ideality factor (1 to 2). Under reverse bias, the depletion region widens and only a tiny reverse saturation leakage current I_S flows, which approximately doubles for every 10 degree Celsius rise in junction temperature."
+  },
+  {
+    "source_id": "manual_lab02_diode_procedure",
+    "source_name": "Lab_02_PN_Diode_Manual",
+    "source_type": "lab_manual",
+    "experiment": "PN Junction Diode (1N4007) I-V Characteristics",
+    "page": 2,
+    "section": "Polarity, Protection & Resistance",
+    "text": "Identify the cathode lead of the 1N4007 by locating the silver polarity band on the black cylindrical body. Always wire a 330 ohm current-limiting resistor in series with the diode (and with any 5 mm LED) so forward current stays well below destructive levels. Record static (DC) resistance as R_DC = V_D / I_D at a single operating point, and dynamic (AC) resistance as r_d = delta V_D / delta I_D from the slope of the steep forward characteristic curve. In reverse bias, reverse diode polarity and sweep from 0 V to 10 V confirming leakage remains in the microampere range, far below the 1N4007 Peak Inverse Voltage (PIV) rating of 1000 V."
+  },
+  {
+    "source_id": "manual_lab03_rc_theory",
+    "source_name": "Lab_03_RC_Filter_Manual",
+    "source_type": "lab_manual",
+    "experiment": "First-Order RC Low-Pass Filter Frequency Response",
+    "page": 1,
+    "section": "Cutoff Frequency & Transfer Function",
+    "text": "A passive first-order RC low-pass filter consists of a series resistor R followed by a shunt capacitor C to ground. Capacitive reactance decreases with frequency according to X_C = 1 / (2 * pi * f * C), shunting high-frequency signals to ground. The -3 dB cutoff (corner) frequency occurs when X_C equals R: f_c = 1 / (2 * pi * R * C). For R = 1 k ohm and C = 0.1 uF, theoretical cutoff frequency is f_c = 1591.5 Hz (approximately 1.59 kHz). Transfer magnitude is |H(f)| = 1 / sqrt(1 + (f/f_c)^2), which equals 0.707 (-3.01 dB) at f_c. Phase shift is phi(f) = -arctan(f / f_c), giving exactly -45 degrees phase lag at f_c. Beyond f_c, gain rolls off at -20 dB per decade (-6 dB per octave)."
+  },
+  {
+    "source_id": "manual_lab03_rc_procedure",
+    "source_name": "Lab_03_RC_Filter_Manual",
+    "source_type": "lab_manual",
+    "experiment": "First-Order RC Low-Pass Filter Frequency Response",
+    "page": 2,
+    "section": "Frequency Sweep & Loading Rule",
+    "text": "Apply a 2 V peak-to-peak sine wave from the function generator across the RC network. Monitor input on oscilloscope Channel 1 and output across the capacitor on Channel 2. Sweep frequency logarithmically from 100 Hz to 50 kHz and compute gain in decibels as 20 * log10(V_out / V_in). Any downstream load resistance R_L should be much larger than R (at least 10 * R) to avoid attenuating the passband or shifting f_c. Measure time delay delta t between CH1 and CH2 zero crossings to calculate phase shift: phi = -360 * f * delta t degrees. A Bode magnitude plot uses a logarithmic frequency x-axis so decades appear equally spaced."
+  },
+  {
+    "source_id": "manual_lab04_bjt_theory",
+    "source_name": "Lab_04_BJT_CE_Amplifier_Manual",
+    "source_type": "lab_manual",
+    "experiment": "Common-Emitter BJT Amplifier (BC547)",
+    "page": 1,
+    "section": "Biasing, Regions & Gain",
+    "text": "A bipolar junction transistor (BJT) operates in three regions: cutoff (both junctions reverse-biased), active (base-emitter forward-biased at ~0.7 V, collector-base reverse-biased), and saturation (both junctions forward-biased). For linear amplification without clipping, the DC quiescent point (Q-point) must sit near mid-supply in the active region. Voltage-divider biasing with emitter resistor R_E stabilizes the Q-point against beta variations and thermal runaway better than fixed base biasing. Small-signal emitter resistance is r_e = V_T / I_E (~26 mV / I_E). With an emitter bypass capacitor C_E shorting R_E for AC signals, midband voltage gain is A_v = -(R_C || R_L) / r_e. The negative sign represents a 180 degree phase inversion between base input and collector output."
+  },
+  {
+    "source_id": "manual_lab04_bjt_procedure",
+    "source_name": "Lab_04_BJT_CE_Amplifier_Manual",
+    "page": 2,
+    "source_type": "lab_manual",
+    "experiment": "Common-Emitter BJT Amplifier (BC547)",
+    "section": "Capacitor Roles & Distortion Check",
+    "text": "Verify BC547 lead assignment (flat face toward you, left to right: Collector, Base, Emitter). Energize with 12 V DC and measure V_B, V_E, and V_C with zero AC input to confirm V_BE is about 0.65 V to 0.7 V and V_CE sits near 5 V to 7 V. Input and output coupling capacitors (10 uF) block DC bias voltages from escaping to the generator or load while passing AC signals; together with input/output impedances they set the low-frequency cutoff. Inject a small 20 mVpp 1 kHz sine wave. Compare output amplitude with and without C_E: removing C_E leaves R_E unbypassed, lowering gain to -(R_C || R_L)/(r_e + R_E) while improving gain linearity and stability. Excessive input amplitude causes positive peak (cutoff) or negative peak (saturation) clipping."
+  },
+  {
+    "source_id": "manual_lab05_opamp_theory",
+    "source_name": "Lab_05_LM741_OpAmp_Manual",
+    "source_type": "lab_manual",
+    "experiment": "Inverting & Non-Inverting Op-Amp (LM741)",
+    "page": 1,
+    "section": "Virtual Ground & Closed-Loop Gain",
+    "text": "An ideal operational amplifier has infinite open-loop gain A_OL, infinite input impedance, zero output impedance, infinite bandwidth, and infinite Common-Mode Rejection Ratio (CMRR). Under negative feedback in a linear closed-loop circuit, the differential input voltage (V+ minus V-) approaches zero and virtually zero current enters either input terminal. In the inverting configuration where the non-inverting pin is grounded, the inverting pin sits at virtual ground (~0 V), yielding closed-loop gain A_v = -R_f / R_in (180 degree phase inversion). For R_f = 100 k ohm and R_in = 10 k ohm, A_v = -10. In the non-inverting configuration, A_v = 1 + (R_f / R_in) with zero phase shift and very high input impedance. A voltage follower sets R_f = 0 and R_in = open, giving unity gain (+1) for impedance buffering."
+  },
+  {
+    "source_id": "manual_lab05_opamp_limits",
+    "source_name": "Lab_05_LM741_OpAmp_Manual",
+    "source_type": "lab_manual",
+    "experiment": "Inverting & Non-Inverting Op-Amp (LM741)",
+    "page": 2,
+    "section": "Practical Limitations & Clipping",
+    "text": "The practical LM741 requires dual power rails such as +12 V (pin 7) and -12 V (pin 4). Output swing saturates roughly 1.5 V to 2 V inside the supply rails (typically plus or minus 10 V to 10.5 V on a +-12 V supply), clipping peaks if input amplitude times gain exceeds headroom. LM741 slew rate is typically 0.5 V/us, meaning fast high-amplitude sine waves distort into triangular ramps when 2 * pi * f * V_peak exceeds slew rate. Its Gain-Bandwidth Product (GBW) is approximately 1 MHz, so a closed-loop gain of 10 yields an upper bandwidth near 100 kHz. Non-zero input offset voltage (typically 1-2 mV) can appear amplified at the output even with grounded inputs."
+  }
+]

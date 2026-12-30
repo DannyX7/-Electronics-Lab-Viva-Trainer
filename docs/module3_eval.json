@@ -1,0 +1,463 @@
+{
+  "title": "Module 3 RAG Evaluation Report",
+  "ingestion": {
+    "status": "ingested",
+    "collection": "electronics_lab_kb",
+    "total_chunks": 40,
+    "counts_by_source_type": {
+      "lab_manual": 20,
+      "datasheet_table": 6,
+      "faq_record": 8,
+      "course_page": 6
+    },
+    "chunk_size": 500,
+    "chunk_overlap": 100,
+    "embed_model": "all-MiniLM-L6-v2"
+  },
+  "num_questions": 24,
+  "metrics": {
+    "hit_rate_at_5": 0.9583,
+    "hit_rate_at_1": 0.9167,
+    "mrr": 0.9306,
+    "avg_answer_faithfulness": 1.0,
+    "avg_gold_fact_coverage": 0.8125
+  },
+  "per_source_type": {
+    "course_page": {
+      "count": 4,
+      "hit_rate_at_5": 1.0,
+      "avg_faithfulness": 1.0,
+      "avg_fact_coverage": 0.8333
+    },
+    "datasheet_table": {
+      "count": 6,
+      "hit_rate_at_5": 1.0,
+      "avg_faithfulness": 1.0,
+      "avg_fact_coverage": 1.0
+    },
+    "faq_record": {
+      "count": 6,
+      "hit_rate_at_5": 1.0,
+      "avg_faithfulness": 1.0,
+      "avg_fact_coverage": 0.8333
+    },
+    "lab_manual": {
+      "count": 8,
+      "hit_rate_at_5": 0.875,
+      "avg_faithfulness": 1.0,
+      "avg_fact_coverage": 0.6458
+    }
+  },
+  "generator_note": "Benchmark evaluated using deterministic extractive grounded synthesis (no external API quota needed), guaranteeing reproducible citations and faithfulness scoring. When GEMINI_API_KEY is active in Docker, the API upgrades synthesis to Gemini while enforcing the exact same retrieved-only citation rule.",
+  "plot": "docs/plots/module3_eval.png",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What is the formula for power dissipation and quarter-watt rating limit on carbon-film resistors?",
+      "expected_source_id": "manual_lab01_ohms_law",
+      "expected_source_type": "lab_manual",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 0.6667,
+      "top_citations": [
+        "[Lab_01_Ohms_Law_Manual, p.1, Theory & Governing Equations]",
+        "[Datasheet_Passives_RLC_Table, row 6]",
+        "[Lab_02_PN_Diode_Manual, p.1, Theory & I-V Curve]"
+      ],
+      "answer_preview": "Standard laboratory carbon-film resistors are rated at 0.25 W (quarter watt). [Lab_01_Ohms_Law_Manual, p.1, Theory & Governing Equations] Component Datasheet Record \u2014 Standard Lab Passives: 1/4 W carbon-film resistors have max power rating 0.25 W and +-5% tole"
+    },
+    {
+      "id": "q02",
+      "question": "What is the color code and tolerance band for a 4.7 k ohm resistor used in Lab 01?",
+      "expected_source_id": "manual_lab01_procedure",
+      "expected_source_type": "lab_manual",
+      "rank_found": 3,
+      "hit_at_5": true,
+      "hit_at_1": false,
+      "faithfulness": 1.0,
+      "fact_coverage": 0.5,
+      "top_citations": [
+        "[Datasheet_Passives_RLC_Table, row 6]",
+        "[Lab_01_Ohms_Law_Manual, p.1, Theory & Governing Equations]",
+        "[Lab_01_Ohms_Law_Manual, p.2, Measurement Procedure & Color Codes]"
+      ],
+      "answer_preview": "Component Datasheet Record \u2014 Standard Lab Passives: 1/4 W carbon-film resistors have max power rating 0.25 W and +-5% tolerance for a gold 4th band. [Datasheet_Passives_RLC_Table, row 6] 1 k ohm color code = Brown-Black-Red-Gold; 330 ohm color code = Orange-Or"
+    },
+    {
+      "id": "q03",
+      "question": "How does temperature affect reverse saturation leakage current of a silicon PN junction diode?",
+      "expected_source_id": "manual_lab02_diode_theory",
+      "expected_source_type": "lab_manual",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Lab_02_PN_Diode_Manual, p.1, Theory & I-V Curve]",
+        "[Datasheet_1N4007_Diode_Table, row 1]",
+        "[Lab_02_PN_Diode_Manual, p.2, Polarity, Protection & Resistance]"
+      ],
+      "answer_preview": "Under reverse bias, the depletion region widens and only a tiny reverse saturation leakage current I_S flows, which approximately doubles for every 10 degree Celsius rise in junction temperature. [Lab_02_PN_Diode_Manual, p.1, Theory & I-V Curve] Component Data"
+    },
+    {
+      "id": "q04",
+      "question": "How do static DC resistance and dynamic AC resistance differ for a 1N4007 diode?",
+      "expected_source_id": "manual_lab02_diode_procedure",
+      "expected_source_type": "lab_manual",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Lab_02_PN_Diode_Manual, p.2, Polarity, Protection & Resistance]",
+        "[Lab_02_PN_Diode_Manual, p.1, Theory & I-V Curve]",
+        "[Electronics_Viva_FAQ_Bank, FAQ]"
+      ],
+      "answer_preview": "Record static (DC) resistance as R_DC = V_D / I_D at a single operating point, and dynamic (AC) resistance as r_d = delta V_D / delta I_D from the slope of the steep forward characteristic curve. [Lab_02_PN_Diode_Manual, p.2, Polarity, Protection & Resistance]"
+    },
+    {
+      "id": "q05",
+      "question": "Calculate the cutoff frequency and phase shift of an RC low-pass filter with R=1k ohm and C=0.1 uF.",
+      "expected_source_id": "manual_lab03_rc_theory",
+      "expected_source_type": "lab_manual",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 0.3333,
+      "top_citations": [
+        "[Lab_03_RC_Filter_Manual, p.1, Cutoff Frequency & Transfer Function]",
+        "[Lab_03_RC_Filter_Manual, p.2, Frequency Sweep & Loading Rule]",
+        "[Course_Page_AC_Measurements, Course Guide]"
+      ],
+      "answer_preview": "For R = 1 k ohm and C = 0.1 uF, theoretical cutoff frequency is f_c = 1591.5 Hz (approximately 1.59 kHz). [Lab_03_RC_Filter_Manual, p.1, Cutoff Frequency & Transfer Function] A passive first-order RC low-pass filter consists of a series resistor R followed by "
+    },
+    {
+      "id": "q06",
+      "question": "Why must load resistance R_L be at least 10 times R in a passive RC low-pass filter?",
+      "expected_source_id": "manual_lab03_rc_procedure",
+      "expected_source_type": "lab_manual",
+      "rank_found": null,
+      "hit_at_5": false,
+      "hit_at_1": false,
+      "faithfulness": 1.0,
+      "fact_coverage": 0.3333,
+      "top_citations": [
+        "[Lab_03_RC_Filter_Manual, p.1, Cutoff Frequency & Transfer Function]",
+        "[Lab_01_Ohms_Law_Manual, p.2, Measurement Procedure & Color Codes]",
+        "[Lab_01_Ohms_Law_Manual, p.1, Theory & Governing Equations]"
+      ],
+      "answer_preview": "A passive first-order RC low-pass filter consists of a series resistor R followed by a shunt capacitor C to ground. [Lab_03_RC_Filter_Manual, p.1, Cutoff Frequency & Transfer Function] Course Guide \u2014 Oscilloscope Operation: A 10x passive oscilloscope probe att"
+    },
+    {
+      "id": "q07",
+      "question": "What is the Peak Inverse Voltage (PIV) and max forward current rating of the 1N4007 diode?",
+      "expected_source_id": "ds_1n4007",
+      "expected_source_type": "datasheet_table",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Datasheet_1N4007_Diode_Table, row 1]",
+        "[Lab_02_PN_Diode_Manual, p.2, Polarity, Protection & Resistance]",
+        "[Electronics_Viva_FAQ_Bank, FAQ]"
+      ],
+      "answer_preview": "Component Datasheet Record \u2014 1N4007 Silicon Rectifier Diode (DO-41 package, silver band marks cathode): Peak Inverse Voltage (VRRM/PIV) = 1000 V; Maximum Average Forward Current (IF) = 1.0 A; Surge Current (IFSM) = 30 A; Forward Voltage Drop (VF) = ~0.7 V typi"
+    },
+    {
+      "id": "q08",
+      "question": "What is the pinout and max collector current IC of a BC547 NPN transistor?",
+      "expected_source_id": "ds_bc547",
+      "expected_source_type": "datasheet_table",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Datasheet_BC547_BJT_Table, row 2]",
+        "[Datasheet_NE555_Timer_Table, row 4]",
+        "[Lab_04_BJT_CE_Amplifier_Manual, p.1, Biasing, Regions & Gain]"
+      ],
+      "answer_preview": "Component Datasheet Record \u2014 BC547 NPN BJT (TO-92 package, flat face facing you left-to-right: Collector, Base, Emitter): Max Collector-Emitter Voltage (VCEO) = 45 V; Max Collector Current (IC) = 100 mA; Total Power Dissipation (Ptot) = 500 mW; DC Current Gain"
+    },
+    {
+      "id": "q09",
+      "question": "Which pin numbers on the LM741 8-pin DIP are the supply rails, inputs, and output?",
+      "expected_source_id": "ds_lm741",
+      "expected_source_type": "datasheet_table",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Datasheet_LM741_OpAmp_Table, row 3]",
+        "[Electronics_Viva_FAQ_Bank, FAQ]",
+        "[Lab_05_LM741_OpAmp_Manual, p.2, Practical Limitations & Clipping]"
+      ],
+      "answer_preview": "Component Datasheet Record \u2014 LM741 Operational Amplifier (8-pin DIP: Pin 2 Inverting IN-, Pin 3 Non-Inverting IN+, Pin 4 V- negative rail, Pin 6 Output, Pin 7 V+ positive rail): Recommended Supply = +-5 V to +-18 V (standard lab +-12 V); Open-Loop Gain = 200,0"
+    },
+    {
+      "id": "q10",
+      "question": "What is the astable frequency formula and maximum output drive current for an NE555 timer IC?",
+      "expected_source_id": "ds_ne555",
+      "expected_source_type": "datasheet_table",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Datasheet_NE555_Timer_Table, row 4]",
+        "[Datasheet_BC547_BJT_Table, row 2]",
+        "[Lab_03_RC_Filter_Manual, p.1, Cutoff Frequency & Transfer Function]"
+      ],
+      "answer_preview": "Component Datasheet Record \u2014 NE555 Precision Timer IC (8-pin DIP: 1 GND, 2 Trigger, 3 Output, 4 Reset, 5 Control Voltage, 6 Threshold, 7 Discharge, 8 VCC): Supply Range = 4.5 V to 16 V; Output Drive = up to 200 mA; Astable Frequency = 1.44 / ((R1 + 2*R2) * C);"
+    },
+    {
+      "id": "q11",
+      "question": "What series resistor should you use with a 5 mm red LED powered from a 5 V supply?",
+      "expected_source_id": "ds_led_red",
+      "expected_source_type": "datasheet_table",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Datasheet_LED_5mm_Red_Table, row 5]",
+        "[Electronics_Viva_FAQ_Bank, FAQ]",
+        "[Datasheet_Passives_RLC_Table, row 6]"
+      ],
+      "answer_preview": "Component Datasheet Record \u2014 Standard 5 mm Red LED (longer leg is anode +, flat edge and shorter leg are cathode -): Forward Voltage Drop (VF) = 1.8 V to 2.2 V (typical 2.0 V); Recommended Operating Current = 10 to 15 mA (20 mA absolute continuous max); Max Re"
+    },
+    {
+      "id": "q12",
+      "question": "What capacitor value does the marking code 104 indicate and is it polarized?",
+      "expected_source_id": "ds_passive_rc",
+      "expected_source_type": "datasheet_table",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Datasheet_Passives_RLC_Table, row 6]",
+        "[Lab_02_PN_Diode_Manual, p.2, Polarity, Protection & Resistance]",
+        "[Datasheet_1N4007_Diode_Table, row 1]"
+      ],
+      "answer_preview": "A 0.1 uF ceramic disc capacitor is marked '104' (10 x 10^4 pF = 100 nF) and is non-polarized. [Datasheet_Passives_RLC_Table, row 6] 1 k ohm color code = Brown-Black-Red-Gold; 330 ohm color code = Orange-Orange-Brown-Gold. [Datasheet_Passives_RLC_Table, row 6] "
+    },
+    {
+      "id": "q13",
+      "question": "Why does an LED get damaged immediately if connected directly across 5 V without a resistor?",
+      "expected_source_id": "faq_01_led_burnout",
+      "expected_source_type": "faq_record",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 0.6667,
+      "top_citations": [
+        "[Electronics_Viva_FAQ_Bank, FAQ]",
+        "[Datasheet_LED_5mm_Red_Table, row 5]",
+        "[Lab_01_Ohms_Law_Manual, p.1, Theory & Governing Equations]"
+      ],
+      "answer_preview": "Without a series current-limiting resistor (such as 330 ohm on a 5 V rail), excess voltage forces huge current far above the 20 mA rating, overheating and destroying the semiconductor junction. [Electronics_Viva_FAQ_Bank, FAQ] Component Datasheet Record \u2014 Stan"
+    },
+    {
+      "id": "q14",
+      "question": "Why did the digital multimeter fuse blow when measuring current in parallel?",
+      "expected_source_id": "faq_02_ammeter_series",
+      "expected_source_type": "faq_record",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 0.6667,
+      "top_citations": [
+        "[Electronics_Viva_FAQ_Bank, FAQ]",
+        "[Course_Page_Multimeter_Guide, Course Guide]",
+        "[Course_Page_Oscilloscope_Probes, Course Guide]"
+      ],
+      "answer_preview": "FAQ: Why did the multimeter fuse blow during current measurement? [Electronics_Viva_FAQ_Bank, FAQ] Insert the digital multimeter in DC mA mode in series to measure current, and use a second voltmeter in parallel across each resistor. [Lab_01_Ohms_Law_Manual, p"
+    },
+    {
+      "id": "q15",
+      "question": "Why must power be switched off before measuring resistance with an ohmmeter?",
+      "expected_source_id": "faq_03_ohmmeter_power",
+      "expected_source_type": "faq_record",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 0.6667,
+      "top_citations": [
+        "[Electronics_Viva_FAQ_Bank, FAQ]",
+        "[Lab_01_Ohms_Law_Manual, p.1, Theory & Governing Equations]",
+        "[Course_Page_Multimeter_Guide, Course Guide]"
+      ],
+      "answer_preview": "Always turn off the power supply and isolate at least one leg of the resistor before using an ohmmeter. [Electronics_Viva_FAQ_Bank, FAQ] FAQ: Can resistance be measured while power is ON? [Electronics_Viva_FAQ_Bank, FAQ] An ammeter has very low internal shunt "
+    },
+    {
+      "id": "q16",
+      "question": "Why is the negative half cycle of my LM741 amplifier clipped at zero volts?",
+      "expected_source_id": "faq_04_opamp_no_dual_supply",
+      "expected_source_type": "faq_record",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Electronics_Viva_FAQ_Bank, FAQ]",
+        "[Datasheet_LM741_OpAmp_Table, row 3]",
+        "[Lab_05_LM741_OpAmp_Manual, p.2, Practical Limitations & Clipping]"
+      ],
+      "answer_preview": "FAQ: Why is the negative half of the LM741 output clipped at 0 V? [Electronics_Viva_FAQ_Bank, FAQ] If pin 4 is mistakenly connected to ground instead of -12 V, the output cannot swing below 0 V (actually ~1.5 V above ground), clipping the entire negative half "
+    },
+    {
+      "id": "q17",
+      "question": "Why does the right side of a full-size breadboard power rail measure zero volts?",
+      "expected_source_id": "faq_05_split_rails",
+      "expected_source_type": "faq_record",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Electronics_Viva_FAQ_Bank, FAQ]",
+        "[Lab_01_Ohms_Law_Manual, p.2, Measurement Procedure & Color Codes]",
+        "[Course_Page_Multimeter_Guide, Course Guide]"
+      ],
+      "answer_preview": "FAQ: Why does the right half of a full-size breadboard power rail read 0 V? [Electronics_Viva_FAQ_Bank, FAQ] Many full-size solderless breadboards have an internal break in the red and blue power rail strips right at the center (often indicated by a split gap "
+    },
+    {
+      "id": "q18",
+      "question": "Why did attaching two oscilloscope probe ground clips to different nodes cause a short circuit?",
+      "expected_source_id": "faq_08_scope_ground_short",
+      "expected_source_type": "faq_record",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Electronics_Viva_FAQ_Bank, FAQ]",
+        "[Course_Page_Oscilloscope_Probes, Course Guide]",
+        "[Course_Page_Multimeter_Guide, Course Guide]"
+      ],
+      "answer_preview": "Placing Channel 1 and Channel 2 ground clips on two different non-zero voltage nodes shorts those nodes together through earth ground. [Electronics_Viva_FAQ_Bank, FAQ] FAQ: All ground alligator clips on standard multi-channel bench oscilloscopes are internally"
+    },
+    {
+      "id": "q19",
+      "question": "How do you identify a healthy silicon diode using DMM diode-check mode?",
+      "expected_source_id": "course_dmm_guide",
+      "expected_source_type": "course_page",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 0.3333,
+      "top_citations": [
+        "[Course_Page_Multimeter_Guide, Course Guide]",
+        "[Datasheet_1N4007_Diode_Table, row 1]",
+        "[Lab_02_PN_Diode_Manual, p.1, Theory & I-V Curve]"
+      ],
+      "answer_preview": "Use the diode-check mode to verify junction integrity: a good silicon diode shows roughly [Course_Page_Multimeter_Guide, Course Guide] Course Guide \u2014 Using a Digital Multimeter: Always connect a voltmeter in parallel across the component under test; modern DMM"
+    },
+    {
+      "id": "q20",
+      "question": "How do you compensate a 10x oscilloscope probe before taking RC filter readings?",
+      "expected_source_id": "course_scope_probes",
+      "expected_source_type": "course_page",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Course_Page_Oscilloscope_Probes, Course Guide]",
+        "[Lab_03_RC_Filter_Manual, p.2, Frequency Sweep & Loading Rule]",
+        "[Lab_03_RC_Filter_Manual, p.1, Cutoff Frequency & Transfer Function]"
+      ],
+      "answer_preview": "Course Guide \u2014 Oscilloscope Operation: A 10x passive oscilloscope probe attenuates voltage by 10x while raising input impedance to 10 M ohm and lowering probe capacitance (~10-15 pF), drastically reducing loading on high-frequency or RC filter circuits. [Cours"
+    },
+    {
+      "id": "q21",
+      "question": "How do you convert peak-to-peak voltage of a sine wave into RMS voltage?",
+      "expected_source_id": "course_waveform_math",
+      "expected_source_type": "course_page",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Course_Page_AC_Measurements, Course Guide]",
+        "[Lab_04_BJT_CE_Amplifier_Manual, p.2, Capacitor Roles & Distortion Check]",
+        "[Lab_03_RC_Filter_Manual, p.2, Frequency Sweep & Loading Rule]"
+      ],
+      "answer_preview": "Apply a 2 V peak-to-peak sine wave from the function generator across the RC network. [Lab_03_RC_Filter_Manual, p.2, Frequency Sweep & Loading Rule] Course Guide \u2014 AC Waveform Relationships: For a pure sinusoidal waveform, peak voltage V_peak = V_pp / 2 and Ro"
+    },
+    {
+      "id": "q22",
+      "question": "What is the formula for percentage error and how do accuracy and precision differ?",
+      "expected_source_id": "course_error_analysis",
+      "expected_source_type": "course_page",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 1.0,
+      "top_citations": [
+        "[Course_Page_Lab_Error_Analysis, Course Guide]",
+        "[Datasheet_NE555_Timer_Table, row 4]",
+        "[Lab_01_Ohms_Law_Manual, p.1, Theory & Governing Equations]"
+      ],
+      "answer_preview": "Course Guide \u2014 Experimental Error Analysis: Accuracy describes how close a measured reading is to the true/theoretical value, while precision describes how tightly repeated measurements cluster together. [Course_Page_Lab_Error_Analysis, Course Guide] Calculate"
+    },
+    {
+      "id": "q23",
+      "question": "Why does a common-emitter BC547 amplifier invert the output signal by 180 degrees and need mid-supply Q-point?",
+      "expected_source_id": "manual_lab04_bjt_theory",
+      "expected_source_type": "lab_manual",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 0.6667,
+      "top_citations": [
+        "[Lab_04_BJT_CE_Amplifier_Manual, p.1, Biasing, Regions & Gain]",
+        "[Electronics_Viva_FAQ_Bank, FAQ]",
+        "[Datasheet_BC547_BJT_Table, row 2]"
+      ],
+      "answer_preview": "For linear amplification without clipping, the DC quiescent point (Q-point) must sit near mid-supply in the active region. [Lab_04_BJT_CE_Amplifier_Manual, p.1, Biasing, Regions & Gain] Voltage-divider biasing with emitter resistor R_E stabilizes the Q-point a"
+    },
+    {
+      "id": "q24",
+      "question": "What is the slew rate and gain-bandwidth product limitation of the LM741 op-amp?",
+      "expected_source_id": "manual_lab05_opamp_limits",
+      "expected_source_type": "lab_manual",
+      "rank_found": 1,
+      "hit_at_5": true,
+      "hit_at_1": true,
+      "faithfulness": 1.0,
+      "fact_coverage": 0.6667,
+      "top_citations": [
+        "[Lab_05_LM741_OpAmp_Manual, p.2, Practical Limitations & Clipping]",
+        "[Datasheet_LM741_OpAmp_Table, row 3]",
+        "[Electronics_Viva_FAQ_Bank, FAQ]"
+      ],
+      "answer_preview": "Component Datasheet Record \u2014 LM741 Operational Amplifier (8-pin DIP: Pin 2 Inverting IN-, Pin 3 Non-Inverting IN+, Pin 4 V- negative rail, Pin 6 Output, Pin 7 V+ positive rail): Recommended Supply = +-5 V to +-18 V (standard lab +-12 V); Open-Loop Gain = 200,0"
+    }
+  ]
+}

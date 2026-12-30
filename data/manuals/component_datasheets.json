@@ -1,0 +1,105 @@
+[
+  {
+    "source_id": "ds_1n4007",
+    "source_name": "Datasheet_1N4007_Diode_Table",
+    "source_type": "datasheet_table",
+    "component": "1N4007 Silicon Rectifier Diode",
+    "row": 1,
+    "specs": {
+      "part_number": "1N4007",
+      "package": "DO-41 axial (silver band = cathode)",
+      "max_piv_vrrm": "1000 V",
+      "max_avg_forward_current": "1.0 A",
+      "non_repetitive_surge_current": "30 A (8.3 ms)",
+      "typical_forward_voltage_vf": "0.7 V at low mA; max 1.1 V at 1.0 A",
+      "max_reverse_leakage_ir": "5 uA at 25 C",
+      "junction_temp_range": "-55 C to +175 C"
+    },
+    "text": "Component Datasheet Record — 1N4007 Silicon Rectifier Diode (DO-41 package, silver band marks cathode): Peak Inverse Voltage (VRRM/PIV) = 1000 V; Maximum Average Forward Current (IF) = 1.0 A; Surge Current (IFSM) = 30 A; Forward Voltage Drop (VF) = ~0.7 V typical at low lab currents (1.1 V max at 1.0 A); Reverse Leakage Current (IR) = 5 uA max at 25 C; Operating Temperature = -55 C to +175 C."
+  },
+  {
+    "source_id": "ds_bc547",
+    "source_name": "Datasheet_BC547_BJT_Table",
+    "source_type": "datasheet_table",
+    "component": "BC547 NPN Bipolar Junction Transistor",
+    "row": 2,
+    "specs": {
+      "part_number": "BC547",
+      "polarity": "NPN",
+      "package": "TO-92 (flat face forward: pin 1 Collector, pin 2 Base, pin 3 Emitter)",
+      "vceo_max": "45 V",
+      "ic_max": "100 mA",
+      "power_dissipation_ptot": "500 mW",
+      "dc_current_gain_hfe": "110 to 800 (BC547B: 200-450)",
+      "vbe_on": "0.58 V to 0.70 V",
+      "transition_frequency_ft": "300 MHz typical"
+    },
+    "text": "Component Datasheet Record — BC547 NPN BJT (TO-92 package, flat face facing you left-to-right: Collector, Base, Emitter): Max Collector-Emitter Voltage (VCEO) = 45 V; Max Collector Current (IC) = 100 mA; Total Power Dissipation (Ptot) = 500 mW; DC Current Gain (hFE/beta) = 110 to 800 (BC547B grade: 200 to 450); Base-Emitter On Voltage (VBE) = 0.58 V to 0.70 V; Transition Frequency (fT) = 300 MHz."
+  },
+  {
+    "source_id": "ds_lm741",
+    "source_name": "Datasheet_LM741_OpAmp_Table",
+    "source_type": "datasheet_table",
+    "component": "LM741 General-Purpose Op-Amp IC",
+    "row": 3,
+    "specs": {
+      "part_number": "LM741",
+      "package": "8-pin DIP (Pin 2: Inv IN-, Pin 3: Non-Inv IN+, Pin 4: V-, Pin 6: OUT, Pin 7: V+)",
+      "supply_voltage": "+-5 V to +-18 V (typical lab: +-12 V)",
+      "open_loop_gain": "200,000 V/V typical (106 dB)",
+      "gbw_product": "1.0 MHz typical",
+      "slew_rate": "0.5 V/us typical",
+      "cmrr": "90 dB typical",
+      "input_impedance": "2 M ohm typical",
+      "input_offset_voltage": "1 mV typical (5 mV max)"
+    },
+    "text": "Component Datasheet Record — LM741 Operational Amplifier (8-pin DIP: Pin 2 Inverting IN-, Pin 3 Non-Inverting IN+, Pin 4 V- negative rail, Pin 6 Output, Pin 7 V+ positive rail): Recommended Supply = +-5 V to +-18 V (standard lab +-12 V); Open-Loop Gain = 200,000 V/V (106 dB); Gain-Bandwidth Product (GBW) = 1.0 MHz; Slew Rate = 0.5 V/us; CMRR = 90 dB; Input Impedance = 2 M ohm; Input Offset Voltage = 1 mV typical."
+  },
+  {
+    "source_id": "ds_ne555",
+    "source_name": "Datasheet_NE555_Timer_Table",
+    "source_type": "datasheet_table",
+    "component": "NE555 Precision Timer IC",
+    "row": 4,
+    "specs": {
+      "part_number": "NE555",
+      "package": "8-pin DIP (Pin 1 GND, Pin 2 TRIG, Pin 3 OUT, Pin 4 RESET, Pin 5 CTRL, Pin 6 THR, Pin 7 DISCH, Pin 8 VCC)",
+      "supply_voltage": "4.5 V to 16 V",
+      "max_output_current": "200 mA source/sink",
+      "astable_frequency_formula": "f = 1.44 / ((R1 + 2*R2) * C)",
+      "monostable_pulse_width": "t_w = 1.1 * R * C"
+    },
+    "text": "Component Datasheet Record — NE555 Precision Timer IC (8-pin DIP: 1 GND, 2 Trigger, 3 Output, 4 Reset, 5 Control Voltage, 6 Threshold, 7 Discharge, 8 VCC): Supply Range = 4.5 V to 16 V; Output Drive = up to 200 mA; Astable Frequency = 1.44 / ((R1 + 2*R2) * C); Monostable Pulse Width = 1.1 * R * C."
+  },
+  {
+    "source_id": "ds_led_red",
+    "source_name": "Datasheet_LED_5mm_Red_Table",
+    "source_type": "datasheet_table",
+    "component": "Standard 5 mm Red LED",
+    "row": 5,
+    "specs": {
+      "part_number": "5mm Red Diffused LED",
+      "polarity": "Longer leg = Anode (+); shorter leg & flat rim = Cathode (-)",
+      "forward_voltage_vf": "1.8 V to 2.2 V (typical 2.0 V)",
+      "max_continuous_current": "20 mA (recommended lab 10-15 mA)",
+      "max_reverse_voltage": "5 V",
+      "series_resistor_at_5v": "(5 - 2) / 0.010 = 300 ohm -> standard 330 ohm"
+    },
+    "text": "Component Datasheet Record — Standard 5 mm Red LED (longer leg is anode +, flat edge and shorter leg are cathode -): Forward Voltage Drop (VF) = 1.8 V to 2.2 V (typical 2.0 V); Recommended Operating Current = 10 to 15 mA (20 mA absolute continuous max); Max Reverse Voltage = 5 V; For a 5 V supply, required series resistor = (5 - 2) / 0.01 = 300 ohm (use standard 330 ohm)."
+  },
+  {
+    "source_id": "ds_passive_rc",
+    "source_name": "Datasheet_Passives_RLC_Table",
+    "source_type": "datasheet_table",
+    "component": "Carbon-Film Resistors & Ceramic Capacitors",
+    "row": 6,
+    "specs": {
+      "resistor_power_rating": "0.25 W (1/4 W) standard axial",
+      "resistor_tolerance_gold": "+-5% (4-band)",
+      "resistor_1k_code": "Brown-Black-Red-Gold (10 x 10^2 = 1000 ohm)",
+      "resistor_330_code": "Orange-Orange-Brown-Gold (33 x 10^1 = 330 ohm)",
+      "capacitor_0_1uf_code": "104 (10 x 10^4 pF = 100 nF = 0.1 uF, non-polarized)"
+    },
+    "text": "Component Datasheet Record — Standard Lab Passives: 1/4 W carbon-film resistors have max power rating 0.25 W and +-5% tolerance for a gold 4th band. 1 k ohm color code = Brown-Black-Red-Gold; 330 ohm color code = Orange-Orange-Brown-Gold. A 0.1 uF ceramic disc capacitor is marked '104' (10 x 10^4 pF = 100 nF) and is non-polarized."
+  }
+]

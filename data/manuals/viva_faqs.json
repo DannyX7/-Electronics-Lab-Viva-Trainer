@@ -1,0 +1,58 @@
+[
+  {
+    "source_id": "faq_01_led_burnout",
+    "source_name": "Electronics_Viva_FAQ_Bank",
+    "source_type": "faq_record",
+    "question": "Why does an LED burn out immediately if connected directly across a 5 V supply without a resistor?",
+    "text": "FAQ: Why does an LED burn out without a series resistor? An LED has a steep exponential I-V curve above its ~2 V forward drop. Without a series current-limiting resistor (such as 330 ohm on a 5 V rail), excess voltage forces huge current far above the 20 mA rating, overheating and destroying the semiconductor junction."
+  },
+  {
+    "source_id": "faq_02_ammeter_series",
+    "source_name": "Electronics_Viva_FAQ_Bank",
+    "source_type": "faq_record",
+    "question": "Why did the multimeter fuse blow when measuring current across a resistor?",
+    "text": "FAQ: Why did the multimeter fuse blow during current measurement? An ammeter has very low internal shunt resistance and must always be connected in series with the circuit branch. Connecting a multimeter set to mA/A mode directly in parallel across a voltage source creates a near short circuit and blows the protective fuse."
+  },
+  {
+    "source_id": "faq_03_ohmmeter_power",
+    "source_name": "Electronics_Viva_FAQ_Bank",
+    "source_type": "faq_record",
+    "question": "Can you measure resistance on a powered breadboard?",
+    "text": "FAQ: Can resistance be measured while power is ON? No. Always turn off the power supply and isolate at least one leg of the resistor before using an ohmmeter. External circuit voltages corrupt the meter's internal test current, causing wrong readings or damaging the multimeter."
+  },
+  {
+    "source_id": "faq_04_opamp_no_dual_supply",
+    "source_name": "Electronics_Viva_FAQ_Bank",
+    "source_type": "faq_record",
+    "question": "Why is the negative half of my LM741 sine wave clipped off at zero volts?",
+    "text": "FAQ: Why is the negative half of the LM741 output clipped at 0 V? The LM741 is usually powered with dual rails (+12 V on pin 7 and -12 V on pin 4). If pin 4 is mistakenly connected to ground instead of -12 V, the output cannot swing below 0 V (actually ~1.5 V above ground), clipping the entire negative half cycle."
+  },
+  {
+    "source_id": "faq_05_split_rails",
+    "source_name": "Electronics_Viva_FAQ_Bank",
+    "source_type": "faq_record",
+    "question": "Why is there zero voltage on the right half of my breadboard power rail?",
+    "text": "FAQ: Why does the right half of a full-size breadboard power rail read 0 V? Many full-size solderless breadboards have an internal break in the red and blue power rail strips right at the center (often indicated by a split gap in the printed line). Bridge both halves with short jumper wires to power the whole rail."
+  },
+  {
+    "source_id": "faq_06_bjt_bypass_cap",
+    "source_name": "Electronics_Viva_FAQ_Bank",
+    "source_type": "faq_record",
+    "question": "What happens to a CE amplifier if the emitter bypass capacitor C_E is removed?",
+    "text": "FAQ: What happens when emitter bypass capacitor C_E is removed in a BC547 CE amplifier? Removing C_E keeps emitter resistor R_E in the AC signal path, introducing negative current feedback. Voltage gain drops significantly from -(R_C || R_L)/r_e to -(R_C || R_L)/(r_e + R_E), while bandwidth, input impedance, and gain stability improve."
+  },
+  {
+    "source_id": "faq_07_diode_reversed",
+    "source_name": "Electronics_Viva_FAQ_Bank",
+    "source_type": "faq_record",
+    "question": "My diode circuit shows zero current and full supply voltage across the diode. Why?",
+    "text": "FAQ: Zero current and full supply voltage across a 1N4007 diode usually means the diode is inserted in reverse bias (silver cathode band pointing toward the positive supply). In reverse bias it behaves nearly like an open circuit with only microampere leakage current."
+  },
+  {
+    "source_id": "faq_08_scope_ground_short",
+    "source_name": "Electronics_Viva_FAQ_Bank",
+    "source_type": "faq_record",
+    "question": "Why did connecting two oscilloscope ground clips to different nodes short out my circuit?",
+    "text": "FAQ: All ground alligator clips on standard multi-channel bench oscilloscopes are internally tied together to earth ground. Placing Channel 1 and Channel 2 ground clips on two different non-zero voltage nodes shorts those nodes together through earth ground."
+  }
+]

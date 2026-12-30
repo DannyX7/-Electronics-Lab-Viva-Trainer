@@ -45,19 +45,19 @@ export default function ExperimentsPage({ onSelectExperiment }) {
           <div className="metric-sub">Seeded in MongoDB</div>
         </div>
         <div className="metric-tile">
-          <div className="metric-label">Module 1 Status</div>
+          <div className="metric-label">Modules 1 &amp; 2</div>
           <div className="metric-val">Live</div>
-          <div className="metric-sub">Text, Audio, Video, Image</div>
+          <div className="metric-sub">Multimodal + 3 Transformers</div>
         </div>
         <div className="metric-tile">
-          <div className="metric-label">Module 2 Status</div>
+          <div className="metric-label">Module 3 (RAG)</div>
           <div className="metric-val">Live</div>
-          <div className="metric-sub">3 Custom PyTorch Models</div>
+          <div className="metric-sub">ChromaDB · 4 Source Types</div>
         </div>
         <div className="metric-tile">
-          <div className="metric-label">Security Layer</div>
-          <div className="metric-val">JWT</div>
-          <div className="metric-sub">Argon2id + Shared RBAC</div>
+          <div className="metric-label">Module 4 (Offline)</div>
+          <div className="metric-val">Live</div>
+          <div className="metric-sub">Flan-T5-Small + LoRA</div>
         </div>
       </div>
 

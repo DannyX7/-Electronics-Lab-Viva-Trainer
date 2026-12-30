@@ -1,0 +1,30 @@
+[
+  {
+    "source_id": "course_dmm_guide",
+    "source_name": "Course_Page_Multimeter_Guide",
+    "source_type": "course_page",
+    "topic": "Digital Multimeter (DMM) Best Practices",
+    "text": "Course Guide — Using a Digital Multimeter: Always connect a voltmeter in parallel across the component under test; modern DMM voltmeters provide high input impedance (~10 M ohm) to minimize circuit loading error. Circuit loading occurs when meter impedance is comparable to the circuit resistance, pulling down the measured voltage. Always begin measurements on the highest manual range before stepping down. Use the diode-check mode to verify junction integrity: a good silicon diode shows roughly 0.55 V to 0.72 V in forward orientation and 'OL' (overload/open) in reverse."
+  },
+  {
+    "source_id": "course_scope_probes",
+    "source_name": "Course_Page_Oscilloscope_Probes",
+    "source_type": "course_page",
+    "topic": "Oscilloscope 10x Probes, Coupling & Triggering",
+    "text": "Course Guide — Oscilloscope Operation: A 10x passive oscilloscope probe attenuates voltage by 10x while raising input impedance to 10 M ohm and lowering probe capacitance (~10-15 pF), drastically reducing loading on high-frequency or RC filter circuits. Always compensate the probe before lab measurements by clipping to the built-in 1 kHz square wave CAL terminal and turning the trimmer capacitor until corners are crisp and flat (neither rounded/under-compensated nor spiking/over-compensated). Use DC coupling to view both DC offset and AC ripple together; use AC coupling to block DC bias (e.g., collector DC voltage) and zoom in on small AC signals."
+  },
+  {
+    "source_id": "course_waveform_math",
+    "source_name": "Course_Page_AC_Measurements",
+    "source_type": "course_page",
+    "topic": "RMS, Peak-to-Peak, Frequency & Phase",
+    "text": "Course Guide — AC Waveform Relationships: For a pure sinusoidal waveform, peak voltage V_peak = V_pp / 2 and Root-Mean-Square voltage V_rms = V_peak / sqrt(2) (approximately 0.707 * V_peak). Frequency is the reciprocal of period: f = 1 / T. On a dual-channel scope, trigger stably on the stronger reference signal using edge triggering. Phase difference can be computed either from time delay (phi = 360 * f * delta_t) or using XY Lissajous ellipse patterns where sin(phi) = y_intercept / y_max."
+  },
+  {
+    "source_id": "course_error_analysis",
+    "source_name": "Course_Page_Lab_Error_Analysis",
+    "source_type": "course_page",
+    "topic": "Accuracy, Precision & Percentage Error",
+    "text": "Course Guide — Experimental Error Analysis: Accuracy describes how close a measured reading is to the true/theoretical value, while precision describes how tightly repeated measurements cluster together. Calculate percentage error as: % Error = (|Measured - Theoretical| / |Theoretical|) * 100. Common sources of lab error include resistor tolerances (+-5% gold band), breadboard contact resistance, instrument loading, parallax error on analog scales, and capacitor tolerance (+-10% to +-20%)."
+  }
+]
