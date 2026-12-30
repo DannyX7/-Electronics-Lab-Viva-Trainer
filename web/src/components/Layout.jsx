@@ -2,161 +2,201 @@ import { useState } from "react";
 import {
   Activity,
   BookOpen,
+  ChevronDown,
   Cpu,
   FlaskConical,
   LogOut,
   Menu,
   Mic,
+  Palette,
   ShieldCheck,
   Sparkles,
   X,
   Zap,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 
-const NAV_ITEMS = [
-  { id: "experiments", label: "Lab Experiments", section: "Workspace", icon: FlaskConical },
-  { id: "module1", label: "Multimodal Trainer", section: "AI Modules", icon: Mic, tag: "M1" },
-  { id: "module2", label: "Custom Transformers", section: "AI Modules", icon: Cpu, tag: "M2" },
-  { id: "module3", label: "Lab Manual RAG", section: "AI Modules", icon: BookOpen, tag: "M3" },
-  { id: "module4", label: "Offline Feedback LLM", section: "AI Modules", icon: Sparkles, tag: "M4" },
-  { id: "scores", label: "Scores & Security", section: "Administration", icon: ShieldCheck },
+const MODULE_LINKS = [
+  { id: "module1", title: "Multimodal Trainer", desc: "Text, audio, video & breadboard JSON checks", icon: Mic },
+  { id: "module2", title: "Custom Transformers", desc: "3 PyTorch models trained from scratch", icon: Cpu },
+  { id: "module3", title: "Lab Manual RAG", desc: "ChromaDB citations across 4 source types", icon: BookOpen },
+  { id: "module4", title: "Offline Feedback LLM", desc: "Flan-T5-Small + LoRA offline grading", icon: Sparkles },
 ];
 
 export default function Layout({ activePage, onNavigate, serviceHealth, children }) {
   const { user, logout } = useAuth();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { theme, setTheme, themes } = useTheme();
+  const [modMenuOpen, setModMenuOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const initials = (user?.full_name || "U")
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
-  const currentNav = NAV_ITEMS.find((n) => n.id === activePage) || NAV_ITEMS[0];
   const healthyCount = serviceHealth ? serviceHealth.filter((s) => s.status === "ok").length : 0;
   const totalCount = serviceHealth ? serviceHealth.length : 0;
+  const isModulePage = activePage.startsWith("module");
 
-  function renderSection(sectionName) {
-    return (
-      <div key={sectionName}>
-        <div className="nav-section-label">{sectionName}</div>
-        <div className="nav-list">
-          {NAV_ITEMS.filter((item) => item.section === sectionName).map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                id={`nav-${item.id}`}
-                type="button"
-                className={`nav-item ${activePage === item.id ? "active" : ""}`}
-                onClick={() => {
-                  onNavigate(item.id);
-                  setSidebarOpen(false);
-                }}
-              >
-                <Icon size={17} strokeWidth={1.85} />
-                <span>{item.label}</span>
-                {item.tag && <span className="nav-tag">{item.tag}</span>}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    );
+  function go(id) {
+    onNavigate(id);
+    setModMenuOpen(false);
+    setMobileOpen(false);
   }
 
   return (
-    <div className="app-shell">
-      <aside className={`sidebar ${sidebarOpen ? "open" : ""}`} aria-label="Primary navigation">
-        <div className="brand-mark">
-          <span className="brand-icon">
-            <Zap size={18} strokeWidth={2.2} />
-          </span>
-          <div>
-            <span className="brand-name">VoltViva</span>
-            <span className="brand-sub">Electronics Lab Trainer</span>
-          </div>
-          {sidebarOpen && (
-            <button
-              type="button"
-              className="btn-ghost"
-              style={{ marginLeft: "auto", border: 0, cursor: "pointer", padding: 4 }}
-              onClick={() => setSidebarOpen(false)}
-              aria-label="Close navigation"
-            >
-              <X size={18} />
+    <div className="vv-page-root">
+      <div className="vv-window-aura" aria-hidden="true" />
+
+      <header className="vv-header">
+        <div className="vv-header-inner">
+          <div className="vv-header-left">
+            <button type="button" className="vv-brand" onClick={() => go("experiments")}>
+              <span className="vv-brand-mark">
+                <Zap size={16} strokeWidth={2.3} />
+              </span>
+              <span>VoltViva</span>
             </button>
-          )}
-        </div>
 
-        <nav>
-          {renderSection("Workspace")}
-          {renderSection("AI Modules")}
-          {renderSection("Administration")}
-        </nav>
+            <nav className="vv-nav" aria-label="Primary navigation">
+              <button
+                type="button"
+                className={`vv-nav-btn ${activePage === "experiments" ? "active" : ""}`}
+                onClick={() => go("experiments")}
+              >
+                <FlaskConical size={15} /> Labs
+              </button>
 
-        <div className="sidebar-footer">
-          <div className="user-tile">
-            <span className="avatar">{initials}</span>
-            <div className="user-meta">
-              <strong>{user?.full_name || "Signed in user"}</strong>
-              <span>{(user?.role || "").replace("_", " ")}</span>
-            </div>
+              <div className="vv-dropdown-wrap">
+                <button
+                  type="button"
+                  className={`vv-nav-btn ${isModulePage ? "active" : ""}`}
+                  onClick={() => { setModMenuOpen((v) => !v); setThemeOpen(false); }}
+                >
+                  AI Modules <ChevronDown size={14} />
+                </button>
+                {modMenuOpen && (
+                  <div className="vv-dropdown" role="menu">
+                    {MODULE_LINKS.map((m) => {
+                      const Icon = m.icon;
+                      return (
+                        <button key={m.id} type="button" className="vv-dropdown-item" onClick={() => go(m.id)}>
+                          <span className="vv-dropdown-ico"><Icon size={16} /></span>
+                          <span>
+                            <strong>{m.title}</strong>
+                            <span>{m.desc}</span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                className={`vv-nav-btn ${activePage === "scores" ? "active" : ""}`}
+                onClick={() => go("scores")}
+              >
+                <ShieldCheck size={15} /> Scores &amp; Security
+              </button>
+            </nav>
           </div>
-          <button
-            id="btn-logout"
-            type="button"
-            className="btn btn-secondary btn-full btn-sm"
-            onClick={logout}
-          >
-            <LogOut size={14} />
-            Sign out
-          </button>
-        </div>
-      </aside>
 
-      <div className="main-area">
-        <header className="topbar">
-          <div className="topbar-title">
-            <button
-              type="button"
-              className="mobile-menu-btn"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open navigation"
-            >
-              <Menu size={18} />
-            </button>
-            <span>VoltViva</span>
-            <span>/</span>
-            <strong>{currentNav.label}</strong>
-          </div>
-
-          <div className="topbar-actions">
+          <div className="vv-header-right">
             {totalCount > 0 && (
               <button
                 type="button"
-                className={`status-chip ${healthyCount === totalCount ? "ok" : healthyCount > 0 ? "warn" : "err"}`}
+                className={`status-chip ${healthyCount === totalCount ? "ok" : "warn"}`}
                 style={{ cursor: "pointer" }}
-                onClick={() => onNavigate("scores")}
-                title="View microservice health status"
+                onClick={() => go("scores")}
+                title="View microservice health"
               >
                 <Activity size={13} />
-                <span>
-                  {healthyCount}/{totalCount} services online
-                </span>
+                <span>{healthyCount}/{totalCount}</span>
               </button>
             )}
-            <span className="status-chip">
-              <span className="status-dot" style={{ color: "var(--accent)" }} />
-              <span>{(user?.role || "").replace("_", " ")}</span>
-            </span>
-          </div>
-        </header>
 
-        <main className="page-content">{children}</main>
-      </div>
+            <div className="vv-dropdown-wrap">
+              <button
+                id="btn-theme-toggle"
+                type="button"
+                className="vv-icon-btn"
+                title="Switch color theme"
+                aria-label="Switch color theme"
+                onClick={() => { setThemeOpen((v) => !v); setModMenuOpen(false); }}
+              >
+                <Palette size={16} />
+              </button>
+              {themeOpen && (
+                <div className="vv-theme-menu" role="menu">
+                  <div className="vv-micro-label" style={{ padding: "4px 10px 6px" }}>Gradient Themes</div>
+                  {themes.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      className={`vv-theme-opt ${theme === t.id ? "active" : ""}`}
+                      onClick={() => { setTheme(t.id); setThemeOpen(false); }}
+                    >
+                      <span className="vv-swatch" style={{ background: t.swatch }} />
+                      <span style={{ minWidth: 0 }}>
+                        <strong style={{ display: "block", fontSize: 13 }}>{t.name}</strong>
+                        <span style={{ display: "block", fontSize: 11.5, color: "var(--ink-muted)" }}>{t.desc}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <span className="vv-chip" style={{ textTransform: "capitalize" }}>
+              {(user?.role || "").replace("_", " ")}
+            </span>
+
+            <button
+              id="btn-logout"
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={logout}
+            >
+              <LogOut size={14} /> Sign out
+            </button>
+
+            <button
+              type="button"
+              className="vv-icon-btn vv-mobile-btn"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Toggle navigation"
+            >
+              {mobileOpen ? <X size={17} /> : <Menu size={17} />}
+            </button>
+          </div>
+        </div>
+        <div className="vv-grad-ribbon" />
+
+        {mobileOpen && (
+          <div className="vv-mobile-drawer">
+            <button type="button" className={`vv-nav-btn ${activePage === "experiments" ? "active" : ""}`} onClick={() => go("experiments")}>Labs Home</button>
+            {MODULE_LINKS.map((m) => (
+              <button key={m.id} type="button" className={`vv-nav-btn ${activePage === m.id ? "active" : ""}`} onClick={() => go(m.id)}>
+                {m.title}
+              </button>
+            ))}
+            <button type="button" className={`vv-nav-btn ${activePage === "scores" ? "active" : ""}`} onClick={() => go("scores")}>Scores &amp; Security</button>
+          </div>
+        )}
+      </header>
+
+      <main className={activePage === "experiments" ? "" : "page-content"} style={{ flex: 1 }}>
+        {children}
+      </main>
+
+      <footer className="vv-footer">
+        <div className="vv-footer-inner">
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span className="status-dot" style={{ color: "var(--success)" }} />
+            <span><strong>VoltViva</strong> · Electronics Lab Viva Trainer (Problem Statement #16)</span>
+          </div>
+          <span>Signed in as <strong style={{ color: "var(--ink-primary)" }}>{user?.full_name}</strong> · JWT RBAC Active</span>
+        </div>
+      </footer>
     </div>
   );
 }

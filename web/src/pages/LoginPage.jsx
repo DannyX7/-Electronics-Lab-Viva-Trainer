@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { AlertCircle, ArrowRight, Loader2, Zap } from "lucide-react";
+import { AlertCircle, ArrowRight, Loader2, Palette, Zap } from "lucide-react";
 import { DEMO_ACCOUNTS, useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 import { extractErrorMessage } from "../api/client";
 
 export default function LoginPage() {
   const { login, loading } = useAuth();
+  const { theme, setTheme, themes } = useTheme();
   const [email, setEmail] = useState(DEMO_ACCOUNTS[0].email);
   const [password, setPassword] = useState(DEMO_ACCOUNTS[0].password);
   const [selectedRole, setSelectedRole] = useState(DEMO_ACCOUNTS[0].key);
@@ -29,72 +31,75 @@ export default function LoginPage() {
 
   return (
     <div className="login-shell">
-      <section className="login-visual" aria-label="Laboratory preview">
-        <img
-          src="/images/workbench-hero.jpg"
-          alt="University electronics laboratory bench with breadboard, multimeter, and oscilloscope"
-        />
-        <div className="login-visual-copy">
-          <div className="eyebrow">Department of Electronics Engineering</div>
-          <h1>Practice lab vivas before stepping up to the bench.</h1>
-          <p>
-            Review breadboard wiring, drill spoken circuit explanations, classify and generate viva
-            questions with custom PyTorch transformers, and keep evaluation scores private with
-            role-based access control.
-          </p>
-          <div className="login-meta-row">
-            <div>
-              <strong>5 Experiments</strong>
-              <span>Preloaded lab syllabus</span>
+      <div className="vv-window-aura" aria-hidden="true" />
+
+      <div className="login-grid">
+        <section className="login-visual" aria-label="Laboratory preview">
+          <img
+            src="/images/workbench-hero.jpg"
+            alt="Electronics laboratory bench with breadboard, multimeter, and oscilloscope"
+          />
+          <div className="login-visual-copy">
+            <div className="vv-eyebrow" style={{ background: "rgba(255,255,255,0.16)", color: "#fff", borderColor: "rgba(255,255,255,0.3)" }}>
+              Electronics Lab Track
             </div>
-            <div>
-              <strong>4 Modalities</strong>
-              <span>Text, audio, video, image</span>
-            </div>
-            <div>
-              <strong>3 Transformers</strong>
-              <span>Trained from scratch</span>
-            </div>
+            <h1>Pass your electronics lab practicals and viva.</h1>
+            <p>
+              Practice circuits, check breadboard photos, drill custom PyTorch transformers, search
+              grounded lab manuals via ChromaDB RAG, and test offline LoRA feedback.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="login-panel">
-        <div className="login-card">
-          <div className="brand-mark">
-            <span className="brand-icon">
-              <Zap size={18} strokeWidth={2.2} />
-            </span>
-            <div>
-              <span className="brand-name">VoltViva</span>
-              <span className="brand-sub">Electronics Lab Viva Trainer</span>
+        <section className="login-panel">
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 22 }}>
+            <div className="vv-brand" style={{ cursor: "default" }}>
+              <span className="vv-brand-mark"><Zap size={16} strokeWidth={2.3} /></span>
+              <span>VoltViva</span>
             </div>
-          </div>
-
-          <h2>Sign in to the lab portal</h2>
-          <p className="login-subtitle">
-            Use a demo role below or enter your registered credentials.
-          </p>
-
-          <div className="demo-roles">
-            <div className="demo-label">Demo Accounts (Evaluators)</div>
-            <div className="demo-btn-row">
-              {DEMO_ACCOUNTS.map((acc) => (
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <Palette size={14} style={{ color: "var(--ink-muted)" }} />
+              {themes.map((t) => (
                 <button
-                  key={acc.key}
-                  id={`demo-${acc.key}`}
+                  key={t.id}
                   type="button"
-                  className={`demo-role-btn ${selectedRole === acc.key ? "active" : ""}`}
-                  onClick={() => pickDemo(acc)}
-                >
-                  <strong>{acc.label}</strong>
-                  <span>{acc.desc}</span>
-                </button>
+                  title={t.name}
+                  aria-label={`Switch to ${t.name}`}
+                  onClick={() => setTheme(t.id)}
+                  style={{
+                    width: 18,
+                    height: 18,
+                    borderRadius: "50%",
+                    background: t.swatch,
+                    border: theme === t.id ? "2px solid var(--ink-primary)" : "1px solid var(--line)",
+                    cursor: "pointer",
+                    padding: 0,
+                  }}
+                />
               ))}
             </div>
           </div>
 
-          <div className="divider-line">Credentials</div>
+          <h2 style={{ fontSize: 23, fontWeight: 700, marginBottom: 6 }}>Sign in to the lab portal</h2>
+          <p style={{ fontSize: 13.75, color: "var(--ink-secondary)", marginBottom: 18 }}>
+            Pick a demo role below or enter your credentials.
+          </p>
+
+          <div className="vv-micro-label" style={{ marginBottom: 8 }}>Demo Accounts (Evaluators)</div>
+          <div className="demo-btn-row">
+            {DEMO_ACCOUNTS.map((acc) => (
+              <button
+                key={acc.key}
+                id={`demo-${acc.key}`}
+                type="button"
+                className={`demo-role-btn ${selectedRole === acc.key ? "active" : ""}`}
+                onClick={() => pickDemo(acc)}
+              >
+                <strong>{acc.label}</strong>
+                <span>{acc.desc}</span>
+              </button>
+            ))}
+          </div>
 
           {error && (
             <div className="alert alert-error" role="alert">
@@ -112,10 +117,8 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                autoComplete="email"
               />
             </div>
-
             <div className="field">
               <label htmlFor="login-password">Password</label>
               <input
@@ -124,28 +127,25 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                autoComplete="current-password"
               />
             </div>
-
             <button
               id="btn-login-submit"
               type="submit"
-              className="btn btn-primary btn-full"
+              className="btn btn-primary btn-full btn-lg"
               disabled={loading}
-              style={{ marginTop: 6 }}
+              style={{ marginTop: 4 }}
             >
               {loading ? <Loader2 size={16} className="spin" /> : <ArrowRight size={16} />}
-              {loading ? "Signing in..." : "Sign in"}
+              {loading ? "Signing in..." : "Enter Lab Portal"}
             </button>
           </form>
 
-          <p style={{ marginTop: 20, fontSize: 12, color: "var(--ink-muted)", lineHeight: 1.5 }}>
-            Sessions issue short-lived 15-minute JWT access tokens paired with revocable refresh
-            tokens. Passwords are hashed using Argon2id.
+          <p style={{ marginTop: 18, fontSize: 12, color: "var(--ink-muted)" }}>
+            15-minute JWT access tokens paired with rotated refresh tokens. Passwords hashed with Argon2id.
           </p>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

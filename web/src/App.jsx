@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "./api/client";
 import Layout from "./components/Layout";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import ExperimentsPage from "./pages/ExperimentsPage";
 import LoginPage from "./pages/LoginPage";
 import Module1Page from "./pages/Module1Page";
@@ -59,11 +60,19 @@ function Workspace() {
   function handleSelectExperiment(exp, targetModule) {
     setSelectedExperiment(exp);
     setPage(targetModule);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleNavigate(targetPage) {
+    setPage(targetPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
-    <Layout activePage={page} onNavigate={setPage} serviceHealth={serviceHealth}>
-      {page === "experiments" && <ExperimentsPage onSelectExperiment={handleSelectExperiment} />}
+    <Layout activePage={page} onNavigate={handleNavigate} serviceHealth={serviceHealth}>
+      {page === "experiments" && (
+        <ExperimentsPage onSelectExperiment={handleSelectExperiment} onNavigate={handleNavigate} />
+      )}
       {page === "module1" && <Module1Page selectedExperiment={selectedExperiment} />}
       {page === "module2" && <Module2Page selectedExperiment={selectedExperiment} />}
       {page === "module3" && <Module3Page selectedExperiment={selectedExperiment} />}
@@ -77,8 +86,10 @@ function Workspace() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Workspace />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <Workspace />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
