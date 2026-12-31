@@ -184,7 +184,7 @@ def _gemini_grounded_answer(question: str, chunks: list[dict[str, Any]]) -> str 
             "Grounded Answer:"
         )
         client = genai.Client(api_key=api_key)
-        model_name = os.getenv("GEMINI_MODEL_TEXT", "gemini-2.5-flash")
+        model_name = os.getenv("GEMINI_MODEL_TEXT", "gemini-3.5-flash-lite")
         resp = client.models.generate_content(
             model=model_name,
             contents=[prompt],

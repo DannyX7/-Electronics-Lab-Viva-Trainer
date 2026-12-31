@@ -84,7 +84,7 @@ def health():
         service="module1-service",
         details={
             "provider": "gemini",
-            "model": os.getenv("GEMINI_MODEL_MULTIMODAL", "gemini-2.5-flash"),
+            "model": os.getenv("GEMINI_MODEL_MULTIMODAL", "gemini-3.5-flash-lite"),
             "api_key_configured": configured,
         },
     )

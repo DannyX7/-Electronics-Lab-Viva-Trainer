@@ -51,7 +51,7 @@ def call_structured_gemini(
     from google.genai import types
 
     client = _get_client()
-    model_name = os.getenv(model_env, "gemini-2.5-flash")
+    model_name = os.getenv(model_env, "gemini-3.5-flash-lite")
     last_error: str | None = None
 
     for attempt in range(max_attempts):
