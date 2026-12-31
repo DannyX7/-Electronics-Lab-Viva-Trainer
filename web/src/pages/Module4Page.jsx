@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { AlertCircle, ClipboardCheck, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, ClipboardCheck, Loader2 } from "lucide-react";
 import { api, extractErrorMessage } from "../api/client";
+import { useAuth } from "../context/AuthContext";
 
 const SAMPLE_CASES = [
   {
@@ -20,18 +21,53 @@ const SAMPLE_CASES = [
   },
 ];
 
+function slugifyTitle(text) {
+  return (text || "electronics-lab")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 64) || "electronics-lab";
+}
+
+function parseEvaluationScore(feedbackText) {
+  const parts = (feedbackText || "").split("|").map((p) => p.trim()).filter(Boolean);
+  let verdict = "";
+  let keyGap = "";
+  for (const seg of parts) {
+    const lower = seg.toLowerCase();
+    const colon = seg.indexOf(":");
+    const body = colon > 0 ? seg.slice(colon + 1).trim() : seg;
+    if (lower.startsWith("verdict")) verdict = body.toLowerCase();
+    if (lower.startsWith("key gap") || lower.startsWith("gap") || lower.startsWith("mistake")) {
+      keyGap = body;
+    }
+  }
+  let score = 65;
+  if (verdict.includes("incorrect") || verdict.includes("wrong") || verdict.includes("needs work")) {
+    score = 40;
+  } else if (verdict.includes("partial")) {
+    score = 70;
+  } else if (verdict.includes("correct") || verdict.includes("accurate") || verdict.includes("excellent")) {
+    score = 100;
+  }
+  return { score, gaps: keyGap ? [keyGap] : [] };
+}
+
 export default function Module4Page() {
+  const { user } = useAuth();
   const [experiment, setExperiment] = useState(SAMPLE_CASES[0].experiment);
   const [question, setQuestion] = useState(SAMPLE_CASES[0].question);
   const [studentAnswer, setStudentAnswer] = useState(SAMPLE_CASES[0].student_answer);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [savedMsg, setSavedMsg] = useState("");
   const [feedback, setFeedback] = useState("");
 
   async function runEvaluate(e) {
     e.preventDefault();
     setLoading(true);
     setError("");
+    setSavedMsg("");
     setFeedback("");
     try {
       const { data } = await api.post("/m4/feedback", {
@@ -40,7 +76,25 @@ export default function Module4Page() {
         student_answer: studentAnswer,
         mode: "finetuned",
       });
-      setFeedback(data.finetuned_output || "");
+      const text = data.finetuned_output || "";
+      setFeedback(text);
+
+      if (user?.role === "student" && text) {
+        const { score, gaps } = parseEvaluationScore(text);
+        try {
+          await api.post("/auth/scores", {
+            experiment_slug: slugifyTitle(experiment),
+            experiment_title: experiment.trim() || "Viva Answer Practice",
+            module: "module4_evaluator",
+            score,
+            max_score: 100,
+            gaps,
+          });
+          setSavedMsg(`Attempt saved to your private Viva Scores (${score}/100).`);
+        } catch {
+          // Do not block feedback display if score logging is unavailable
+        }
+      }
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
@@ -83,6 +137,7 @@ export default function Module4Page() {
                     setQuestion(sc.question);
                     setStudentAnswer(sc.student_answer);
                     setFeedback("");
+                    setSavedMsg("");
                   }}
                 >
                   Example {i + 1}
@@ -112,6 +167,12 @@ export default function Module4Page() {
 
         <div className="panel">
           <h3 className="panel-title" style={{ marginBottom: 12 }}>Instructor Feedback</h3>
+          {savedMsg && (
+            <div className="alert alert-success" role="status">
+              <CheckCircle2 size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+              <span>{savedMsg}</span>
+            </div>
+          )}
           {!feedback && !loading && (
             <div className="empty-state">
               Enter your answer to receive a structured Verdict, Key Gap, Correction, and Hint.

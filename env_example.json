@@ -13,6 +13,7 @@
   "DEMO_STUDENT2_PASSWORD": "Student@123",
   "DEMO_INSTRUCTOR_PASSWORD": "Instructor@123",
   "DEMO_ADMIN_PASSWORD": "Admin@123",
+  "INSTRUCTOR_INVITE_CODE": "VOLTVIVA-FACULTY",
   "GEMINI_API_KEY": "your-gemini-api-key-here",
   "GEMINI_MODEL_TEXT": "gemini-3.5-flash-lite",
   "GEMINI_MODEL_MULTIMODAL": "gemini-3.5-flash-lite",

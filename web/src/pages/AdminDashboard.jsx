@@ -122,8 +122,19 @@ export default function AdminDashboard({ serviceHealth, onRefreshHealth, initial
     setError("");
     setSubmitting(true);
     try {
-      await api.post("/m3/ingest", { chunk_size: 500, chunk_overlap: 100 });
-      flash("Reference library index refreshed.");
+      const { data } = await api.post("/m3/ingest", {
+        chunk_size: 500,
+        chunk_overlap: 100,
+        include_mongodb: true,
+      });
+      const synced = data?.mongo_synced;
+      if (synced && synced.status === "connected") {
+        flash(
+          `Reference library index refreshed (${data.total_chunks} entries, ${synced.experiments} live labs & ${synced.faqs} new FAQs synced).`
+        );
+      } else {
+        flash(`Reference library index refreshed (${data?.total_chunks ?? 0} entries).`);
+      }
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {

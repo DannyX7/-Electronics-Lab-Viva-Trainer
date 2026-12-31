@@ -47,12 +47,13 @@
     "module3_rag": {
       "port": 8004,
       "run": "python services/module3_rag/run.py",
-      "requires": "Runs local persistent ChromaDB automatically (no separate DB server needed); GEMINI_API_KEY optional",
+      "requires": "Runs local persistent ChromaDB automatically (no separate DB server needed); GEMINI_API_KEY and MongoDB sync optional",
       "pip_packages": [
         "fastapi==0.115.6",
         "uvicorn[standard]==0.32.1",
         "pydantic==2.10.3",
         "PyJWT==2.10.1",
+        "pymongo==4.10.1",
         "python-dotenv==1.0.1",
         "chromadb>=0.5",
         "sentence-transformers>=3.3",

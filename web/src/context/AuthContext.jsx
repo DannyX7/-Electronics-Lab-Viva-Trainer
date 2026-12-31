@@ -52,15 +52,14 @@ export function AuthProvider({ children }) {
     }
   }
 
-  async function register({ full_name, email, password, role }) {
+  async function register({ full_name, email, password, role, invite_code }) {
     setLoading(true);
     try {
-      const { data } = await api.post("/auth/register", {
-        full_name,
-        email,
-        password,
-        role,
-      });
+      const body = { full_name, email, password, role };
+      if (role === "lab_instructor" && invite_code) {
+        body.invite_code = invite_code;
+      }
+      const { data } = await api.post("/auth/register", body);
       saveSession(data);
       setSession(data);
       return data;

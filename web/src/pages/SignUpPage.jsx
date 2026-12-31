@@ -10,6 +10,7 @@ export default function SignUpPage({ onGoLogin }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("student");
+  const [inviteCode, setInviteCode] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
@@ -19,6 +20,10 @@ export default function SignUpPage({ onGoLogin }) {
     setError("");
     if (fullName.trim().length < 2) {
       setError("Please enter your full name (at least 2 characters).");
+      return;
+    }
+    if (role === "lab_instructor" && !inviteCode.trim()) {
+      setError("Please enter the faculty invite code provided by your lab administrator.");
       return;
     }
     if (password.length < 8) {
@@ -35,6 +40,7 @@ export default function SignUpPage({ onGoLogin }) {
         email: email.trim(),
         password,
         role,
+        invite_code: role === "lab_instructor" ? inviteCode.trim() : undefined,
       });
     } catch (err) {
       setError(extractErrorMessage(err));
@@ -140,6 +146,23 @@ export default function SignUpPage({ onGoLogin }) {
                 <option value="lab_instructor">Lab Instructor — Class Grading, Experiments &amp; FAQs</option>
               </select>
             </div>
+
+            {role === "lab_instructor" && (
+              <div className="field">
+                <label htmlFor="signup-invite-code">Faculty Invite Code</label>
+                <input
+                  id="signup-invite-code"
+                  type="password"
+                  placeholder="Enter code from your lab administrator"
+                  value={inviteCode}
+                  onChange={(e) => setInviteCode(e.target.value)}
+                  required
+                />
+                <div style={{ fontSize: 12, color: "var(--ink-muted)", marginTop: 4 }}>
+                  Required to verify lab instructor access before creating your account.
+                </div>
+              </div>
+            )}
 
             <div className="grid-2" style={{ gap: 10 }}>
               <div className="field">

@@ -226,8 +226,19 @@ export default function InstructorDashboard({ onNavigate, initialTab = "grading"
     setError("");
     setSubmitting(true);
     try {
-      await api.post("/m3/ingest", { chunk_size: 500, chunk_overlap: 100 });
-      flash("Lab manual & datasheet library refreshed successfully.");
+      const { data } = await api.post("/m3/ingest", {
+        chunk_size: 500,
+        chunk_overlap: 100,
+        include_mongodb: true,
+      });
+      const synced = data?.mongo_synced;
+      if (synced && synced.status === "connected") {
+        flash(
+          `Reference library refreshed (${data.total_chunks} entries, including ${synced.experiments} live labs & ${synced.faqs} new FAQs).`
+        );
+      } else {
+        flash(`Lab manual & datasheet library refreshed (${data?.total_chunks ?? 0} entries).`);
+      }
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {

@@ -64,11 +64,110 @@ def format_citation(meta: dict[str, Any]) -> str:
     stype = meta.get("source_type", "")
     if stype == "lab_manual":
         return f"[{name}, p.{meta.get('page', '?')}, {meta.get('section', '')}]".replace(", ]", "]")
+    if stype == "lab_experiment":
+        return f"[{name}, {meta.get('section', 'Experiment')}]"
     if stype == "datasheet_table":
         return f"[{name}, row {meta.get('row', '?')}]"
     if stype == "faq_record":
         return f"[{name}, FAQ]"
     return f"[{name}, Course Guide]"
+
+
+def load_mongo_lab_docs(
+    *,
+    chunk_size: int = DEFAULT_CHUNK_SIZE,
+    overlap: int = DEFAULT_CHUNK_OVERLAP,
+    existing_faq_texts: set[str] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, int], dict[str, Any]]:
+    """Fetch live experiments and troubleshooting FAQs from MongoDB for ChromaDB sync."""
+    mongo_uri = os.getenv("MONGO_URI", "mongodb://127.0.0.1:27017/voltviva").strip()
+    mongo_db = os.getenv("MONGO_DB_NAME", "voltviva").strip()
+    if not mongo_uri:
+        return [], {}, {"status": "disabled", "experiments": 0, "faqs": 0}
+
+    records: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+    exp_count = 0
+    faq_count = 0
+    seen_faqs = existing_faq_texts or set()
+
+    try:
+        from pymongo import MongoClient
+    except Exception:
+        return [], {}, {"status": "pymongo_missing", "experiments": 0, "faqs": 0}
+
+    client = None
+    try:
+        client = MongoClient(mongo_uri, serverSelectionTimeoutMS=2000)
+        client.admin.command("ping")
+        database = client[mongo_db]
+
+        for exp in database.experiments.find():
+            slug = str(exp.get("slug") or exp.get("code") or exp.get("_id"))
+            code = str(exp.get("code", "LAB"))
+            title = str(exp.get("title", "Electronics Experiment"))
+            topic = str(exp.get("topic", "General"))
+            formula = str(exp.get("key_formula", ""))
+            summary = str(exp.get("summary", ""))
+            components = ", ".join(str(c) for c in (exp.get("components") or []))
+            objectives = " ".join(str(o) for o in (exp.get("objectives") or []))
+            raw_text = clean_text(
+                f"Experiment {code}: {title}. Topic: {topic}. Summary: {summary} "
+                f"Key Formula: {formula}. Components: {components}. {objectives}"
+            )
+            if not raw_text:
+                continue
+            pieces = chunk_text(raw_text, chunk_size=chunk_size, overlap=overlap)
+            for idx, piece in enumerate(pieces):
+                meta = {
+                    "source_id": f"mongo_exp_{slug}",
+                    "source_name": f"Live Lab — {code}",
+                    "source_type": "lab_experiment",
+                    "file": "mongodb:experiments",
+                    "section": title,
+                    "experiment": code,
+                    "topic": topic,
+                    "origin": "mongodb",
+                    "chunk_index": idx,
+                }
+                records.append({"id": f"mongo_exp_{slug}_c{idx}", "text": piece, "metadata": meta})
+                counts["lab_experiment"] = counts.get("lab_experiment", 0) + 1
+            exp_count += 1
+
+        for faq in database.faqs.find():
+            q = clean_text(str(faq.get("question", "")))
+            a = clean_text(str(faq.get("answer", "")))
+            if not q or not a:
+                continue
+            q_key = re.sub(r"[^a-z0-9]+", " ", q.lower()).strip()
+            if q_key in seen_faqs:
+                continue
+            seen_faqs.add(q_key)
+            slug = str(faq.get("slug") or faq.get("_id"))
+            raw_text = clean_text(f"Q: {q} A: {a}")
+            pieces = chunk_text(raw_text, chunk_size=chunk_size, overlap=overlap)
+            for idx, piece in enumerate(pieces):
+                meta = {
+                    "source_id": f"mongo_faq_{slug}",
+                    "source_name": "Instructor Viva FAQ",
+                    "source_type": "faq_record",
+                    "file": "mongodb:faqs",
+                    "origin": "mongodb",
+                    "chunk_index": idx,
+                }
+                records.append({"id": f"mongo_faq_{slug}_c{idx}", "text": piece, "metadata": meta})
+                counts["faq_record"] = counts.get("faq_record", 0) + 1
+            faq_count += 1
+
+        return records, counts, {"status": "connected", "experiments": exp_count, "faqs": faq_count}
+    except Exception as exc:
+        return [], {}, {"status": "unreachable", "experiments": 0, "faqs": 0, "error": str(exc)}
+    finally:
+        if client is not None:
+            try:
+                client.close()
+            except Exception:
+                pass
 
 
 def load_and_chunk_sources(
@@ -255,6 +354,7 @@ class LabRAGPipeline:
         data_dir: Path | None = None,
         chunk_size: int = DEFAULT_CHUNK_SIZE,
         overlap: int = DEFAULT_CHUNK_OVERLAP,
+        include_mongodb: bool = True,
     ) -> dict[str, Any]:
         if self.embedder is None:
             self.embedder = SentenceTransformer(self.embed_model_name)
@@ -273,6 +373,24 @@ class LabRAGPipeline:
         self.chunk_size = chunk_size
         self.chunk_overlap = overlap
         records, counts = load_and_chunk_sources(data_dir, chunk_size=chunk_size, overlap=overlap)
+
+        mongo_synced: dict[str, Any] = {"status": "disabled", "experiments": 0, "faqs": 0}
+        if include_mongodb:
+            existing_faq_keys: set[str] = set()
+            for r in records:
+                if (r.get("metadata") or {}).get("source_type") == "faq_record":
+                    text_low = r["text"].lower()
+                    q_part = text_low.split("a:", 1)[0].replace("q:", "").strip()
+                    existing_faq_keys.add(re.sub(r"[^a-z0-9]+", " ", q_part).strip())
+            m_records, m_counts, mongo_synced = load_mongo_lab_docs(
+                chunk_size=chunk_size,
+                overlap=overlap,
+                existing_faq_texts=existing_faq_keys,
+            )
+            records.extend(m_records)
+            for k, v in m_counts.items():
+                counts[k] = counts.get(k, 0) + v
+
         texts = [r["text"] for r in records]
         embeddings = self.embedder.encode(texts, normalize_embeddings=True).tolist()
 
@@ -290,6 +408,7 @@ class LabRAGPipeline:
             "collection": COLLECTION_NAME,
             "total_chunks": len(records),
             "counts_by_source_type": counts,
+            "mongo_synced": mongo_synced,
             "chunk_size": chunk_size,
             "chunk_overlap": overlap,
             "embed_model": self.embed_model_name,

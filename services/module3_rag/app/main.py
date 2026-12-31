@@ -52,6 +52,7 @@ class QueryRequest(BaseModel):
 class IngestRequest(BaseModel):
     chunk_size: int = Field(default=DEFAULT_CHUNK_SIZE, ge=200, le=1500)
     chunk_overlap: int = Field(default=DEFAULT_CHUNK_OVERLAP, ge=0, le=400)
+    include_mongodb: bool = Field(default=True)
 
 
 @app.get("/health", response_model=HealthResponse)
@@ -101,7 +102,11 @@ def reingest(
     try:
         if rag.client is None:
             rag.connect()
-        return rag.ingest(chunk_size=payload.chunk_size, overlap=payload.chunk_overlap)
+        return rag.ingest(
+            chunk_size=payload.chunk_size,
+            overlap=payload.chunk_overlap,
+            include_mongodb=payload.include_mongodb,
+        )
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Ingestion failed: {exc}")
 

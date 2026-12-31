@@ -1,3 +1,4 @@
+import hmac
 import os
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -76,6 +77,7 @@ class RegisterRequest(BaseModel):
     full_name: str = Field(min_length=2, max_length=100)
     password: str = Field(min_length=8, max_length=128)
     role: Literal["student", "lab_instructor"] = "student"
+    invite_code: Optional[str] = Field(default=None, max_length=128)
 
 
 class LoginRequest(BaseModel):
@@ -123,6 +125,14 @@ def health():
 
 @app.post("/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
 def register(payload: RegisterRequest, database: Database = Depends(get_db)):
+    if payload.role == "lab_instructor":
+        expected_code = os.getenv("INSTRUCTOR_INVITE_CODE", "VOLTVIVA-FACULTY").strip()
+        provided_code = (payload.invite_code or "").strip()
+        if not expected_code or not hmac.compare_digest(provided_code, expected_code):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Valid faculty invite code is required to register as a Lab Instructor.",
+            )
     if database.users.find_one({"email": payload.email.lower()}):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,

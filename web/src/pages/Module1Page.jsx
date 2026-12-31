@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import {
   AlertCircle,
+  CheckCircle2,
   FileText,
   Image as ImageIcon,
   Loader2,
@@ -10,6 +11,7 @@ import {
   Video,
 } from "lucide-react";
 import { api, extractErrorMessage } from "../api/client";
+import { useAuth } from "../context/AuthContext";
 
 const MODALITIES = [
   { id: "text", label: "Concept Question", icon: FileText },
@@ -18,10 +20,20 @@ const MODALITIES = [
   { id: "image", label: "Breadboard Check", icon: ImageIcon },
 ];
 
+function slugifyTitle(text) {
+  return (text || "electronics-lab")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 64) || "electronics-lab";
+}
+
 export default function Module1Page({ selectedExperiment }) {
+  const { user } = useAuth();
   const [tab, setTab] = useState("text");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [savedMsg, setSavedMsg] = useState("");
   const [result, setResult] = useState(null);
 
   const [question, setQuestion] = useState(
@@ -49,6 +61,25 @@ export default function Module1Page({ selectedExperiment }) {
     setTab(next);
     setResult(null);
     setError("");
+    setSavedMsg("");
+  }
+
+  async function savePracticeScore({ moduleName, score, gaps }) {
+    if (user?.role !== "student") return;
+    try {
+      const clamped = Math.max(0, Math.min(100, Number(score) || 0));
+      await api.post("/auth/scores", {
+        experiment_slug: selectedExperiment?.slug || slugifyTitle(expTitle),
+        experiment_title: expTitle || "Electronics Lab Practice",
+        module: moduleName,
+        score: clamped,
+        max_score: 100,
+        gaps: Array.isArray(gaps) ? gaps.slice(0, 6) : [],
+      });
+      setSavedMsg(`Saved to your private Viva Scores (${Math.round(clamped)}/100).`);
+    } catch {
+      // Do not interrupt the review sheet if score persistence is temporarily unreachable
+    }
   }
 
   async function useSampleBreadboard() {
@@ -90,6 +121,7 @@ export default function Module1Page({ selectedExperiment }) {
     e.preventDefault();
     setLoading(true);
     setError("");
+    setSavedMsg("");
     setResult(null);
     try {
       const { data } = await api.post("/m1/text", { question, experiment_title: expTitle });
@@ -109,6 +141,7 @@ export default function Module1Page({ selectedExperiment }) {
     }
     setLoading(true);
     setError("");
+    setSavedMsg("");
     setResult(null);
     try {
       const form = new FormData();
@@ -117,6 +150,11 @@ export default function Module1Page({ selectedExperiment }) {
       form.append("experiment_title", expTitle);
       const { data } = await api.post("/m1/audio", form);
       setResult(data);
+      await savePracticeScore({
+        moduleName: "module1_audio",
+        score: data.accuracy_score,
+        gaps: data.gaps,
+      });
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
@@ -132,6 +170,7 @@ export default function Module1Page({ selectedExperiment }) {
     }
     setLoading(true);
     setError("");
+    setSavedMsg("");
     setResult(null);
     try {
       const form = new FormData();
@@ -156,6 +195,7 @@ export default function Module1Page({ selectedExperiment }) {
     }
     setLoading(true);
     setError("");
+    setSavedMsg("");
     setResult(null);
     try {
       const form = new FormData();
@@ -163,6 +203,13 @@ export default function Module1Page({ selectedExperiment }) {
       form.append("experiment_title", expTitle);
       const { data } = await api.post("/m1/image", form);
       setResult(data);
+      const issues = Array.isArray(data.wiring_issues) ? data.wiring_issues : [];
+      const inspectionScore = issues.length === 0 ? 100 : Math.max(40, 100 - issues.length * 15);
+      await savePracticeScore({
+        moduleName: "module1_image",
+        score: inspectionScore,
+        gaps: issues,
+      });
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
@@ -319,6 +366,13 @@ export default function Module1Page({ selectedExperiment }) {
 
         <div className="panel">
           <h3 className="panel-title" style={{ marginBottom: 14 }}>Lab Review Sheet</h3>
+
+          {savedMsg && (
+            <div className="alert alert-success" role="status">
+              <CheckCircle2 size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+              <span>{savedMsg}</span>
+            </div>
+          )}
 
           {error && (
             <div className="alert alert-error" role="alert">
