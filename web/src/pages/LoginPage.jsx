@@ -45,8 +45,9 @@ export default function LoginPage() {
             </div>
             <h1>Pass your electronics lab practicals and viva.</h1>
             <p>
-              Practice circuits, check breadboard photos, drill custom PyTorch transformers, search
-              grounded lab manuals via ChromaDB RAG, and test offline LoRA feedback.
+              Review Ohm&apos;s Law, 1N4007 diodes, RC low-pass filters, BC547 amplifiers, and LM741
+              op-amps. Check breadboard wiring, practice oral explanations, and look up verified
+              component datasheets before stepping up to the bench.
             </p>
           </div>
         </section>
@@ -82,10 +83,10 @@ export default function LoginPage() {
 
           <h2 style={{ fontSize: 23, fontWeight: 700, marginBottom: 6 }}>Sign in to the lab portal</h2>
           <p style={{ fontSize: 13.75, color: "var(--ink-secondary)", marginBottom: 18 }}>
-            Pick a demo role below or enter your credentials.
+            Choose a portal account or enter your university credentials.
           </p>
 
-          <div className="vv-micro-label" style={{ marginBottom: 8 }}>Demo Accounts (Evaluators)</div>
+          <div className="vv-micro-label" style={{ marginBottom: 8 }}>Portal Accounts</div>
           <div className="demo-btn-row">
             {DEMO_ACCOUNTS.map((acc) => (
               <button
@@ -142,7 +143,7 @@ export default function LoginPage() {
           </form>
 
           <p style={{ marginTop: 18, fontSize: 12, color: "var(--ink-muted)" }}>
-            15-minute JWT access tokens paired with rotated refresh tokens. Passwords hashed with Argon2id.
+            Protected department portal. Individual student scores remain private to each student and their lab instructor.
           </p>
         </section>
       </div>

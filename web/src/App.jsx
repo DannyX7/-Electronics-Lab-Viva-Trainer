@@ -34,14 +34,12 @@ function Workspace() {
             name: t.name,
             endpoint: `/api${t.endpoint}`,
             status: data.status || "ok",
-            detail: data.details ? Object.entries(data.details).map(([k, v]) => `${k}: ${v}`).join(" · ") : "",
           };
         } catch {
           return {
             name: t.name,
             endpoint: `/api${t.endpoint}`,
             status: "offline",
-            detail: "Unreachable",
           };
         }
       })

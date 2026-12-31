@@ -2,20 +2,20 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check, Clock, RotateCcw } from "lucide-react";
 import { api, extractErrorMessage } from "../api/client";
 
-const AI_MODULES = [
+const PRACTICE_TOOLS = [
   {
     id: "module1",
     num: "01",
-    badge: "Live · Gemini API",
-    title: "Multimodal Viva Trainer",
-    measures: ["Text", "Audio", "Video", "Image"],
+    badge: "Practice",
+    title: "Viva & Circuit Studio",
+    measures: ["Concepts", "Spoken Viva", "Demo Clips", "Breadboard"],
     bullets: [
-      "Circuit Q&A returning explanation, formula, and worked example",
-      "Spoken viva grading with transcript, score, and conceptual gaps",
-      "Lab demo video summary, steps, and viva MCQs",
-      "Breadboard photo inspection with strict Pydantic JSON errors",
+      "Get clear explanations, governing formulas, and worked circuit examples",
+      "Record spoken viva answers for instant score and concept-gap checks",
+      "Break down lab demonstration videos into ordered steps and quizzes",
+      "Inspect breadboard photos for component orientation and wiring faults",
     ],
-    footer: "4 Pydantic-validated JSON endpoints",
+    footer: "4 interactive lab modes",
     svg: (
       <svg viewBox="0 0 260 90" width="100%" height="84" aria-hidden="true">
         <rect x="26" y="18" width="208" height="54" rx="8" fill="var(--bg-raised)" stroke="var(--line-strong)" />
@@ -29,16 +29,16 @@ const AI_MODULES = [
   {
     id: "module2",
     num: "02",
-    badge: "Live · From Scratch",
-    title: "Custom PyTorch Transformers",
-    measures: ["Classifier", "Question Gen", "Summarizer"],
+    badge: "Study",
+    title: "Question & Study Tools",
+    measures: ["Topic Finder", "Viva Drills", "Procedure Notes"],
     bullets: [
-      "Encoder-only topic classifier (100% test acc, Macro-F1 1.0)",
-      "Decoder-only viva question generator with temp/top-k/top-p",
-      "Encoder-decoder procedure summarizer (ROUGE-L 0.8879)",
-      "Lossless JSON checkpoints + live loss curves & confusion matrix",
+      "Sort any circuit question into its syllabus unit automatically",
+      "Generate fresh viva drill questions for Ohm's Law, Diodes, Op-Amps & more",
+      "Condense long experiment procedures into quick pre-viva revision notes",
+      "Adjust question variety to match foundational or challenging drills",
     ],
-    footer: "3 architectures trained from random init",
+    footer: "6 electronics syllabus topics",
     svg: (
       <svg viewBox="0 0 260 90" width="100%" height="84" aria-hidden="true">
         {[40, 108, 176].map((x, idx) => (
@@ -56,16 +56,16 @@ const AI_MODULES = [
   {
     id: "module3",
     num: "03",
-    badge: "Live · ChromaDB",
-    title: "Multi-Source Lab Manual RAG",
+    badge: "Reference",
+    title: "Lab Manuals & Datasheets",
     measures: ["Manuals", "Datasheets", "FAQs", "Guides"],
     bullets: [
-      "40 indexed chunks across 4 diverse electronics source types",
-      "Datasheet rows preserved intact; dense all-MiniLM-L6-v2 vectors",
-      "Inline grounded citations with expandable top-k retrieved chunks",
-      "95.8% Hit Rate@5 · 91.7% Hit Rate@1 · MRR 0.9306",
+      "Look up exact pinouts, ratings, and formulas from verified lab sheets",
+      "Covers 1N4007, BC547, LM741, NE555, LEDs, and standard passives",
+      "Every answer cites the exact lab manual page, datasheet row, or guide",
+      "Inspect full reference excerpts alongside every answer",
     ],
-    footer: "Evaluated on 24 multi-source questions",
+    footer: "4 verified reference collections",
     svg: (
       <svg viewBox="0 0 260 90" width="100%" height="84" aria-hidden="true">
         <rect x="30" y="16" width="60" height="58" rx="7" fill="var(--bg-raised)" stroke="var(--line-strong)" />
@@ -83,32 +83,62 @@ const AI_MODULES = [
   {
     id: "module4",
     num: "04",
-    badge: "Live · Offline LoRA",
-    title: "Offline Open-Source Viva LLM",
-    measures: ["Flan-T5-Small", "PEFT LoRA", "Compare"],
+    badge: "Feedback",
+    title: "Answer Evaluator",
+    measures: ["Verdict", "Key Gap", "Correction", "Hint"],
     bullets: [
-      "Runs 100% offline with TRANSFORMERS_OFFLINE=1 (no API calls)",
-      "Only 0.89% LoRA trainable weights (688,128 params in JSON)",
-      "Base 3.4% → Fine-Tuned 59.8% (+56.4 pp, 24/24 wins)",
-      "Live side-by-side comparison and 4-model selection matrix",
+      "Submit your written or spoken viva answer for any lab experiment",
+      "Receive structured verdict, missing concept, formula fix, and hint",
+      "Practice common mistakes before your practical assessment",
+      "Works reliably anytime on the lab portal",
     ],
-    footer: "Evaluated on 24 held-out viva cases",
+    footer: "Structured 4-part viva review",
     svg: (
       <svg viewBox="0 0 260 90" width="100%" height="84" aria-hidden="true">
-        <rect x="28" y="20" width="90" height="50" rx="7" fill="var(--bg-raised)" stroke="var(--line-strong)" />
-        <rect x="44" y="48" width="18" height="12" rx="2" fill="var(--line-strong)" />
-        <text x="53" y="40" textAnchor="middle" fontSize="11" fill="var(--ink-muted)" className="mono">3%</text>
-        <rect x="142" y="20" width="90" height="50" rx="7" fill="var(--bg-raised)" stroke="var(--accent)" strokeWidth="1.6" />
-        <rect x="176" y="34" width="22" height="26" rx="3" fill="url(#vvMiniBar)" />
-        <text x="187" y="29" textAnchor="middle" fontSize="11" fill="var(--accent)" fontWeight="700" className="mono">60%</text>
-        <defs>
-          <linearGradient id="vvMiniBar" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f97316" />
-            <stop offset="100%" stopColor="#ec4899" />
-          </linearGradient>
-        </defs>
+        <rect x="28" y="16" width="204" height="58" rx="8" fill="var(--bg-raised)" stroke="var(--accent)" strokeWidth="1.5" />
+        <circle cx="52" cy="45" r="12" fill="var(--success-soft)" stroke="var(--success)" strokeWidth="1.6" />
+        <path d="M47 45 L51 49 L58 41" fill="none" stroke="var(--success)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="76" y="29" width="136" height="8" rx="4" fill="var(--accent-soft)" />
+        <rect x="76" y="43" width="112" height="7" rx="3.5" fill="var(--accent-pink-soft)" />
+        <rect x="76" y="55" width="88" height="7" rx="3.5" fill="var(--line-strong)" />
       </svg>
     ),
+  },
+];
+
+const DATASHEET_ROWS = [
+  { part: "1N4007", pkg: "DO-41 (silver band = cathode)", ratings: "PIV 1000 V · I_F 1.0 A · I_R 5 µA", notes: "V_F ≈ 0.7 V typical at low mA (1.1 V max at 1 A)" },
+  { part: "BC547", pkg: "TO-92 (flat face: C-B-E)", ratings: "V_CEO 45 V · I_C 100 mA · 500 mW", notes: "h_FE 110–800 (BC547B: 200–450) · f_T 300 MHz" },
+  { part: "LM741", pkg: "8-pin DIP (2 IN-, 3 IN+, 4 V-, 6 OUT, 7 V+)", ratings: "Supply ±5 V to ±18 V (lab ±12 V)", notes: "GBW 1.0 MHz · SR 0.5 V/µs · CMRR 90 dB" },
+  { part: "NE555", pkg: "8-pin DIP (1 GND, 2 TRIG, 3 OUT, 8 VCC)", ratings: "4.5 V to 16 V · 200 mA drive", notes: "Astable: 1.44 / ((R1 + 2R2)C) · Mono: 1.1 RC" },
+  { part: "5 mm Red LED", pkg: "Long leg = Anode (+), flat rim = Cathode (-)", ratings: "V_F 1.8–2.2 V · Max 20 mA (lab 10–15 mA)", notes: "Use 330 Ω series resistor on a 5 V rail" },
+  { part: "Passives", pkg: "¼ W Carbon Resistor · Ceramic Cap", ratings: "0.25 W max · Gold band ±5%", notes: "1k = Brn-Blk-Red-Gld · 0.1 µF cap = code '104'" },
+];
+
+const LAB_FAQS = [
+  {
+    q: "Why does an LED burn out immediately on a 5 V supply without a resistor?",
+    a: "Above its ~2 V forward drop, an LED has a steep exponential I-V curve. Without a series current-limiting resistor (such as 330 Ω on a 5 V rail), excess current far above 20 mA overheats and destroys the junction.",
+  },
+  {
+    q: "Why did the digital multimeter fuse blow while measuring current?",
+    a: "An ammeter has very low internal shunt resistance and must always be connected in series with a branch. Placing it in parallel across a voltage source creates a near short circuit and blows the fuse.",
+  },
+  {
+    q: "Can I measure resistance while the breadboard power supply is ON?",
+    a: "No. Always switch power OFF and isolate at least one component leg before reading ohms. External circuit voltages interfere with the meter's tiny test current and can damage the instrument.",
+  },
+  {
+    q: "Why is the negative half of my LM741 sine wave clipped at 0 V?",
+    a: "The LM741 requires dual rails (+12 V on pin 7 and -12 V on pin 4). If pin 4 is accidentally wired to ground instead of -12 V, the output cannot swing negative and clips the lower half-cycle.",
+  },
+  {
+    q: "Why is there 0 V on the right half of my breadboard power rail?",
+    a: "Many full-size solderless breadboards split their red and blue power rails at the center gap. Add short jumper wires bridging both halves of the + and - rails.",
+  },
+  {
+    q: "Why did connecting two oscilloscope ground clips to different nodes short the circuit?",
+    a: "On standard multi-channel bench oscilloscopes, all channel ground alligator clips are internally tied together to earth ground. Attach them only to your circuit's common 0 V reference node.",
   },
 ];
 
@@ -131,7 +161,9 @@ function CircuitHeroDemo() {
         why: "R = V / I = 5 V / 0.01 A = 500 Ω. 510 Ω is the nearest E24 standard resistor (9.804 mA).",
       };
     }
-    const hint = ma < 9.5 ? "Too little current means too much resistance — pick a smaller R1." : "Too much current means too little resistance — pick a larger R1.";
+    const hint = ma < 9.5
+      ? "Too little current means too much resistance — pick a smaller R1."
+      : "Too much current means too little resistance — pick a larger R1.";
     return {
       pass: false,
       ma,
@@ -223,20 +255,20 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
 
   return (
     <div>
-      {/* 1. HERO BAND (Mokxi 1fr : 1.08fr split) */}
+      {/* 1. HERO BAND */}
       <section className="vv-hero">
         <div className="vv-container">
           <div className="vv-hero-grid">
             <div>
-              <div className="vv-eyebrow">EE Viva &amp; Lab Track</div>
+              <div className="vv-eyebrow">Electronics Engineering Lab Track</div>
               <h1>
-                Pass your electronics lab practicals{" "}
+                Master your electronics lab practicals{" "}
                 <span className="vv-heading-muted">and viva.</span>
               </h1>
               <p className="vv-hero-sub">
-                Practice circuits by voice, inspect breadboard photos, generate viva questions with
-                custom PyTorch transformers, and check answers against grounded lab manuals and
-                offline fine-tuned models.
+                Drill Ohm&apos;s Law, PN diodes, RC filters, BJT amplifiers, and LM741 op-amps.
+                Verify breadboard wiring, record spoken explanations, and check component ratings
+                straight from your course lab manuals.
               </p>
               <div className="vv-hero-actions">
                 <button
@@ -244,17 +276,17 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
                   className="btn btn-primary btn-lg"
                   onClick={() => onNavigate?.("module1")}
                 >
-                  Open Module 1 <ArrowRight size={17} />
+                  Start Viva Practice <ArrowRight size={17} />
                 </button>
-                <a href="#modules-syllabus" className="btn btn-secondary btn-lg">
-                  See the syllabus
+                <a href="#lab-syllabus" className="btn btn-secondary btn-lg">
+                  Explore lab syllabus
                 </a>
               </div>
               <div className="vv-chip-row">
-                <span className="vv-chip"><Check size={13} /> 5 seeded lab experiments</span>
-                <span className="vv-chip"><Check size={13} /> 4 live AI modules</span>
-                <span className="vv-chip"><Check size={13} /> ChromaDB citations</span>
-                <span className="vv-chip"><Check size={13} /> Offline LoRA LLM</span>
+                <span className="vv-chip"><Check size={13} /> 5 core experiments</span>
+                <span className="vv-chip"><Check size={13} /> 6 component datasheets</span>
+                <span className="vv-chip"><Check size={13} /> Breadboard checks</span>
+                <span className="vv-chip"><Check size={13} /> Spoken viva drills</span>
               </div>
             </div>
 
@@ -263,37 +295,37 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
         </div>
       </section>
 
-      {/* 2. TRACK STATS + HOW A LAB WORKS */}
+      {/* 2. TRACK OVERVIEW + HOW A LAB WORKS */}
       <section className="vv-band vv-band-panel">
         <div className="vv-container">
           <div className="vv-sec-head">
-            <span className="vv-micro-label">The Track</span>
-            <h2>Practice that is checked, <span className="vv-heading-muted">not guessed.</span></h2>
+            <span className="vv-micro-label">The Curriculum</span>
+            <h2>Everything for lab day, <span className="vv-heading-muted">in one workbench.</span></h2>
           </div>
           <div className="vv-grid-3" style={{ marginBottom: 48 }}>
             <div className="vv-card">
-              <div className="metric-val" style={{ fontSize: 30, fontWeight: 700, color: "var(--accent)" }}>4 AI Modules</div>
-              <div style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6 }}>Multimodal API, 3 from-scratch Transformers, ChromaDB RAG, and offline LoRA fine-tuning.</div>
+              <div className="metric-val" style={{ fontSize: 30, fontWeight: 700, color: "var(--accent)" }}>5 Core Labs</div>
+              <div style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6 }}>Ohm&apos;s Law, 1N4007 Diode, RC Low-Pass Filter, BC547 CE Amplifier, and LM741 Op-Amp.</div>
             </div>
             <div className="vv-card">
-              <div className="metric-val" style={{ fontSize: 30, fontWeight: 700, color: "var(--accent-2)" }}>95.8% Hit@5</div>
-              <div style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6 }}>Evaluated across 24 multi-source questions with 100% grounded citation faithfulness.</div>
+              <div className="metric-val" style={{ fontSize: 30, fontWeight: 700, color: "var(--accent-2)" }}>6 Datasheets</div>
+              <div style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6 }}>Pinouts, max ratings, knee voltages, color codes, and formulas ready to check before powering up.</div>
             </div>
             <div className="vv-card">
-              <div className="metric-val" style={{ fontSize: 30, fontWeight: 700 }}>+56.4 pp</div>
-              <div style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6 }}>Offline Flan-T5-Small LoRA jump (3.4% → 59.8%, 24/24 wins on held-out viva cases).</div>
+              <div className="metric-val" style={{ fontSize: 30, fontWeight: 700 }}>4 Guides</div>
+              <div style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6 }}>DMM safety, 10x oscilloscope probe compensation, RMS/phase math, and percentage error analysis.</div>
             </div>
           </div>
 
           <div className="vv-sec-head">
-            <span className="vv-micro-label">How It Works</span>
-            <h2>Learn it, build it, <span className="vv-heading-muted">get it checked.</span></h2>
+            <span className="vv-micro-label">How a Lab Session Works</span>
+            <h2>Read it, wire it, <span className="vv-heading-muted">defend it in viva.</span></h2>
           </div>
           <div className="vv-grid-3">
             {[
-              { n: "1", t: "Pick an experiment", d: "Start from 5 preloaded university labs with governing equations, component lists, and objectives." },
-              { n: "2", t: "Drill with all 4 modules", d: "Check breadboard photos, record spoken explanations, tune decoding sliders, or query manuals." },
-              { n: "3", t: "Track private progress", d: "Every viva attempt is scoped by JWT + Argon2id RBAC so student scores stay strictly private." },
+              { n: "1", t: "Review theory & ratings", d: "Check the governing equation, pinout orientation, and safe voltage/current limits before energizing the board." },
+              { n: "2", t: "Wire & measure safely", d: "Verify series ammeter placement, parallel voltmeter probes, 10x scope compensation, and split power rails." },
+              { n: "3", t: "Practice viva answers", d: "Speak or write your explanation, inspect breadboard photos, and close concept gaps before your practical exam." },
             ].map((s) => (
               <div key={s.n} className="vv-card">
                 <div className="vv-step-circle">{s.n}</div>
@@ -305,16 +337,16 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
         </div>
       </section>
 
-      {/* 3. AI MODULES 2x2 SYLLABUS GRID */}
-      <section className="vv-band" id="modules-syllabus">
+      {/* 3. PRACTICE TOOLS 2x2 GRID (Zero ML jargon) */}
+      <section className="vv-band" id="practice-tools">
         <div className="vv-container">
           <div className="vv-sec-head">
-            <span className="vv-micro-label">Core Architecture</span>
-            <h2>4 AI modules, <span className="vv-heading-muted">one path.</span></h2>
-            <p>Each module runs in its own Docker microservice behind one Nginx gateway and shared JWT dependency.</p>
+            <span className="vv-micro-label">Practice Suite</span>
+            <h2>4 ways to prepare, <span className="vv-heading-muted">one structure.</span></h2>
+            <p>Move smoothly between concept practice, fresh drill questions, verified manuals, and instant answer feedback.</p>
           </div>
           <div className="vv-grid-2">
-            {AI_MODULES.map((m) => (
+            {PRACTICE_TOOLS.map((m) => (
               <button
                 key={m.id}
                 type="button"
@@ -329,7 +361,7 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
                     <span className="vv-pill live">{m.badge}</span>
                   </div>
                   <div>
-                    <div className="vv-micro-label">Module {m.num}</div>
+                    <div className="vv-micro-label">Workbench {m.num}</div>
                     <h3 style={{ fontSize: 18, fontWeight: 700, marginTop: 2 }}>{m.title}</h3>
                   </div>
                   <div className="vv-chip-row">
@@ -352,16 +384,16 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
       </section>
 
       {/* 4. PRELOADED LAB EXPERIMENTS */}
-      <section className="vv-band vv-band-panel">
+      <section className="vv-band vv-band-panel" id="lab-syllabus">
         <div className="vv-container">
           <div className="vv-sec-head">
-            <span className="vv-micro-label">Preloaded Syllabus</span>
-            <h2>5 lab experiments, <span className="vv-heading-muted">ready to drill.</span></h2>
+            <span className="vv-micro-label">Lab Syllabus</span>
+            <h2>5 core experiments, <span className="vv-heading-muted">ready to drill.</span></h2>
           </div>
 
           {error && <div className="alert alert-error">{error}</div>}
           {loading ? (
-            <div className="empty-state">Loading preloaded electronics experiments...</div>
+            <div className="empty-state">Loading electronics lab experiments...</div>
           ) : (
             <div className="vv-grid-2">
               {experiments.map((exp, idx) => (
@@ -387,8 +419,8 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
                         Practice Viva
                       </button>
                       <div style={{ display: "flex", gap: 6 }}>
-                        <button type="button" className="btn btn-secondary btn-sm" onClick={() => onSelectExperiment(exp, "module2")}>Questions</button>
-                        <button type="button" className="btn btn-secondary btn-sm" onClick={() => onSelectExperiment(exp, "module3")}>Ask RAG</button>
+                        <button type="button" className="btn btn-secondary btn-sm" onClick={() => onSelectExperiment(exp, "module2")}>Drill Questions</button>
+                        <button type="button" className="btn btn-secondary btn-sm" onClick={() => onSelectExperiment(exp, "module3")}>Lab Manual</button>
                       </div>
                     </div>
                   </div>
@@ -399,53 +431,76 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
         </div>
       </section>
 
-      {/* 5. FAQ ACCORDION */}
+      {/* 5. COMPONENT DATASHEET QUICK REFERENCE */}
       <section className="vv-band">
+        <div className="vv-container">
+          <div className="vv-sec-head">
+            <span className="vv-micro-label">Bench Reference</span>
+            <h2>Component datasheets, <span className="vv-heading-muted">at a glance.</span></h2>
+            <p>Check lead assignments, voltage limits, and color codes before wiring your breadboard.</p>
+          </div>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th>Package &amp; Pinout</th>
+                  <th>Key Ratings</th>
+                  <th>Lab Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {DATASHEET_ROWS.map((row) => (
+                  <tr key={row.part}>
+                    <td className="mono" style={{ fontWeight: 700, color: "var(--accent)", whiteSpace: "nowrap" }}>{row.part}</td>
+                    <td>{row.pkg}</td>
+                    <td className="mono" style={{ fontSize: 12.25 }}>{row.ratings}</td>
+                    <td style={{ color: "var(--ink-secondary)", fontSize: 13 }}>{row.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. COMMON LAB MISTAKES & TROUBLESHOOTING FAQS */}
+      <section className="vv-band vv-band-panel">
         <div className="vv-container">
           <div className="vv-faq-split">
             <div>
-              <span className="vv-micro-label">FAQ</span>
+              <span className="vv-micro-label">Troubleshooting &amp; Viva FAQ</span>
               <h2 style={{ fontSize: "clamp(24px, 3vw, 32px)", fontWeight: 700, marginTop: 8 }}>
-                Questions students <span className="vv-heading-muted">ask.</span>
+                Mistakes examiners <span className="vv-heading-muted">ask about.</span>
               </h2>
               <p style={{ color: "var(--ink-secondary)", fontSize: 14, marginTop: 10 }}>
-                Everything runs securely inside Docker Compose with role-based JWT privacy and reproducible metrics.
+                Review the most frequent breadboard, multimeter, oscilloscope, and op-amp faults encountered during practical vivas.
               </p>
             </div>
             <div className="vv-faq-box">
-              <details open>
-                <summary>Are student viva scores private? <span>+</span></summary>
-                <p>Yes. Every API route uses one shared JWT + RBAC dependency (`shared/auth_dep.py`). Students can read only their own attempts (cross-student requests return HTTP 403), while lab instructors and admins can inspect class records.</p>
-              </details>
-              <details>
-                <summary>Are Module 2 Transformers really built from scratch? <span>+</span></summary>
-                <p>Yes. The Encoder-only classifier, Decoder-only viva question generator, and Encoder-Decoder summarizer are pure PyTorch implementations with random weight initialization and a custom tokenizer saved in JSON.</p>
-              </details>
-              <details>
-                <summary>How does Module 3 ground its answers? <span>+</span></summary>
-                <p>Answers retrieve the top-5 chunks from ChromaDB across lab manuals, component datasheet tables, viva FAQs, and course guides. Every response displays exact inline citations and the retrieved source chunks.</p>
-              </details>
-              <details>
-                <summary>Does Module 4 run completely offline? <span>+</span></summary>
-                <p>Yes. `google/flan-t5-small` is cached inside the Docker image during build time, and the container enforces `TRANSFORMERS_OFFLINE=1` while loading our PEFT LoRA weights from `lora_adapter.json`.</p>
-              </details>
+              {LAB_FAQS.map((item, i) => (
+                <details key={item.q} open={i === 0}>
+                  <summary>{item.q} <span>+</span></summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. FULL-BLEED ANIMATED ORANGE -> PINK CTA BAND */}
+      {/* 7. FULL-BLEED ANIMATED ORANGE -> PINK CTA BAND */}
       <section className="vv-cta-band">
         <div className="vv-container" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 24 }}>
           <div>
             <h2>Ready for your next lab viva?</h2>
-            <p>Jump straight into Module 3 grounded manual lookup or compare Base vs. LoRA Fine-Tuned feedback offline in Module 4.</p>
+            <p>Look up exact ratings in Lab Manuals &amp; Datasheets, or test your explanation inside Answer Evaluator.</p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <button type="button" className="btn btn-white btn-lg" onClick={() => onNavigate?.("module4")}>
-                Compare Offline LLM
+                Evaluate My Answer
               </button>
-              <button type="button" className="btn btn-lg" style={{ background: "rgba(255,255,255,0.18)", color: "#fff", borderColor: "rgba(255,255,255,0.38)" }} onClick={() => onNavigate?.("scores")}>
-                View Scores &amp; Health
+              <button type="button" className="btn btn-lg" style={{ background: "rgba(255,255,255,0.18)", color: "#fff", borderColor: "rgba(255,255,255,0.38)" }} onClick={() => onNavigate?.("module3")}>
+                Open Lab Manuals
               </button>
             </div>
           </div>
