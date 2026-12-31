@@ -2,17 +2,27 @@ import hashlib
 import os
 import secrets
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import jwt
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[3] / ".env", override=False)
 
 ph = PasswordHasher()
 
-JWT_SECRET = os.getenv("JWT_SECRET", "dev-insecure-change-me-in-env-file")
-JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "15"))
 REFRESH_TOKEN_EXPIRE_DAYS = int(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "7"))
+
+
+def _jwt_secret() -> str:
+    return os.getenv("JWT_SECRET", "dev-insecure-change-me-in-env-file")
+
+
+def _jwt_algorithm() -> str:
+    return os.getenv("JWT_ALGORITHM", "HS256")
 
 
 def hash_password(plain_password: str) -> str:
@@ -43,7 +53,7 @@ def create_access_token(*, user_id: str, email: str, full_name: str, role: str) 
         "iat": int(now.timestamp()),
         "exp": int((now + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)).timestamp()),
     }
-    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
+    return jwt.encode(payload, _jwt_secret(), algorithm=_jwt_algorithm())
 
 
 def create_refresh_token(*, user_id: str) -> tuple[str, str, datetime]:
@@ -57,12 +67,12 @@ def create_refresh_token(*, user_id: str) -> tuple[str, str, datetime]:
         "iat": int(now.timestamp()),
         "exp": int(expires_at.timestamp()),
     }
-    token = jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
+    token = jwt.encode(payload, _jwt_secret(), algorithm=_jwt_algorithm())
     return token, hash_refresh_token(token), expires_at
 
 
 def decode_refresh_token(token: str) -> dict:
-    payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+    payload = jwt.decode(token, _jwt_secret(), algorithms=[_jwt_algorithm()])
     if payload.get("type") != "refresh":
         raise jwt.InvalidTokenError("Not a refresh token")
     return payload

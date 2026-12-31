@@ -1,25 +1,34 @@
 """Single shared JWT + RBAC FastAPI dependency used by Module 1-4 and Auth routes."""
 
 import os
+from pathlib import Path
 from typing import Callable, Iterable
 
 import jwt
+from dotenv import load_dotenv
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from shared.schemas import RoleType, UserContext
 
-bearer_scheme = HTTPBearer(auto_error=False)
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=False)
 
-JWT_SECRET = os.getenv("JWT_SECRET", "dev-insecure-change-me-in-env-file")
-JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
+bearer_scheme = HTTPBearer(auto_error=False)
 
 ALL_ROLES: tuple[RoleType, ...] = ("student", "lab_instructor", "admin")
 
 
+def _jwt_secret() -> str:
+    return os.getenv("JWT_SECRET", "dev-insecure-change-me-in-env-file")
+
+
+def _jwt_algorithm() -> str:
+    return os.getenv("JWT_ALGORITHM", "HS256")
+
+
 def _decode_access_token(token: str) -> dict:
     try:
-        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+        payload = jwt.decode(token, _jwt_secret(), algorithms=[_jwt_algorithm()])
     except jwt.ExpiredSignatureError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
