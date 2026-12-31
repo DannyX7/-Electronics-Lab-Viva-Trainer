@@ -4,7 +4,7 @@ import { DEMO_ACCOUNTS, useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import { extractErrorMessage } from "../api/client";
 
-export default function LoginPage() {
+export default function LoginPage({ onGoSignUp }) {
   const { login, loading } = useAuth();
   const { theme, setTheme, themes } = useTheme();
   const [email, setEmail] = useState(DEMO_ACCOUNTS[0].email);
@@ -45,9 +45,8 @@ export default function LoginPage() {
             </div>
             <h1>Pass your electronics lab practicals and viva.</h1>
             <p>
-              Review Ohm&apos;s Law, 1N4007 diodes, RC low-pass filters, BC547 amplifiers, and LM741
-              op-amps. Check breadboard wiring, practice oral explanations, and look up verified
-              component datasheets before stepping up to the bench.
+              Dedicated workspaces for students, lab instructors, and administrators — manage
+              practicals, grade vivas, review component datasheets, and administer lab accounts.
             </p>
           </div>
         </section>
@@ -86,7 +85,7 @@ export default function LoginPage() {
             Choose a portal account or enter your university credentials.
           </p>
 
-          <div className="vv-micro-label" style={{ marginBottom: 8 }}>Portal Accounts</div>
+          <div className="vv-micro-label" style={{ marginBottom: 8 }}>Demo Accounts</div>
           <div className="demo-btn-row">
             {DEMO_ACCOUNTS.map((acc) => (
               <button
@@ -142,9 +141,25 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <p style={{ marginTop: 18, fontSize: 12, color: "var(--ink-muted)" }}>
-            Protected department portal. Individual student scores remain private to each student and their lab instructor.
-          </p>
+          <div style={{ marginTop: 18, textAlign: "center", fontSize: 13.5, color: "var(--ink-secondary)" }}>
+            New to VoltViva?{" "}
+            <button
+              id="btn-go-signup"
+              type="button"
+              onClick={onGoSignUp}
+              style={{
+                border: 0,
+                background: "transparent",
+                color: "var(--accent)",
+                fontWeight: 600,
+                cursor: "pointer",
+                padding: 0,
+                textDecoration: "underline",
+              }}
+            >
+              Create an account
+            </button>
+          </div>
         </section>
       </div>
     </div>

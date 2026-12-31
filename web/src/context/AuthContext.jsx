@@ -18,7 +18,7 @@ export const DEMO_ACCOUNTS = [
     name: "Dr. Meera Kulkarni",
     email: "instructor@voltviva.edu",
     password: "Instructor@123",
-    desc: "All student scores",
+    desc: "Grading & syllabus",
   },
   {
     key: "admin",
@@ -52,6 +52,23 @@ export function AuthProvider({ children }) {
     }
   }
 
+  async function register({ full_name, email, password, role }) {
+    setLoading(true);
+    try {
+      const { data } = await api.post("/auth/register", {
+        full_name,
+        email,
+        password,
+        role,
+      });
+      saveSession(data);
+      setSession(data);
+      return data;
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function logout() {
     try {
       if (session?.refresh_token) {
@@ -70,6 +87,7 @@ export function AuthProvider({ children }) {
     isAuthenticated: Boolean(session?.access_token && session?.user),
     loading,
     login,
+    register,
     logout,
   };
 

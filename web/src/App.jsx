@@ -3,13 +3,16 @@ import { api } from "./api/client";
 import Layout from "./components/Layout";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
+import AdminDashboard from "./pages/AdminDashboard";
 import ExperimentsPage from "./pages/ExperimentsPage";
+import InstructorDashboard from "./pages/InstructorDashboard";
 import LoginPage from "./pages/LoginPage";
 import Module1Page from "./pages/Module1Page";
 import Module2Page from "./pages/Module2Page";
 import Module3Page from "./pages/Module3Page";
 import Module4Page from "./pages/Module4Page";
 import ScoresAdminPage from "./pages/ScoresAdminPage";
+import SignUpPage from "./pages/SignUpPage";
 
 const HEALTH_TARGETS = [
   { name: "auth-service", endpoint: "/auth/health" },
@@ -19,9 +22,17 @@ const HEALTH_TARGETS = [
   { name: "module4-service", endpoint: "/m4/health" },
 ];
 
+function defaultPageForRole(role) {
+  if (role === "admin") return "admin_overview";
+  if (role === "lab_instructor") return "instructor_grading";
+  return "experiments";
+}
+
 function Workspace() {
-  const { isAuthenticated } = useAuth();
-  const [page, setPage] = useState("experiments");
+  const { isAuthenticated, user } = useAuth();
+  const role = user?.role || "student";
+  const [authMode, setAuthMode] = useState("login");
+  const [page, setPage] = useState(() => defaultPageForRole(role));
   const [selectedExperiment, setSelectedExperiment] = useState(null);
   const [serviceHealth, setServiceHealth] = useState([]);
 
@@ -48,11 +59,19 @@ function Workspace() {
   }, []);
 
   useEffect(() => {
-    if (isAuthenticated) refreshHealth();
-  }, [isAuthenticated, refreshHealth]);
+    if (isAuthenticated) {
+      setPage(defaultPageForRole(user?.role));
+      refreshHealth();
+    } else {
+      setAuthMode("login");
+    }
+  }, [isAuthenticated, user?.role, refreshHealth]);
 
   if (!isAuthenticated) {
-    return <LoginPage />;
+    if (authMode === "signup") {
+      return <SignUpPage onGoLogin={() => setAuthMode("login")} />;
+    }
+    return <LoginPage onGoSignUp={() => setAuthMode("signup")} />;
   }
 
   function handleSelectExperiment(exp, targetModule) {
@@ -66,18 +85,56 @@ function Workspace() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function renderAdminView() {
+    const tabMap = {
+      admin_overview: "overview",
+      admin_users: "users",
+      admin_audit: "audit",
+    };
+    return (
+      <AdminDashboard
+        serviceHealth={serviceHealth}
+        onRefreshHealth={refreshHealth}
+        initialTab={tabMap[page] || "overview"}
+      />
+    );
+  }
+
+  function renderInstructorView() {
+    if (page === "module2") return <Module2Page selectedExperiment={selectedExperiment} />;
+    if (page === "module3") return <Module3Page selectedExperiment={selectedExperiment} />;
+    const tabMap = {
+      instructor_grading: "grading",
+      instructor_experiments: "experiments",
+      instructor_faqs: "faqs",
+      instructor_library: "library",
+    };
+    return (
+      <InstructorDashboard
+        onNavigate={handleNavigate}
+        initialTab={tabMap[page] || "grading"}
+      />
+    );
+  }
+
+  function renderStudentView() {
+    if (page === "module1") return <Module1Page selectedExperiment={selectedExperiment} />;
+    if (page === "module2") return <Module2Page selectedExperiment={selectedExperiment} />;
+    if (page === "module3") return <Module3Page selectedExperiment={selectedExperiment} />;
+    if (page === "module4") return <Module4Page />;
+    if (page === "scores") {
+      return <ScoresAdminPage serviceHealth={serviceHealth} onRefreshHealth={refreshHealth} />;
+    }
+    return (
+      <ExperimentsPage onSelectExperiment={handleSelectExperiment} onNavigate={handleNavigate} />
+    );
+  }
+
   return (
     <Layout activePage={page} onNavigate={handleNavigate} serviceHealth={serviceHealth}>
-      {page === "experiments" && (
-        <ExperimentsPage onSelectExperiment={handleSelectExperiment} onNavigate={handleNavigate} />
-      )}
-      {page === "module1" && <Module1Page selectedExperiment={selectedExperiment} />}
-      {page === "module2" && <Module2Page selectedExperiment={selectedExperiment} />}
-      {page === "module3" && <Module3Page selectedExperiment={selectedExperiment} />}
-      {page === "module4" && <Module4Page />}
-      {page === "scores" && (
-        <ScoresAdminPage serviceHealth={serviceHealth} onRefreshHealth={refreshHealth} />
-      )}
+      {role === "admin" && renderAdminView()}
+      {role === "lab_instructor" && renderInstructorView()}
+      {role !== "admin" && role !== "lab_instructor" && renderStudentView()}
     </Layout>
   );
 }

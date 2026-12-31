@@ -115,33 +115,6 @@ const DATASHEET_ROWS = [
   { part: "Passives", pkg: "¼ W Carbon Resistor · Ceramic Cap", ratings: "0.25 W max · Gold band ±5%", notes: "1k = Brn-Blk-Red-Gld · 0.1 µF cap = code '104'" },
 ];
 
-const LAB_FAQS = [
-  {
-    q: "Why does an LED burn out immediately on a 5 V supply without a resistor?",
-    a: "Above its ~2 V forward drop, an LED has a steep exponential I-V curve. Without a series current-limiting resistor (such as 330 Ω on a 5 V rail), excess current far above 20 mA overheats and destroys the junction.",
-  },
-  {
-    q: "Why did the digital multimeter fuse blow while measuring current?",
-    a: "An ammeter has very low internal shunt resistance and must always be connected in series with a branch. Placing it in parallel across a voltage source creates a near short circuit and blows the fuse.",
-  },
-  {
-    q: "Can I measure resistance while the breadboard power supply is ON?",
-    a: "No. Always switch power OFF and isolate at least one component leg before reading ohms. External circuit voltages interfere with the meter's tiny test current and can damage the instrument.",
-  },
-  {
-    q: "Why is the negative half of my LM741 sine wave clipped at 0 V?",
-    a: "The LM741 requires dual rails (+12 V on pin 7 and -12 V on pin 4). If pin 4 is accidentally wired to ground instead of -12 V, the output cannot swing negative and clips the lower half-cycle.",
-  },
-  {
-    q: "Why is there 0 V on the right half of my breadboard power rail?",
-    a: "Many full-size solderless breadboards split their red and blue power rails at the center gap. Add short jumper wires bridging both halves of the + and - rails.",
-  },
-  {
-    q: "Why did connecting two oscilloscope ground clips to different nodes short the circuit?",
-    a: "On standard multi-channel bench oscilloscopes, all channel ground alligator clips are internally tied together to earth ground. Attach them only to your circuit's common 0 V reference node.",
-  },
-];
-
 function CircuitHeroDemo() {
   const [resistance, setResistance] = useState("510");
   const [result, setResult] = useState(() => evaluateR(510));
@@ -240,18 +213,24 @@ function CircuitHeroDemo() {
 
 export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
   const [experiments, setExperiments] = useState([]);
+  const [faqs, setFaqs] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
-    api
-      .get("/auth/experiments")
-      .then(({ data }) => { if (active) setExperiments(data.experiments || []); })
+    Promise.all([api.get("/auth/experiments"), api.get("/auth/faqs")])
+      .then(([expRes, faqRes]) => {
+        if (!active) return;
+        setExperiments(expRes.data.experiments || []);
+        setFaqs(faqRes.data.faqs || []);
+      })
       .catch((err) => { if (active) setError(extractErrorMessage(err)); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
+
+  const expCount = experiments.length || 5;
 
   return (
     <div>
@@ -283,7 +262,7 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
                 </a>
               </div>
               <div className="vv-chip-row">
-                <span className="vv-chip"><Check size={13} /> 5 core experiments</span>
+                <span className="vv-chip"><Check size={13} /> {expCount} core experiments</span>
                 <span className="vv-chip"><Check size={13} /> 6 component datasheets</span>
                 <span className="vv-chip"><Check size={13} /> Breadboard checks</span>
                 <span className="vv-chip"><Check size={13} /> Spoken viva drills</span>
@@ -304,7 +283,7 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
           </div>
           <div className="vv-grid-3" style={{ marginBottom: 48 }}>
             <div className="vv-card">
-              <div className="metric-val" style={{ fontSize: 30, fontWeight: 700, color: "var(--accent)" }}>5 Core Labs</div>
+              <div className="metric-val" style={{ fontSize: 30, fontWeight: 700, color: "var(--accent)" }}>{expCount} Core Labs</div>
               <div style={{ fontSize: 13.5, color: "var(--ink-secondary)", marginTop: 6 }}>Ohm&apos;s Law, 1N4007 Diode, RC Low-Pass Filter, BC547 CE Amplifier, and LM741 Op-Amp.</div>
             </div>
             <div className="vv-card">
@@ -388,7 +367,7 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
         <div className="vv-container">
           <div className="vv-sec-head">
             <span className="vv-micro-label">Lab Syllabus</span>
-            <h2>5 core experiments, <span className="vv-heading-muted">ready to drill.</span></h2>
+            <h2>{expCount} core experiments, <span className="vv-heading-muted">ready to drill.</span></h2>
           </div>
 
           {error && <div className="alert alert-error">{error}</div>}
@@ -478,12 +457,18 @@ export default function ExperimentsPage({ onSelectExperiment, onNavigate }) {
               </p>
             </div>
             <div className="vv-faq-box">
-              {LAB_FAQS.map((item, i) => (
-                <details key={item.q} open={i === 0}>
-                  <summary>{item.q} <span>+</span></summary>
-                  <p>{item.a}</p>
-                </details>
-              ))}
+              {loading ? (
+                <p style={{ padding: 16, color: "var(--ink-secondary)", fontSize: 13.5 }}>Loading lab troubleshooting FAQs...</p>
+              ) : faqs.length === 0 ? (
+                <p style={{ padding: 16, color: "var(--ink-secondary)", fontSize: 13.5 }}>No troubleshooting FAQs published yet. Lab instructors can add FAQs from the Instructor Workbench.</p>
+              ) : (
+                faqs.map((item, i) => (
+                  <details key={item.id || item.slug || item.question} open={i === 0}>
+                    <summary>{item.question} <span>+</span></summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))
+              )}
             </div>
           </div>
         </div>

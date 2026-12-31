@@ -189,8 +189,50 @@ def seed_database(db: Database) -> None:
         ]
         db.scores.insert_many(sample_scores)
 
+    # 4. Preloaded Troubleshooting & Viva FAQs (idempotent by question)
+    seed_faqs = [
+        {
+            "slug": "led-burnout-5v",
+            "question": "Why does an LED burn out immediately on a 5 V supply without a resistor?",
+            "answer": "Above its ~2 V forward drop, an LED has a steep exponential I-V curve. Without a series current-limiting resistor (such as 330 ohm on a 5 V rail), excess current far above 20 mA overheats and destroys the junction.",
+        },
+        {
+            "slug": "ammeter-fuse-blown",
+            "question": "Why did the digital multimeter fuse blow while measuring current?",
+            "answer": "An ammeter has very low internal shunt resistance and must always be connected in series with a branch. Placing it in parallel across a voltage source creates a near short circuit and blows the fuse.",
+        },
+        {
+            "slug": "ohmmeter-power-off",
+            "question": "Can I measure resistance while the breadboard power supply is ON?",
+            "answer": "No. Always switch power OFF and isolate at least one component leg before reading ohms. External circuit voltages interfere with the meter's tiny test current and can damage the instrument.",
+        },
+        {
+            "slug": "lm741-negative-clipping",
+            "question": "Why is the negative half of my LM741 sine wave clipped at 0 V?",
+            "answer": "The LM741 requires dual rails (+12 V on pin 7 and -12 V on pin 4). If pin 4 is accidentally wired to ground instead of -12 V, the output cannot swing negative and clips the lower half-cycle.",
+        },
+        {
+            "slug": "split-breadboard-rails",
+            "question": "Why is there 0 V on the right half of my breadboard power rail?",
+            "answer": "Many full-size solderless breadboards split their red and blue power rails at the center gap. Add short jumper wires bridging both halves of the + and - rails.",
+        },
+        {
+            "slug": "scope-ground-short",
+            "question": "Why did connecting two oscilloscope ground clips to different nodes short the circuit?",
+            "answer": "On standard multi-channel bench oscilloscopes, all channel ground alligator clips are internally tied together to earth ground. Attach them only to your circuit's common 0 V reference node.",
+        },
+    ]
+    if db.faqs.count_documents({}) == 0:
+        for faq in seed_faqs:
+            db.faqs.update_one(
+                {"slug": faq["slug"]},
+                {"$setOnInsert": {**faq, "created_at": now}},
+                upsert=True,
+            )
+
     # Indexes
     db.users.create_index("email", unique=True)
     db.experiments.create_index("slug", unique=True)
+    db.faqs.create_index("slug", unique=True)
     db.refresh_tokens.create_index("token_hash", unique=True)
     db.scores.create_index("student_id")

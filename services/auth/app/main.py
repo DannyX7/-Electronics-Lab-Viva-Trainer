@@ -96,6 +96,7 @@ class TokenResponse(BaseModel):
 
 
 class ScoreCreateRequest(BaseModel):
+    student_id: Optional[str] = None
     experiment_slug: str
     experiment_title: str
     module: str = "module1_audio"
@@ -301,16 +302,31 @@ def record_score(
     current_user: UserContext = Depends(require_roles(["student", "lab_instructor", "admin"])),
     database: Database = Depends(get_db),
 ):
+    target_id = current_user.user_id
+    target_email = current_user.email
+    target_name = current_user.full_name
+    if payload.student_id and current_user.role in ("lab_instructor", "admin"):
+        try:
+            stu = database.users.find_one({"_id": ObjectId(payload.student_id)})
+        except Exception:
+            stu = None
+        if not stu:
+            raise HTTPException(status_code=404, detail="Target student account not found.")
+        target_id = str(stu["_id"])
+        target_email = stu["email"]
+        target_name = stu["full_name"]
+
     doc = {
-        "student_id": current_user.user_id,
-        "student_email": current_user.email,
-        "student_name": current_user.full_name,
+        "student_id": target_id,
+        "student_email": target_email,
+        "student_name": target_name,
         "experiment_slug": payload.experiment_slug,
         "experiment_title": payload.experiment_title,
         "module": payload.module,
         "score": payload.score,
         "max_score": payload.max_score,
         "gaps": payload.gaps,
+        "graded_by": current_user.email if current_user.role in ("lab_instructor", "admin") else "self_practice",
         "created_at": datetime.now(timezone.utc),
     }
     res = database.scores.insert_one(doc)
@@ -318,6 +334,193 @@ def record_score(
     doc.pop("_id", None)
     doc["created_at"] = doc["created_at"].isoformat()
     return doc
+
+
+class ScoreUpdateRequest(BaseModel):
+    score: Optional[float] = Field(default=None, ge=0, le=100)
+    gaps: Optional[list[str]] = None
+
+
+class ExperimentCreateRequest(BaseModel):
+    code: str = Field(min_length=2, max_length=20)
+    title: str = Field(min_length=4, max_length=160)
+    topic: str = Field(min_length=2, max_length=60)
+    difficulty: Literal["Foundational", "Intermediate", "Advanced"] = "Intermediate"
+    duration_minutes: int = Field(default=60, ge=15, le=240)
+    summary: str = Field(min_length=10, max_length=600)
+    key_formula: str = Field(min_length=2, max_length=200)
+    components: list[str] = Field(default_factory=list)
+    objectives: list[str] = Field(default_factory=list)
+
+
+class FaqCreateRequest(BaseModel):
+    question: str = Field(min_length=8, max_length=300)
+    answer: str = Field(min_length=10, max_length=1200)
+
+
+class AdminUserCreateRequest(BaseModel):
+    email: EmailStr
+    full_name: str = Field(min_length=2, max_length=100)
+    password: str = Field(min_length=8, max_length=128)
+    role: Literal["student", "lab_instructor", "admin"] = "student"
+
+
+class RoleUpdateRequest(BaseModel):
+    role: Literal["student", "lab_instructor", "admin"]
+
+
+def _slugify(text: str) -> str:
+    import re
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    return s[:60] or f"item-{int(datetime.now(timezone.utc).timestamp())}"
+
+
+@app.post("/experiments", status_code=status.HTTP_201_CREATED)
+def create_experiment(
+    payload: ExperimentCreateRequest,
+    current_user: UserContext = Depends(require_roles(["lab_instructor", "admin"])),
+    database: Database = Depends(get_db),
+):
+    slug = _slugify(f"{payload.code}-{payload.title}")
+    if database.experiments.find_one({"slug": slug}):
+        raise HTTPException(status_code=409, detail="An experiment with a similar code and title already exists.")
+    doc = {
+        "slug": slug,
+        "code": payload.code.strip().upper(),
+        "title": payload.title.strip(),
+        "topic": payload.topic.strip(),
+        "difficulty": payload.difficulty,
+        "duration_minutes": payload.duration_minutes,
+        "summary": payload.summary.strip(),
+        "key_formula": payload.key_formula.strip(),
+        "components": [c.strip() for c in payload.components if c.strip()],
+        "objectives": [o.strip() for o in payload.objectives if o.strip()],
+        "created_by": current_user.email,
+        "created_at": datetime.now(timezone.utc),
+    }
+    database.experiments.insert_one(doc)
+    doc.pop("_id", None)
+    doc["created_at"] = doc["created_at"].isoformat()
+    return doc
+
+
+@app.delete("/experiments/{slug}")
+def delete_experiment(
+    slug: str,
+    _user: UserContext = Depends(require_roles(["lab_instructor", "admin"])),
+    database: Database = Depends(get_db),
+):
+    res = database.experiments.delete_one({"slug": slug})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Experiment not found.")
+    return {"status": "deleted", "slug": slug}
+
+
+@app.get("/faqs")
+def list_faqs(
+    _user: UserContext = Depends(require_roles(["student", "lab_instructor", "admin"])),
+    database: Database = Depends(get_db),
+):
+    docs = []
+    for doc in database.faqs.find().sort("created_at", 1):
+        doc["id"] = str(doc.pop("_id"))
+        if isinstance(doc.get("created_at"), datetime):
+            doc["created_at"] = doc["created_at"].isoformat()
+        docs.append(doc)
+    return {"faqs": docs, "count": len(docs)}
+
+
+@app.post("/faqs", status_code=status.HTTP_201_CREATED)
+def create_faq(
+    payload: FaqCreateRequest,
+    current_user: UserContext = Depends(require_roles(["lab_instructor", "admin"])),
+    database: Database = Depends(get_db),
+):
+    now = datetime.now(timezone.utc)
+    slug = f"{_slugify(payload.question)[:48]}-{int(now.timestamp())}"
+    doc = {
+        "slug": slug,
+        "question": payload.question.strip(),
+        "answer": payload.answer.strip(),
+        "created_by": current_user.email,
+        "created_at": now,
+    }
+    res = database.faqs.insert_one(doc)
+    doc["id"] = str(res.inserted_id)
+    doc.pop("_id", None)
+    doc["created_at"] = doc["created_at"].isoformat()
+    return doc
+
+
+@app.delete("/faqs/{faq_id}")
+def delete_faq(
+    faq_id: str,
+    _user: UserContext = Depends(require_roles(["lab_instructor", "admin"])),
+    database: Database = Depends(get_db),
+):
+    try:
+        oid = ObjectId(faq_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid FAQ ID.")
+    res = database.faqs.delete_one({"_id": oid})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="FAQ not found.")
+    return {"status": "deleted", "id": faq_id}
+
+
+@app.get("/students")
+def list_students(
+    _user: UserContext = Depends(require_roles(["lab_instructor", "admin"])),
+    database: Database = Depends(get_db),
+):
+    docs = []
+    for doc in database.users.find({"role": "student"}, {"password_hash": 0}).sort("full_name", 1):
+        doc["user_id"] = str(doc.pop("_id"))
+        if isinstance(doc.get("created_at"), datetime):
+            doc["created_at"] = doc["created_at"].isoformat()
+        docs.append(doc)
+    return {"students": docs, "count": len(docs)}
+
+
+@app.patch("/scores/{score_id}")
+def update_score(
+    score_id: str,
+    payload: ScoreUpdateRequest,
+    current_user: UserContext = Depends(require_roles(["lab_instructor", "admin"])),
+    database: Database = Depends(get_db),
+):
+    try:
+        oid = ObjectId(score_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid score ID.")
+    updates: dict = {"graded_by": current_user.email}
+    if payload.score is not None:
+        updates["score"] = payload.score
+    if payload.gaps is not None:
+        updates["gaps"] = payload.gaps
+    res = database.scores.find_one_and_update({"_id": oid}, {"$set": updates}, return_document=True)
+    if not res:
+        raise HTTPException(status_code=404, detail="Score record not found.")
+    res["id"] = str(res.pop("_id"))
+    if isinstance(res.get("created_at"), datetime):
+        res["created_at"] = res["created_at"].isoformat()
+    return res
+
+
+@app.delete("/scores/{score_id}")
+def delete_score(
+    score_id: str,
+    _user: UserContext = Depends(require_roles(["lab_instructor", "admin"])),
+    database: Database = Depends(get_db),
+):
+    try:
+        oid = ObjectId(score_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid score ID.")
+    res = database.scores.delete_one({"_id": oid})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Score record not found.")
+    return {"status": "deleted", "id": score_id}
 
 
 @app.get("/users")
@@ -332,3 +535,95 @@ def list_users(
             doc["created_at"] = doc["created_at"].isoformat()
         docs.append(doc)
     return {"users": docs, "count": len(docs)}
+
+
+@app.post("/users", status_code=status.HTTP_201_CREATED)
+def admin_create_user(
+    payload: AdminUserCreateRequest,
+    _admin: UserContext = Depends(require_roles(["admin"])),
+    database: Database = Depends(get_db),
+):
+    email_low = payload.email.lower()
+    if database.users.find_one({"email": email_low}):
+        raise HTTPException(status_code=409, detail="An account with this email already exists.")
+    now = datetime.now(timezone.utc)
+    doc = {
+        "email": email_low,
+        "full_name": payload.full_name.strip(),
+        "role": payload.role,
+        "password_hash": hash_password(payload.password),
+        "created_at": now,
+    }
+    res = database.users.insert_one(doc)
+    return {
+        "user_id": str(res.inserted_id),
+        "email": doc["email"],
+        "full_name": doc["full_name"],
+        "role": doc["role"],
+        "created_at": now.isoformat(),
+    }
+
+
+@app.patch("/users/{user_id}/role")
+def admin_update_role(
+    user_id: str,
+    payload: RoleUpdateRequest,
+    admin: UserContext = Depends(require_roles(["admin"])),
+    database: Database = Depends(get_db),
+):
+    if user_id == admin.user_id and payload.role != "admin":
+        raise HTTPException(status_code=400, detail="You cannot remove your own admin role.")
+    try:
+        oid = ObjectId(user_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid user ID.")
+    res = database.users.find_one_and_update(
+        {"_id": oid},
+        {"$set": {"role": payload.role}},
+        projection={"password_hash": 0},
+        return_document=True,
+    )
+    if not res:
+        raise HTTPException(status_code=404, detail="User not found.")
+    res["user_id"] = str(res.pop("_id"))
+    if isinstance(res.get("created_at"), datetime):
+        res["created_at"] = res["created_at"].isoformat()
+    return res
+
+
+@app.delete("/users/{user_id}")
+def admin_delete_user(
+    user_id: str,
+    admin: UserContext = Depends(require_roles(["admin"])),
+    database: Database = Depends(get_db),
+):
+    if user_id == admin.user_id:
+        raise HTTPException(status_code=400, detail="You cannot delete your own active admin account.")
+    try:
+        oid = ObjectId(user_id)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid user ID.")
+    res = database.users.delete_one({"_id": oid})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="User not found.")
+    database.refresh_tokens.delete_many({"user_id": user_id})
+    return {"status": "deleted", "user_id": user_id}
+
+
+@app.get("/admin/summary")
+def admin_summary(
+    _admin: UserContext = Depends(require_roles(["admin"])),
+    database: Database = Depends(get_db),
+):
+    users_by_role = {"student": 0, "lab_instructor": 0, "admin": 0}
+    for u in database.users.find({}, {"role": 1}):
+        r = u.get("role", "student")
+        users_by_role[r] = users_by_role.get(r, 0) + 1
+    return {
+        "total_users": sum(users_by_role.values()),
+        "users_by_role": users_by_role,
+        "total_experiments": database.experiments.count_documents({}),
+        "total_faqs": database.faqs.count_documents({}),
+        "total_scores": database.scores.count_documents({}),
+        "active_sessions": database.refresh_tokens.count_documents({"revoked": False}),
+    }
