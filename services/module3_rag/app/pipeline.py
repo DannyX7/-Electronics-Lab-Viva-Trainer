@@ -28,14 +28,7 @@ def resolve_data_dir() -> Path:
     env_dir = os.getenv("RAG_DATA_DIR")
     if env_dir and Path(env_dir).exists():
         return Path(env_dir)
-    candidates = [
-        Path("/app/data/manuals"),
-        Path(__file__).resolve().parents[3] / "data" / "manuals",
-    ]
-    for c in candidates:
-        if c.exists():
-            return c
-    return candidates[-1]
+    return Path(__file__).resolve().parents[3] / "data" / "manuals"
 
 
 def clean_text(text: str) -> str:
@@ -223,10 +216,15 @@ class LabRAGPipeline:
         if self.persist_path:
             Path(self.persist_path).mkdir(parents=True, exist_ok=True)
             self.client = chromadb.PersistentClient(path=self.persist_path)
-        else:
-            host = os.getenv("CHROMA_HOST", "chromadb")
+        elif os.getenv("CHROMA_MODE", "local").lower() == "http":
+            host = os.getenv("CHROMA_HOST", "127.0.0.1")
             port = int(os.getenv("CHROMA_PORT", "8000"))
             self.client = chromadb.HttpClient(host=host, port=port)
+        else:
+            default_local = Path(__file__).resolve().parents[1] / "artifacts" / "chroma_db"
+            local_dir = Path(os.getenv("CHROMA_PERSIST_DIR", str(default_local)))
+            local_dir.mkdir(parents=True, exist_ok=True)
+            self.client = chromadb.PersistentClient(path=str(local_dir))
 
         self.collection = self.client.get_or_create_collection(
             name=COLLECTION_NAME,

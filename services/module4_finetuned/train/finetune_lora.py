@@ -313,7 +313,7 @@ def main() -> None:
             "download_size_mb": 308,
             "runtime_mode": "100% offline (TRANSFORMERS_OFFLINE=1, local_files_only=True)",
             "justification": {
-                "size_and_memory": "Only ~308 MB on disk and <500 MB RAM during CPU inference — ideal for 8 GB cloud VMs running 9 Docker containers simultaneously.",
+                "size_and_memory": "Only ~308 MB on disk and <500 MB RAM during CPU inference — ideal for standard laptops or 8 GB VMs running multiple local services.",
                 "license": "Apache-2.0 allows unrestricted academic and commercial use.",
                 "domain_and_language": "Pretrained on diverse English instruction-following tasks (FLAN), making it fast to adapt to concise structured electronics viva feedback.",
                 "speed": "CPU inference completes in ~0.3-0.8 seconds per feedback response without needing a GPU.",

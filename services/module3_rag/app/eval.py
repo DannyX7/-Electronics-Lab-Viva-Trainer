@@ -155,7 +155,7 @@ def main() -> None:
         "per_source_type": per_type_summary,
         "generator_note": (
             "Benchmark evaluated using deterministic extractive grounded synthesis (no external API quota needed), "
-            "guaranteeing reproducible citations and faithfulness scoring. When GEMINI_API_KEY is active in Docker, "
+            "guaranteeing reproducible citations and faithfulness scoring. When GEMINI_API_KEY is configured in .env, "
             "the API upgrades synthesis to Gemini while enforcing the exact same retrieved-only citation rule."
         ),
         "plot": "docs/plots/module3_eval.png",

@@ -1,0 +1,87 @@
+{
+  "runtime": "Standalone Python 3.11+ & Node.js 20+ (no Docker)",
+  "modules": {
+    "auth": {
+      "port": 8001,
+      "run": "python services/auth/run.py",
+      "requires": "Local MongoDB running on mongodb://127.0.0.1:27017 (or set MONGO_URI in .env)",
+      "pip_packages": [
+        "fastapi==0.115.6",
+        "uvicorn[standard]==0.32.1",
+        "pydantic[email]==2.10.3",
+        "pymongo==4.10.1",
+        "PyJWT==2.10.1",
+        "argon2-cffi==23.1.0",
+        "python-dotenv==1.0.1"
+      ]
+    },
+    "module1_multimodal": {
+      "port": 8002,
+      "run": "python services/module1_multimodal/run.py",
+      "requires": "GEMINI_API_KEY in .env (optional MongoDB for audio score logging)",
+      "pip_packages": [
+        "fastapi==0.115.6",
+        "uvicorn[standard]==0.32.1",
+        "pydantic==2.10.3",
+        "python-multipart==0.0.19",
+        "google-genai>=1.2.0",
+        "PyJWT==2.10.1",
+        "pymongo==4.10.1",
+        "python-dotenv==1.0.1"
+      ]
+    },
+    "module2_transformers": {
+      "port": 8003,
+      "run": "python services/module2_transformers/run.py",
+      "requires": "No external keys or database needed (JSON checkpoints included)",
+      "pip_packages": [
+        "fastapi==0.115.6",
+        "uvicorn[standard]==0.32.1",
+        "pydantic==2.10.3",
+        "PyJWT==2.10.1",
+        "python-dotenv==1.0.1",
+        "numpy>=2.0",
+        "torch"
+      ]
+    },
+    "module3_rag": {
+      "port": 8004,
+      "run": "python services/module3_rag/run.py",
+      "requires": "Runs local persistent ChromaDB automatically (no separate DB server needed); GEMINI_API_KEY optional",
+      "pip_packages": [
+        "fastapi==0.115.6",
+        "uvicorn[standard]==0.32.1",
+        "pydantic==2.10.3",
+        "PyJWT==2.10.1",
+        "python-dotenv==1.0.1",
+        "chromadb>=0.5",
+        "sentence-transformers>=3.3",
+        "google-genai>=1.2.0",
+        "torch"
+      ]
+    },
+    "module4_finetuned": {
+      "port": 8005,
+      "run": "python services/module4_finetuned/run.py",
+      "requires": "Set ALLOW_BASE_DOWNLOAD=1 once on a fresh machine to cache google/flan-t5-small, then runs offline",
+      "pip_packages": [
+        "fastapi==0.115.6",
+        "uvicorn[standard]==0.32.1",
+        "pydantic==2.10.3",
+        "PyJWT==2.10.1",
+        "python-dotenv==1.0.1",
+        "numpy>=2.0",
+        "sentencepiece>=0.2",
+        "torch",
+        "transformers>=4.46",
+        "peft>=0.13"
+      ]
+    },
+    "web": {
+      "port": 5173,
+      "run": "python web/run_web.py",
+      "requires": "Node.js 20+ & npm (installs frontend deps and proxies /api/* to localhost:8001-8005)",
+      "npm_packages_file": "web/package.json"
+    }
+  }
+}

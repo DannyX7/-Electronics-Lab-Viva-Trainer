@@ -7,6 +7,8 @@ from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pymongo import MongoClient
 
+from pathlib import Path
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 load_dotenv()
 
 from app.providers import (
@@ -26,7 +28,7 @@ from shared.auth_dep import require_roles
 from shared.error_handlers import register_json_error_handlers
 from shared.schemas import HealthResponse, UserContext
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://mongodb:27017/voltviva")
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://127.0.0.1:27017/voltviva")
 MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "voltviva")
 
 ALLOWED_AUDIO = {"audio/wav", "audio/x-wav", "audio/mpeg", "audio/mp3", "audio/webm", "audio/ogg", "audio/mp4"}

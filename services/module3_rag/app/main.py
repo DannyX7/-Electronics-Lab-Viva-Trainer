@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 load_dotenv()
 
 from app.pipeline import DEFAULT_CHUNK_OVERLAP, DEFAULT_CHUNK_SIZE, LabRAGPipeline, resolve_data_dir

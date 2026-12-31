@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 load_dotenv()
 
 from app.inference import ARTIFACTS_DIR, Module2Runtime

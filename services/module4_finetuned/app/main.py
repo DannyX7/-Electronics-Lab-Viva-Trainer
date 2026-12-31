@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
 load_dotenv()
 
 from app.lora_utils import apply_lora_adapter_json
@@ -38,17 +39,25 @@ class OfflineFeedbackRuntime:
         from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
         offline = os.getenv("TRANSFORMERS_OFFLINE", "1") == "1"
+        allow_download = os.getenv("ALLOW_BASE_DOWNLOAD", "0") == "1"
         adapter_path = ARTIFACTS_DIR / "lora_adapter.json"
         if not adapter_path.exists():
             self.loaded = False
             return
 
-        self.tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_NAME, local_files_only=offline)
-        self.base_model = AutoModelForSeq2SeqLM.from_pretrained(BASE_MODEL_NAME, local_files_only=offline)
-        self.base_model.eval()
+        try:
+            self.tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_NAME, local_files_only=offline)
+            self.base_model = AutoModelForSeq2SeqLM.from_pretrained(BASE_MODEL_NAME, local_files_only=offline)
+            tuned_base = AutoModelForSeq2SeqLM.from_pretrained(BASE_MODEL_NAME, local_files_only=offline)
+        except OSError:
+            if not allow_download:
+                raise
+            # One-time download onto local cache when explicitly enabled via ALLOW_BASE_DOWNLOAD=1
+            self.tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_NAME)
+            self.base_model = AutoModelForSeq2SeqLM.from_pretrained(BASE_MODEL_NAME)
+            tuned_base = AutoModelForSeq2SeqLM.from_pretrained(BASE_MODEL_NAME)
 
-        # Load a second base copy wrapped with our trained JSON LoRA adapter for instant side-by-side compare
-        tuned_base = AutoModelForSeq2SeqLM.from_pretrained(BASE_MODEL_NAME, local_files_only=offline)
+        self.base_model.eval()
         self.finetuned_model, self.adapter_meta = apply_lora_adapter_json(tuned_base, adapter_path)
         self.loaded = True
 
