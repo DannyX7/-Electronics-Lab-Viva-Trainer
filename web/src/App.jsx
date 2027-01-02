@@ -32,6 +32,8 @@ function Workspace() {
   const { isAuthenticated, user } = useAuth();
   const role = user?.role || "student";
   const [authMode, setAuthMode] = useState("login");
+  const [authNotice, setAuthNotice] = useState("");
+  const [prefillEmail, setPrefillEmail] = useState("");
   const [page, setPage] = useState(() => defaultPageForRole(role));
   const [selectedExperiment, setSelectedExperiment] = useState(null);
   const [serviceHealth, setServiceHealth] = useState([]);
@@ -61,6 +63,8 @@ function Workspace() {
   useEffect(() => {
     if (isAuthenticated) {
       setPage(defaultPageForRole(user?.role));
+      setAuthNotice("");
+      setPrefillEmail("");
       refreshHealth();
     } else {
       setAuthMode("login");
@@ -69,9 +73,26 @@ function Workspace() {
 
   if (!isAuthenticated) {
     if (authMode === "signup") {
-      return <SignUpPage onGoLogin={() => setAuthMode("login")} />;
+      return (
+        <SignUpPage
+          onGoLogin={(registeredEmail, message) => {
+            setPrefillEmail(typeof registeredEmail === "string" ? registeredEmail : "");
+            setAuthNotice(typeof message === "string" ? message : "");
+            setAuthMode("login");
+          }}
+        />
+      );
     }
-    return <LoginPage onGoSignUp={() => setAuthMode("signup")} />;
+    return (
+      <LoginPage
+        initialEmail={prefillEmail}
+        notice={authNotice}
+        onGoSignUp={() => {
+          setAuthNotice("");
+          setAuthMode("signup");
+        }}
+      />
+    );
   }
 
   function handleSelectExperiment(exp, targetModule) {

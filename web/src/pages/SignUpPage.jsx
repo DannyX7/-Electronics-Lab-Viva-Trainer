@@ -35,13 +35,15 @@ export default function SignUpPage({ onGoLogin }) {
       return;
     }
     try {
+      const cleanEmail = email.trim();
       await register({
         full_name: fullName.trim(),
-        email: email.trim(),
+        email: cleanEmail,
         password,
         role,
         invite_code: role === "lab_instructor" ? inviteCode.trim() : undefined,
       });
+      onGoLogin?.(cleanEmail, "Account created! Please sign in with your email and password.");
     } catch (err) {
       setError(extractErrorMessage(err));
     }

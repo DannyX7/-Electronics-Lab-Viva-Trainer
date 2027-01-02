@@ -60,8 +60,9 @@ export function AuthProvider({ children }) {
         body.invite_code = invite_code;
       }
       const { data } = await api.post("/auth/register", body);
-      saveSession(data);
-      setSession(data);
+      if (data?.refresh_token) {
+        await api.post("/auth/logout", { refresh_token: data.refresh_token }).catch(() => {});
+      }
       return data;
     } finally {
       setLoading(false);

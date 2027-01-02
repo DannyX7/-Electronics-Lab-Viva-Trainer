@@ -1,27 +1,39 @@
-import { useState } from "react";
-import { AlertCircle, ArrowRight, Loader2, Palette, Zap } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Palette, Zap } from "lucide-react";
 import { DEMO_ACCOUNTS, useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import { extractErrorMessage } from "../api/client";
 
-export default function LoginPage({ onGoSignUp }) {
+export default function LoginPage({ onGoSignUp, initialEmail = "", notice = "" }) {
   const { login, loading } = useAuth();
   const { theme, setTheme, themes } = useTheme();
-  const [email, setEmail] = useState(DEMO_ACCOUNTS[0].email);
-  const [password, setPassword] = useState(DEMO_ACCOUNTS[0].password);
-  const [selectedRole, setSelectedRole] = useState(DEMO_ACCOUNTS[0].key);
+  const [email, setEmail] = useState(initialEmail || DEMO_ACCOUNTS[0].email);
+  const [password, setPassword] = useState(initialEmail ? "" : DEMO_ACCOUNTS[0].password);
+  const [selectedRole, setSelectedRole] = useState(initialEmail ? "" : DEMO_ACCOUNTS[0].key);
   const [error, setError] = useState("");
+  const [infoNotice, setInfoNotice] = useState(notice);
+
+  useEffect(() => {
+    if (initialEmail) {
+      setEmail(initialEmail);
+      setPassword("");
+      setSelectedRole("");
+    }
+    setInfoNotice(notice);
+  }, [initialEmail, notice]);
 
   function pickDemo(acc) {
     setSelectedRole(acc.key);
     setEmail(acc.email);
     setPassword(acc.password);
     setError("");
+    setInfoNotice("");
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    setInfoNotice("");
     try {
       await login(email, password);
     } catch (err) {
@@ -100,6 +112,13 @@ export default function LoginPage({ onGoSignUp }) {
               </button>
             ))}
           </div>
+
+          {infoNotice && (
+            <div className="alert alert-success" role="status">
+              <CheckCircle2 size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+              <span>{infoNotice}</span>
+            </div>
+          )}
 
           {error && (
             <div className="alert alert-error" role="alert">
